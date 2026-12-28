@@ -20,95 +20,46 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          r("#dw{position:relative}","#rza{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}#bc{display:flex;align-items:center;gap:6px;font-weight:600;padding:0 8px 0 0;margin-top:4px}#ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#ig button{border-radius:12px;display:grid;place-items:center;color:var(--sf)}#ig [aria-pressed=true]{background:var(--lil);color:#17141c}\n#dw{position:relative}")
-          cut('<p class="sf" id="fl"','<div id="cg">','<div class="scr" id="ac"></div>\n<button type="button" id="bc" data-a="up" hidden></button><div class="scr" id="fq" style="margin-top:12px"></div>\n')
-          r('<dialog id="mini"','<dialog id="rezd" aria-labelledby="rzt"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="rzt" style="font-size:21px">Резерв</h1><button class="rnd" data-x="rezd" aria-label="Закрити" data-i="x"></button></div><p id="rza"></p><p class="sf">Ці гроші не входять у баланс, а на «Огляді» їхня сума прихована.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><button class="big" data-a="rin">Покласти</button><button class="big" data-a="rout" style="background:var(--on);color:var(--tx)">Забрати</button></div><div id="rzl"></div></div></dialog>\n<dialog id="mini"')
-          r('autocomplete="off" placeholder="0"></div>\n<p class="err" id="e2"','autocomplete="off" placeholder="0"></div>\n<div id="mbox"><p class="sf" id="mat" style="margin:14px 0 6px"></p><div class="scr" id="mac"></div></div><div id="ibox"><p class="sf" style="margin:14px 0 6px">Значок</p><div id="ig"></div></div>\n<p class="err" id="e2"')
-          r('data-a="delacc" style="width:100%;margin-top:6px;color:var(--pnk)">Видалити рахунок','data-a="delm" style="width:100%;margin-top:6px;color:var(--pnk)">Видалити')
-          r("move:'<path","""safe:'<rect x="3.5" y="4.5" width="17" height="14.5" rx="2.5"/><circle cx="12" cy="11.7" r="3.2"/><path d="M12 8.5V10.2M7 19V21M17 19V21"/>',
-          burger:'<path d="M4 10.5C4 6.5 8 4.5 12 4.5S20 6.5 20 10.5ZM3.5 14H20.5M4.5 17.5H19.5C19.5 19 18.5 20 17 20H7C5.5 20 4.5 19 4.5 17.5Z"/>',bag:'<path d="M5 8H19L18 20H6ZM9 10.5V6.5A3 3 0 0 1 15 6.5V10.5"/>',ice:'<path d="M7 11H17L12 21ZM7.5 11A4.5 4.5 0 1 1 16.5 11"/>',leaf:'<path d="M12 16C9.5 11 10.5 6 12 3C13.5 6 14.5 11 12 16ZM12 16C8 14.5 5.5 11 4.5 7C8.500 8 11 11.500 12 16ZM12 16C16 14.500 18.500 11 19.500 7C15.500 8 13 11.500 12 16ZM12 16C9 17.500 6 17 3.500 15C6.500 13.500 10 14 12 16ZM12 16C15 17.500 18 17 20.500 15C17.500 13.500 14 14 12 16ZM12 16V21"/>',
-          tool:'<path d="M15 4.5A4.8 4.8 0 0 0 9.5 10.8L4 16.3A2.4 2.4 0 0 0 7.700 20L13.200 14.500A4.800 4.800 0 0 0 19.500 9L16.500 11.500L13 11L12.500 7.500Z"/>',wifi:'<path d="M3.5 9.5A12.500 12.500 0 0 1 20.500 9.500M6.500 13A8 8 0 0 1 17.500 13M9.500 16.300A4 4 0 0 1 14.500 16.300M12 19.500H12.010"/>',sofa:'<rect x="3" y="11" width="18" height="6.500" rx="2.500"/><path d="M6 11V7.500A1.500 1.500 0 0 1 7.500 6H16.500A1.500 1.500 0 0 1 18 7.500V11M6 17.500V19.500M18 17.500V19.500"/>',plane:'<path d="M3 12.500L21 4L15 20.500L11 14ZM11 14L21 4"/>',gym:'<path d="M7 12H17M7 7V17M4 9.500V14.500M17 7V17M20 9.500V14.500"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18H13"/>',star:'<path d="M12 3.500L14.300 9.700L20.500 12L14.300 14.300L12 20.500L9.700 14.300L3.500 12L9.700 9.700Z"/>',paw:'<circle cx="5.500" cy="11.500" r="1.700"/><circle cx="9.500" cy="6.500" r="1.700"/><circle cx="14.500" cy="6.500" r="1.700"/><circle cx="18.500" cy="11.500" r="1.700"/><path d="M12 11.500C9 11.500 7 15 7.500 17.500S10.500 19.500 12 19S16 20 16.500 17.500S15 11.500 12 11.500Z"/>',book:'<path d="M5 18V6.500A2 2 0 0 1 7 4.500H19V16H7A2 2 0 0 0 7 20H19"/>',move:'<path""")
-          cut("const CATS=[","\nconst TYPES","""const CATS=[['p_food','Їжа','out','fork','#f2ba8a'],['p_trans','Транспорт','out','taxi','#a9b8f5'],['p_home','Дім','out','home','#9fe3b0'],['p_joy','Для душі','out','wine','#d9a8f0'],['p_fun','Дозвілля','out','play','#f2a3d3'],['p_health','Здоровʼя','out','heart','#f58f9f'],['p_shop','Покупки','out','bag','#8fdccf'],['other','Інше','out','dots','#c3bccd'],
-          ['food','Продукти','out','basket','#f2ba8a','p_food'],['fast','Фастфуд','out','burger','#f0dc8c','p_food'],['cafe','Кафе','out','fork','#f5a988','p_food'],['coffee','Кава','out','cup','#e0c39c','p_food'],['deliv','Доставка','out','bag','#8fdccf','p_food'],['sweet','Солодке','out','ice','#f2a3d3','p_food'],
-          ['taxi','Таксі','out','taxi','#a9b8f5','p_trans'],['fuel','Пальне','out','fuel','#f0dc8c','p_trans'],['trans','Громадський','out','bus','#9ad4f0','p_trans'],['car','Авто','out','tool','#c3bccd','p_trans'],
-          ['home','Житло','out','home','#9fe3b0','p_home'],['bills','Комуналка','out','bolt','#e6d06f','p_home'],['net','Звʼязок','out','wifi','#9ad4f0','p_home'],['stuff','Побут','out','sofa','#e0c39c','p_home'],
-          ['cig','Цигарки','out','cig','#f2a0ae','p_joy'],['wine','Вино','out','wine','#d9a8f0','p_joy'],['herb','Трава','out','leaf','#9fe3b0','p_joy'],
-          ['fun','Розваги','out','play','#f2a3d3','p_fun'],['subs','Підписки','out','rep','#8fdccf','p_fun'],['trip','Подорожі','out','plane','#a9b8f5','p_fun'],
-          ['health','Аптека й лікар','out','heart','#f58f9f','p_health'],['sport','Спорт','out','gym','#c5e59a','p_health'],
-          ['cloth','Одяг','out','shirt','#b9a8f5','p_shop'],['tech','Техніка','out','phone','#9ad4f0','p_shop'],['care','Краса','out','star','#f2a3d3','p_shop'],['gift','Подарунки','out','gift','#f3b3b0','p_shop'],
-          ['pay','Зарплата','in','work','#9fe3b0'],['adv','Аванс','in','adv','#9fe3b0'],['side','Підробіток','in','bolt','#c5e59a'],['got','Подарунок','in','gift','#f2a3d3'],['back','Повернення','in','ret','#9ad4f0'],['otherin','Інше','in','dots','#c3bccd']].map(([id,name,type,i,c,p])=>({id,name,type,i,c,p}));
-          const PICK='tag basket burger fork cup ice wine cig leaf taxi fuel bus tool home sofa bolt wifi phone play plane book gym heart star shirt bag gift paw work dots'.split(' ');""")
-          r("i:'tag',c:['#b9a8f5'","p:c.type==='out'?c.p||'other':undefined,i:IC[c.i]?c.i:'tag',c:['#b9a8f5'")
-          r("MV={name:'Переказ',i:'move',c:'#cdb4f6'};","MV={name:'Переказ',i:'move',c:'#cdb4f6'},pid=id=>cat(id).p||id,kids=p=>cats('out').filter(c=>c.p===p),tops=t=>cats(t).filter(c=>!c.p);\nconst isR=t=>t.acc==='rez'||t.to==='rez',rez=()=>tx.reduce((s,t)=>s+eff(t,'rez'),0);")
-          r("tx=[],base","tx=[],lst=[],base")
-          r("const aname=id=>accs()","const aname=id=>id==='rez'?'Резерв':accs()")
-          r("${aic(a)}${esc(money(abal(a)))}</button>`).join('');\n  $('hsum')","${aic(a)}${esc(money(abal(a)))}</button>`).join('')+`<button data-a=\"rez\">${ic('safe',21,'#cdb4f6')}Резерв</button>`;\n  $('hsum')")
-          r("group(tx.slice(0,12))","group(lst.slice(0,12))")
-          r("for(const t of L)if(t.type==='out')o[t.cat]=(o[t.cat]||0)+t.amt;\n  $('pname')","for(const t of L)if(t.type==='out')o[pid(t.cat)]=(o[pid(t.cat)]||0)+t.amt;\n  $('pname')")
-          r("m[t.cat]=(m[t.cat]||0)+t.amt;","for(const k of new Set([t.cat,pid(t.cat)]))m[k]=(m[k]||0)+t.amt;")
-          r("cats('out').map((c,i)=>({c,i,s:m[c.id]||0,b:b[c.id]||0}))","cats('out').map((c,i)=>({c,i,s:m[c.id]||0,b:b[c.id]||0})).filter(x=>!x.c.p||x.b)")
-          r("L=tx.filter(t=>(flt","L=lst.filter(t=>(flt");r("cat(t.cat).name,t.note","cat(t.cat).name+' '+cat(pid(t.cat)).name,t.note")
-          r("['in','Доходи'],['move','Перекази']]","['in','Доходи'],...(lst.some(t=>t.type==='move')?[['move','Перекази']]:[])]")
-          r("if($('catd').open)drawCat()}","if($('catd').open)drawCat();if($('rezd').open)drawRez()}\nfunction drawRez(){const L=tx.filter(isR);$('rza').textContent=money(rez());fit($('rza'));\n $('rzl').innerHTML=L.slice(0,200).map(t=>{const i=t.to==='rez',c=i?'#9fe3b0':'#f2ba8a';return `<button class=\"row\" data-tx=\"${esc(t.id)}\"><span class=\"ico\" style=\"background:${c}24\">${ic(i?'adv':'ret',22,c)}</span><span class=\"mid\">${i?'Покладено':'Забрано'}<small>${esc(long(t.date)+', '+aname(i?t.acc:t.to))}</small></span><b>${i?'+ ':'− '}${esc(money(t.amt))}</b></button>`}).join('')||empty('Тут зʼявиться історія резерву.')}")
-          r("t.type==='out'&&t.cat===CD)","t.type==='out'&&(t.cat===CD||pid(t.cat)===CD))")
-          r("+(group(L.slice(0,100),true)||empty('За цей період операцій немає.'))}","""+(()=>{const o={};for(const t of L)o[t.cat]=(o[t.cat]||0)+t.amt;const E=Object.entries(o).sort((a,b)=>b[1]-a[1]);if(c.p||E.length<2&&(!E[0]||E[0][0]===CD))return '';
-            return '<div style="height:8px"></div>'+E.map(([id,v])=>{const k=id===CD?{...c,name:c.name+', загалом'}:cat(id);return `<button class="row" ${id===CD?'disabled style="opacity:1"':`data-cat2="${esc(id)}"`}><span class="ico" style="background:${k.c}24">${ic(k.i,22,k.c)}</span><span class="mid">${esc(k.name)}<span class="bar"><i style="width:${v/E[0][1]*100}%;background:${k.c}"></i></span></span><b>${esc(money(v))}</b></button>`}).join('')})()+(group(L.slice(0,100),true)||empty('За цей період операцій немає.'))}""")
-          cut("function form(){"," if($('cm')!==document","""function form(){const A=accs(),out=F.type==='out';$('ft').textContent=F.id?'Змінити операцію':'Нова операція';$('del').hidden=!F.id;
-           $('types').innerHTML=TYPES.slice(0,2).map(([k,n])=>`<button type="button" data-type="${k}" ${press(k===F.type)}>${n}</button>`).join('');
-           $('ac').innerHTML=chips('from',F.acc);
-           const P=out&&F.par?cat(F.par):null,V=P?[{...P,name:'Загалом'},...kids(P.id)]:tops(F.type),n={};
-           if(out&&!P)for(const t of tx.slice(0,200))if(t.type==='out'&&cat(t.cat).p)n[t.cat]=(n[t.cat]||0)+1;
-           const Q=Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id])=>cat(id));$('fq').hidden=!Q.length;$('fq').innerHTML=Q.map(c=>`<button type="button" class="chip" data-cat="${esc(c.id)}">${ic(c.i,20,c.c)}${esc(c.name)}</button>`).join('');
-           $('bc').hidden=!P;if(P)$('bc').innerHTML=ic('back',20)+esc(P.name);
-           $('cg').innerHTML=V.map(c=>{const on=P||!out?c.id===F.cat:!!F.cat&&c.id===pid(F.cat);return `<button type="button" data-${out&&!P?'par':'cat'}="${esc(c.id)}" ${press(on)} style="background:${c.c}${on?'38':'1c'};border-color:${on?c.c:'transparent'}">${ic(c.i,26,c.c)}${esc(c.name)}</button>`}).join('')+(P||!out?`<button type="button" data-a="newcat" style="background:var(--up)">${ic('plus',26)}Своя</button>`:'');
-          """)
-          r("function amt(){","const chips=(k,v)=>accs().map(a=>`<button type=\"button\" class=\"chip\" data-${k}=\"${esc(a.id)}\" ${press(a.id===v)}>${aic(a)}${esc(a.name)}</button>`).join('');\nfunction amt(){")
-          r("note:t.note||'',touched:true}","note:t.note||'',par:t.type==='out'?pid(t.cat):null,touched:true}")
-          r("if(f.type==='move'&&f.acc===f.to)return e1('Обери два різні рахунки.');","")
-          r("cat:f.type==='move'?null:f.cat,acc:f.acc,to:f.type==='move'?f.to:null","cat:f.cat,acc:f.acc,to:null")
-          r("if(!a)return e1('Введи суму.');if(f.type!=='move'&&!f.cat)","if(!a)return e1('Введи суму.');if(!f.cat)")
-          r("cat:['Своя категорія','']}[M.kind];","cat:[M.p?'Нова в «'+cat(M.p).name+'»':'Своя категорія',''],rez:[M.id?'Змінити запис':M.dir==='in'?'Покласти в резерв':'Забрати з резерву','Сума']}[M.kind];")
-          r("$('nbox').hidden=M.kind==='bud'","$('nbox').hidden=M.kind==='bud'||M.kind==='rez';$('mbox').hidden=M.kind!=='rez';$('ibox').hidden=M.kind!=='cat';$('mat').textContent=M.dir==='out'?'На рахунок':'З рахунку';mdraw()")
-          r("$('delacc').hidden=!(M.kind==='acc'&&M.id)","$('delacc').hidden=!(M.id&&(M.kind==='acc'||M.kind==='rez'));$('delacc').textContent=M.kind==='rez'?'Видалити запис':'Видалити рахунок'")
-          r("M.kind==='bud'?'decimal'","M.kind==='bud'||M.kind==='rez'?'decimal'")
-          r("function toast(s,u)","""const mdraw=()=>{$('mac').innerHTML=chips('macc',M.acc);$('ig').innerHTML=M.kind==='cat'?PICK.map(k=>`<button type="button" data-ico="${k}" aria-label="Значок ${k}" ${press(k===M.i)}>${ic(k,24)}</button>`).join(''):''};
-          function openRez(dir,t){M=t?{kind:'rez',id:t.id,old:t.date,at:t.at,dir:t.acc==='rez'?'out':'in',acc:t.acc==='rez'?t.to:t.acc,to:t.to,amt:num(t.amt)}:{kind:'rez',dir,acc:accs()[0].id,amt:''};mini()}
-          async function saveRez(){const m=M,a=parse($('ma').value||'0');if(!a)return e2('Введи суму більше нуля.');
-           const old=m.id&&tx.find(t=>t.id===m.id),wo=id=>(id==='rez'?rez():abal(accs().find(x=>x.id===id)||{id}))-(old?eff(old,id):0),i=m.dir==='in',other=i&&m.to&&m.to!=='rez'?m.to:'rez';
-           if(i&&a>wo(m.acc))return e2('На рахунку лише '+money(Math.max(0,wo(m.acc)))+'.');if(other==='rez'&&wo('rez')+(i?a:-a)<0)return e2(i?'Частину цих грошей уже забрано з резерву.':'У резерві лише '+money(wo('rez'))+'.');
-           const date=m.old||today(),id=m.id||(m.nid??=uid());
-           if(await save($('s2'),e2,()=>putTx(id,date,{type:'move',amt:a,cat:null,acc:i?m.acc:'rez',to:i?other:m.acc,date,note:'',at:m.at||Date.now()}))){$('mini').close();render();toast(m.id?'Збережено':i?'Покладено в резерв':'Забрано з резерву')}}
-          function toast(s,u)""")
-          r("$('f2').onsubmit=async e=>{e.preventDefault();const k=M.kind,","$('f2').onsubmit=async e=>{e.preventDefault();const k=M.kind;if(k==='rez')return saveRez();const ")
-          r("{cats:{[id]:{name,type:F.type}}}","{cats:{[id]:{name,type:F.type,p:M.p||null,i:M.i||'tag'}}}")
-          r("all(){F.all=true;form()},","up(){F.par=null;form()},rez(){$('rezd').showModal();drawRez()},rin:()=>openRez('in'),rout:()=>openRez('out'),delm(){M.kind==='rez'?A.delrez():A.delacc()},\n async delrez(){const t=tx.find(x=>x.id===M.id);if(!t)return;if(t.to==='rez'&&rez()-t.amt<0)return e2('Частину цих грошей уже забрано з резерву.');const raw={...months[t.date.slice(0,7)][t.id]};if(await save($('delacc'),e2,()=>putTx(t.id,t.date,null))){$('mini').close();render();toast('Запис видалено',()=>save(null,te,()=>putTx(t.id,t.date,raw)))}},")
-          r("newcat(){M={kind:'cat'};mini()}","newcat(){M={kind:'cat',p:F.type==='out'?F.par:null,i:'tag'};mini()}")
-          r("if(t){$('catd').close();openForm(t)}","if(t?.type==='move')openRez('',t);else if(t){$('catd').close();openForm(t)}")
-          r("F.cat=null;F.all=false}form()}","F.cat=null;F.par=null}form()}else if(d.par){F.par=F.cat=d.par;e1('');form();$('mid').scrollTop=0}else if(d.macc){M.acc=d.macc;mdraw();e2('')}else if(d.ico){M.i=d.ico;mdraw()}")
-          r("else if(d.cat){F.cat=d.cat;","else if(d.cat){F.cat=d.cat;if(F.type==='out')F.par=pid(d.cat);")
-          r("else if(d.to){F.to=d.to;form()}","")
-          r("TYPES.find(x=>x[0]===t.type)?.[1]","isR(t)?'Резерв':TYPES.find(x=>x[0]===t.type)?.[1]")
-          r("b.at-a.at);render()}","b.at-a.at);lst=tx.filter(t=>!isR(t));render()}")
-          r("for(const id of['accd','catd'])","for(const id of['accd','catd','rezd'])")
-          for f in ('app.css','store.js','app1.js','app2.js'):
-              s=s.replace("'"+f+"'","'"+f+"?v=2'").replace('"'+f+'"','"'+f+'?v=2"')
-          r('mf-1','mf-2')
+          r(".rnd.go{background:var(--lil);color:var(--bg)}",".rnd.go{background:var(--lil);color:var(--bg)}@media (pointer:coarse){.rnd.go{display:none}}")
+          r("#ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#ig button{border-radius:12px;","#ig,#sw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#sw button{display:grid;place-items:center;min-height:42px}#sw i{width:30px;height:30px;border-radius:50%}#sw [aria-pressed=true] i{outline:3px solid var(--tx);outline-offset:2px}.kid{padding-left:26px}.kid .ico{width:32px;height:32px;border-radius:10px}.kid.row{min-height:46px}.kid .mid{font-weight:400}#ig button{border-radius:12px;min-height:42px;")
+          r('<div id="cg"></div>\n','<div id="cg"></div><button type="button" class="lil" data-a="cats" style="width:100%;margin-top:4px">Редагувати категорії</button>\n')
+          r('<label for="cur">Валюта','<button class="quiet" data-a="cats" style="width:100%;margin-top:8px">Категорії</button>\n<label for="cur">Валюта')
+          r('<h1 id="cdt" style="font-size:21px"></h1>','<h1 id="cdt" style="font-size:21px"></h1><button class="rnd" id="cde" data-a="cedit" aria-label="Змінити категорію" data-i="pen"></button>')
+          r('<dialog id="mini"','<dialog id="cmd" aria-labelledby="cmt"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="cmt" style="font-size:21px">Категорії</h1><button class="rnd" data-x="cmd" aria-label="Закрити" data-i="x"></button></div><div class="seg" id="cms"></div><div id="cml" style="margin-top:8px"></div></div></dialog>\n<dialog id="mini"')
+          r('<div id="ibox"><p class="sf" style="margin:14px 0 6px">Значок</p>','<div id="ibox"><div id="pbox"><label for="mp">Головна категорія</label><select id="mp" style="background:#2e2937"></select></div><p class="sf" style="margin:14px 0 6px">Колір</p><div id="sw"></div><p class="sf" style="margin:12px 0 6px">Значок</p>')
+          r("move:'<path","pen:'<path d=\"M5 19L6 15L16 5L19 8L9 18Z\"/>',move:'<path")
+          r("shirt bag gift paw work dots'","shirt bag gift paw work card cash adv rep ret dots'")
+          cut("const cats=t=>",",MV={","""const PAL=['#f2ba8a','#f5a988','#f58f9f','#f2a0ae','#f2a3d3','#d9a8f0','#b9a8f5','#a9b8f5','#9ad4f0','#8fdccf','#9fe3b0','#c5e59a','#f0dc8c','#c3bccd'];
+          let CC=null,CK;
+          function allc(){if(CC&&CK===set.cats)return CC;CK=set.cats;const S=set.cats||{},fix=(id,c,b,k)=>{const type=c.type||b?.type||'out';return {id,type,name:c.name||b?.name||'Без назви',p:type!=='out'||c.p==='-'?undefined:c.p||(b?b.p:'other'),i:IC[c.i]?c.i:b?.i||'tag',c:/^#[0-9a-f]{6}$/i.test(c.c||'')?c.c:b?.c||PAL[(k*3+6)%14],del:!!c.del}};
+           const B=new Set(CATS.map(c=>c.id));return CC=[...CATS.map(b=>S[b.id]?fix(b.id,S[b.id],b,0):b),...Object.entries(S).filter(([id])=>!B.has(id)).map(([id,c],k)=>fix(id,c,null,k))]}
+          const cats=t=>allc().filter(c=>!c.del&&(!t||c.type===t));
+          const cat=id=>allc().find(c=>c.id===id)||{id,name:'Без категорії',i:'dots',c:'#c3bccd'}""")
+          r("if($('rezd').open)drawRez()}\n","if($('rezd').open)drawRez();if($('cmd').open)drawCats()}\n")
+          r("function drawRez(){","""function drawCats(){$('cms').innerHTML=TYPES.slice(0,2).map(([k,n])=>`<button data-ct="${k}" ${press(k===CT)}>${k==='out'?'Витрати':'Доходи'}</button>`).join('');
+           const R=(c,kid)=>`<button class="row ${kid?'kid':''}" data-ced="${esc(c.id)}"><span class="ico" style="background:${c.c}24">${ic(c.i,kid?19:22,c.c)}</span><span class="mid">${esc(c.name)}</span><span class="sf">${ic('pen',18)}</span></button>`,P=(p,n,k)=>`<button class="row ${k?'kid':''} lil" data-cadd="${esc(p)}"><span class="ico" style="background:var(--up)">${ic('plus',k?18:22)}</span><span class="mid">${n}</span></button>`;
+           $('cml').innerHTML=tops(CT).map(c=>R(c)+(CT==='out'?kids(c.id).map(k=>R(k,1)).join('')+P(c.id,'Підкатегорія',1)+'<div style="height:12px"></div>':'')).join('')+P(CT==='out'?'-':'',CT==='out'?'Головна категорія':'Категорія доходу')}
+          function drawRez(){""")
+          r("F=null,M=null,CD=null","F=null,M=null,CD=null,CT='out'")
+          r("if(CD==='*'){$('cdt')","$('cde').hidden=CD==='*';if(CD==='*'){$('cdt')")
+          r("slice(0,6).map(([id])=>cat(id));$('fq')","map(([id])=>cat(id)).filter(c=>!c.del&&!cat(c.p).del).slice(0,6);$('fq')")
+          r("cat:[M.p?'Нова в «'+cat(M.p).name+'»':'Своя категорія','']","cat:[M.id?'Змінити категорію':M.p&&M.p!=='-'?'Нова підкатегорія':'Нова категорія','']")
+          r("M.kind==='acc'||M.kind==='rez'));$('delacc').textContent=M.kind==='rez'?'Видалити запис':'Видалити рахунок'","M.kind!=='bud'));$('delacc').textContent={rez:'Видалити запис',cat:'Видалити категорію'}[M.kind]||'Видалити рахунок'")
+          r("$('ig').innerHTML=M.kind==='cat'?","const sub=M.kind==='cat'&&M.p&&M.p!=='-';$('pbox').hidden=!sub;if(sub){$('mp').innerHTML=tops('out').map(c=>`<option value=\"${esc(c.id)}\">${esc(c.name)}</option>`).join('');$('mp').value=M.p}$('sw').innerHTML=M.kind==='cat'?PAL.map((c,k)=>`<button type=\"button\" data-col=\"${c}\" aria-label=\"Колір ${k+1}\" ${press(c===M.c)}><i style=\"background:${c}\"></i></button>`).join(''):'';$('ig').innerHTML=M.kind==='cat'?")
+          r("k==='cat'?{cats:{[id]:{name,type:F.type,p:M.p||null,i:M.i||'tag'}}}","k==='cat'?{cats:{[id]:{name,type:M.type,p:M.p||null,i:M.i||'tag',c:M.c||PAL[6],del:false}}}")
+          r("if(await save($('s2'),e2,()=>putSet(d))){$('mini').close();if(k==='cat'&&F){F.cat=id;set={...set,cats:{...set.cats,...d.cats}};form()}render()}","const pick=M.pick,p=M.p;if(await save($('s2'),e2,()=>putSet(d))){$('mini').close();if(k==='cat'){set={...set,cats:{...set.cats,...d.cats}};if(F){if(pick){F.cat=id;if(F.type==='out')F.par=p}else if(F.par)F.par=F.cat?pid(F.cat):null;form()}}render()}")
+          r("$('ma').oninput=","$('mp').onchange=e=>{if(M)M.p=e.target.value};$('ma').oninput=")
+          r("delm(){M.kind==='rez'?A.delrez():A.delacc()},","delm(){({rez:A.delrez,cat:A.delcat}[M.kind]||A.delacc)()},cats(){CT=F?.type||'out';$('cmd').showModal();drawCats();$('cmd').scrollTop=0},cedit(){edCat(CD)},\n async delcat(){const c=cat(M.id);if(!c.p&&tops(c.type).length<2)return e2('Потрібна хоча б одна категорія.');const put1=del=>{const o={name:c.name,type:c.type,p:c.type==='out'?c.p||'-':null,i:c.i,c:c.c,del};return save(del?$('delacc'):null,del?e2:te,async()=>{await putSet({cats:{[c.id]:o}});set={...set,cats:{...set.cats,[c.id]:o}}}).then(k=>{if(k){render();if(F)form()}return k})};\n  if(await put1(true)){$('mini').close();if($('catd').open)$('catd').close();if(F&&(F.cat===c.id||F.par===c.id)){F.cat=null;F.par=null;form()}toast('Категорію видалено, записи лишились',()=>put1(false))}},")
+          r("newcat(){M={kind:'cat',p:F.type==='out'?F.par:null,i:'tag'};mini()}","newcat(){M={kind:'cat',type:F.type,p:F.type==='out'?F.par:null,i:'tag',c:F.par?cat(F.par).c:PAL[6],pick:true};mini()}")
+          r("else if(d.ico){M.i=d.ico;mdraw()}","else if(d.ico){M.i=d.ico;mdraw()}else if(d.col){M.c=d.col;mdraw()}else if(d.ct){CT=d.ct;drawCats()}else if(d.ced)edCat(d.ced);else if('cadd'in d){M={kind:'cat',type:CT,p:d.cadd,i:'tag',c:d.cadd&&d.cadd!=='-'?cat(d.cadd).c:PAL[6]};mini()}")
+          r("function openRez(","function edCat(id){const c=cat(id);M={kind:'cat',id,type:c.type,p:c.type==='out'?c.p||'-':null,i:c.i,c:c.c,name:c.name};mini()}\nfunction openRez(")
+          r("for(const id of['accd','catd','rezd'])","for(const id of['accd','catd','rezd','cmd'])")
+          s=s.replace('?v=2','?v=3')
+          r('mf-2','mf-3')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
-          EOF
-      - name: icons
-        run: |
-          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pillow
-          /tmp/v/bin/python - <<'EOF'
-          from PIL import Image, ImageDraw
-          k=4;D='#17141c';V='#cdb4f6'
-          i=Image.new('RGB',(512*k,512*k),V);d=ImageDraw.Draw(i)
-          for x,y,w,h,q,c in [(136,104,240,170,34,'#f2ba8a'),(116,136,280,170,34,'#9fe3b0'),(88,184,336,226,52,D),(300,262,124,72,36,V),(325,283,30,30,15,D)]:
-              d.rounded_rectangle([x*k,y*k,(x+w)*k-1,(y+h)*k-1],q*k,fill=c)
-          for n in (180,192,512):
-              i.resize((n,n),Image.LANCZOS).save(f'icon-{n}.png')
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Reserve, subcategories, wallet icon' && git push
+          git add -A && git commit -m 'Edit categories, remove plus button' && git push
