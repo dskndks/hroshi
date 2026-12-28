@@ -14,5 +14,8 @@ window.mfBackup=()=>give({filename:'hroshi-kopiia.json',data:JSON.stringify({app
 window.mfRestore=async f=>{const j=JSON.parse(await f.text());if(j?.app!=='mf'||!obj(j.data)||!Object.entries(j.data).every(([k,v])=>k.startsWith('data/users/me/')&&obj(v)))throw 0;keep(mg(S,j.data))};
 addEventListener('storage',e=>{if(e.key===K){try{S=JSON.parse(e.newValue)||{};fire()}catch{}}});
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker'in navigator){const W=navigator.serviceWorker;let had=!!W.controller;
+const go=()=>document.querySelector('dialog[open]')?setTimeout(go,2000):location.reload();
+W.addEventListener('controllerchange',()=>{if(had)go();had=true});
+addEventListener('load',()=>W.register('sw.js',{updateViaCache:'none'}).then(g=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{}))}
 }
