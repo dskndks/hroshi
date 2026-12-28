@@ -7,8 +7,8 @@ const M={fromCache:false,hasPendingWrites:false},snap=p=>({id:p.split('/').pop()
 const db={doc:p=>({get:async()=>snap(p),set:async d=>keep({...S,[p]:d}),update:async d=>keep({...S,[p]:mg(S[p],d)}),onSnapshot:f=>on(f,()=>snap(p))}),
  collection:c=>({onSnapshot:f=>on(f,()=>({docs:Object.keys(S).filter(k=>k.startsWith(c+'/')).map(snap),metadata:M}))})};
 const give=async({filename,data})=>{const f=new File([data],filename,{type:filename.endsWith('.csv')?'text/csv':'application/json'});
- if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')throw e}return}
- const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name!=='AbortError')throw e;return false}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return true};
 window.claude={use:async n=>({db,user:{id:async()=>'me'},downloads:{save:give}})[n]||null};
 window.mfBackup=()=>give({filename:'hroshi-kopiia.json',data:JSON.stringify({app:'mf',v:1,data:S})});
 window.mfRestore=async f=>{const j=JSON.parse(await f.text());if(j?.app!=='mf'||!obj(j.data)||!Object.entries(j.data).every(([k,v])=>k.startsWith('data/users/me/')&&obj(v)))throw 0;keep(mg(S,j.data))};
