@@ -9,8 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: update app
         run: |
+          git checkout ffe1de4 -- index.html app.css store.js app1.js app2.js sw.js
           python3 - <<'EOF'
           N=['index.html','app.css','store.js','app1.js','app2.js','sw.js'];Z='\n@@@\n'
           s=Z.join(open(f).read() for f in N)
@@ -20,35 +23,36 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          cut("#form{inset:0;height:100%;","#mid{margin-left:-8px","#form{inset:calc(var(--st) + 10px) 0 0;height:auto;max-height:none;border-radius:28px 28px 0 0;overflow:hidden;transition:translate .38s cubic-bezier(.32,.72,0,1),overlay .38s allow-discrete,display .38s allow-discrete}#form[open]{transition-duration:.52s}main,nav{transition:scale .52s cubic-bezier(.32,.72,0,1)}body:has(#form[open]) :is(main,nav){scale:.94}#form::before{content:'';position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--on)}")
-          r("padding:calc(var(--st) + 14px) 20px var(--sb)}\n","padding:22px 20px var(--sb)}\n")
-          r("body::before,#form::before{","body::before{")
-          r("#form::before{position:absolute}","")
-          r("if(!calm.matches)$('pad').animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:400,delay:130,fill:'backwards',easing:'cubic-bezier(.2,.9,.25,1)'})","")
-          r("let OB=null,NW=null;","let NW=null;")
-          cut("function grow(e){","function pop(){","")
-          r("grow(pl||OB);","")
-          r("OB=b;","")
-          cut("grow(document.querySelector(`#in","if(!f.id){NW=","")
-          r("e.animate([{height:0,opacity:0,transform:'scale(.6)'},{height:h,opacity:1,transform:'none'}],{duration:460,delay:190,fill:'backwards',easing:'cubic-bezier(.2,1.25,.35,1)'})","e.animate([{height:0,opacity:0},{height:h,opacity:0,offset:.5},{height:h,opacity:1}],{duration:480,delay:240,fill:'backwards',easing:'ease-out'})")
-          r("if(go){openForm(null,P.firstElementChild);setTimeout(()=>{box.style.transform='';z()},calm.matches?0:300)}else{back(box);z()}","back(box);z();if(go)openForm()")
-          r("for(const id of['accd','catd','rezd','cmd','setd'])","for(const id of['accd','catd','rezd','cmd','setd','form'])")
-          r("m=D.scrollTop<=0&&!e.target.closest('select')?1:0}","m=D.scrollTop<=0&&!e.target.closest('select,input,#pad')&&!(id==='form'&&$('mid').scrollTop>0&&e.target.closest('#mid'))?1:0}")
           r("const o=out&&c.id===F.par,","const h=out&&kids(c.id).length>0,o=h&&c.id===F.par,")
           r("data-${out?'par':'cat'}=\"${esc(c.id)}\" ${out?`aria-expanded=\"${o}\"`:''}","data-${h?'par':'cat'}=\"${esc(c.id)}\" ${h?`aria-expanded=\"${o}\"`:''}")
           r("${s&&!out?HL:''}","${s&&!h?HL:''}")
-          r("${out?`<span class=\"sf chv\">${ic('dn',20)}</span>`:''}</button></div>","${h?`<span class=\"sf chv\">${ic('dn',20)}</span>`:''}</button></div>")
+          r("${out?`<span class=\"sf chv\">${ic('dn',20)}</span>`:''}</button></div>","${h?`<span class=\"sf chv ${sw?o?'go':c.id===was?'bk':'':''}\">${ic('dn',20)}</span>`:''}</button></div>")
           r("const q=()=>document.querySelector('#cg .hl')?.getBoundingClientRect();let a=q();","const q=()=>document.querySelector('#cg .kid .hl')?.getBoundingClientRect();let a=q();")
           r("const b=q();if(!b||calm.matches)return;if(F.type==='in')a=null;document.querySelector('#cg .hl').animate(","const b=q(),e=document.querySelector('#cg .hl');if(!b)a=null;if(!e||calm.matches)return;e.animate(")
-          r("?pid(d.cat):d.cat;e1('');pick()}","?pid(d.cat):d.cat;e1('');if(F.type==='out'&&!b.classList.contains('kid')){F.par=null;hold('mid',`[data-cat=\"${CSS.escape(d.cat)}\"]`,pick)}else pick()}")
           r("dialog::backdrop{background:var(--bd);transition:opacity .3s;opacity:1}","dialog::backdrop{background:var(--bd);transition:opacity .3s;opacity:1}dialog:not([open])::backdrop{opacity:0}")
-          r('Версія 15','Версія 16')
-          s=s.replace('?v=15','?v=16')
-          r('mf-15','mf-16')
+          r("HL='<span","was=PO,HL='<span")
+          r("o=h&&c.id===F.par,","o=h&&c.id===F.par,z=h&&sw&&!o&&c.id===was&&!calm.matches,")
+          r("<div class=\"${o?'grp':''} ${o&&sw?'an':''}\">","<div class=\"${o||z?'grp':''} ${z?'clg':o&&sw?'an':''}\">")
+          r("${o?`<div class=\"drw ${sw?'an':''}\" id=\"subs\">","${o||z?`<div class=\"drw ${z?'cl':sw?'an':''}\" ${z?'inert':'id=\"subs\"'}>")
+          cut(".grp.an,#cg .grp.an .hd{","#cg .row{position:relative;","@keyframes drc{to{grid-template-rows:0fr;opacity:0}}.drw.cl{animation:drc .42s var(--ez) forwards}.grp.an{animation:gin .42s var(--ez)}#cg .grp.an .hd{animation:hin .42s var(--ez)}@keyframes gin{from{background:var(--bg);margin-block:0;padding-block:0}}@keyframes hin{from{background:var(--bg)}}.grp.clg{animation:gout .42s var(--ez) forwards}#cg .clg .hd{animation:hout .42s var(--ez) forwards}@keyframes gout{to{background:var(--bg);margin-block:0;padding-block:0}}@keyframes hout{to{background:var(--bg)}}.chv.go{animation:cgo .42s var(--ez)}@keyframes cgo{from{rotate:0deg}}.chv.bk{animation:cbk .42s var(--ez)}@keyframes cbk{from{rotate:180deg}}")
+          r("padding:0 8px 6px;border-radius:20px","padding:2px 8px 6px;border-radius:20px")
+          r("padding:2px 8px 0;border-radius:20px 20px 0 0","padding:0 8px;border-radius:20px 20px 0 0")
+          r(".drw.an{animation:drw .26s cubic-bezier(.2,.8,.3,1)}",":root{--ez:cubic-bezier(.35,.1,.2,1)}.drw.an{animation:drw .42s var(--ez)}")
+          r("transition:grid-template-rows .24s cubic-bezier(.2,.8,.3,1)}","transition:grid-template-rows .42s var(--ez)}")
+          r("duration:180,easing:'ease-in',fill","duration:420,easing:'cubic-bezier(.35,.1,.2,1)',fill")
+          cut("function peek(box,id){","function hold(","""function peek(box,id){const S=$(id),e=S?.parentElement;if(!e)return;const b=$(box),p=$('pw'),r=e.getBoundingClientRect(),q=b.getBoundingClientRect(),k=q.height/b.offsetHeight||1,x=[...b.querySelectorAll('.cl')].reduce((s,c)=>s+(c.getBoundingClientRect().top<r.top?c.offsetHeight:0),0),y=(r.top-q.top)/k-x,h=e.offsetHeight-S.offsetHeight+S.firstElementChild.scrollHeight,H=b.clientHeight+(box==='mid'&&!p.classList.contains('on')?p.offsetHeight:0),d=y<0?y:Math.max(0,Math.min(y+h+14-H,y));if(d)glide(b,d,S.classList.contains('an')&&!calm.matches)}
+          function glide(b,d,on){const s=b.scrollTop;if(!on){b.scrollTop=s+d;return}let go=1;b.addEventListener('touchstart',()=>go=0,{once:true,passive:true});const A=b.animate([],{duration:420,easing:'cubic-bezier(.35,.1,.2,1)'}),f=()=>{if(!go)return;const x=A.effect.getComputedTiming().progress??1;b.scrollTop=s+d*x;if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+          """)
+          cut("if(F.par===d.par){F.par=null;b.setAttr","}else if(d.cop){","if(F.par===d.par)F.par=null;else{F.par=d.par;if(!F.cat||pid(F.cat)!==d.par)F.cat=d.par}form();tidy();peek('mid','subs')")
+          r("function pick(){","function tidy(){setTimeout(()=>{for(const e of document.querySelectorAll('#cg .clg')){if(e.getAnimations().some(a=>a.playState==='running'))continue;e.className='';e.querySelector('.cl')?.remove()}},450)}\nfunction pick(){")
+          r("?pid(d.cat):d.cat;e1('');pick()}","?pid(d.cat):d.cat;e1('');if(F.type==='out'&&!b.classList.contains('kid'))F.par=null;pick();tidy()}")
+          r('Версія 15','Версія 17')
+          s=s.replace('?v=15','?v=17')
+          r('mf-15','mf-17')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Bottom sheet form, no empty subcategories' && git push
+          git add -A && git commit -m 'Previous form animation, smooth subcategories' && git push
