@@ -11,9 +11,17 @@ function shut(e,f){if(!e||calm.matches)return f();e.animate([{gridTemplateRows:'
 function peek(box,id){setTimeout(()=>{const e=$(id)?.parentElement;if(!e)return;const b=$(box),r=e.getBoundingClientRect(),q=b.getBoundingClientRect(),d=Math.min(r.bottom-q.bottom+8,r.top-q.top);if(d>0)b.scrollBy({top:d,behavior:calm.matches?'auto':'smooth'})},270)}
 function hold(box,s,f){const y=()=>document.querySelector(s)?.getBoundingClientRect().top||0,a=y();f();$(box).scrollTop+=y()-a}
 const chips=(k,v)=>accs().map(a=>`<button type="button" class="chip" data-${k}="${esc(a.id)}" ${press(a.id===v)}>${aic(a)}${esc(a.name)}</button>`).join('');
-function amt(){const [a,d]=(F.amt||'0').split(',');$('amt').textContent=a.replace(/\B(?=(\d{3})+$)/g,' ')+(d===undefined?'':','+d)+' '+(set.cur||'₴');$('amt').style.color=F.type==='in'?'var(--grn)':'';fit($('amt'))}
-$('pad').innerHTML=[...'123456789,0<'].map(k=>`<button type="button" data-k="${k==='<'?'del':k}" ${k==='<'?'aria-label="Стерти"':''}>${k==='<'?ic('era',26):k}</button>`).join('');
-function key(k){let a=F.amt||'0';if(k==='del')a=a.slice(0,-1);else if(k===',')a=a.includes(',')?a:a+',';else if(!/,\d\d$/.test(a)&&(a.includes(',')||a.length<9))a=a==='0'?k:a+k;F.amt=a==='0'?'':a;e1('');amt()}
+const NB=String.fromCharCode(160),ops=/[+−]/,calc=e=>(e||'').split(/(?=[+−])/).reduce((s,t)=>{const m=t[0]==='−',n=parse(t.replace(ops,'').replace(/,$/,'')||'0')||0;return s+(m?-n:n)},0),cs=k=>(k/100).toFixed(k%100?2:0).replace('.',',').replace('-','−'),sp=a=>a.replace(/\B(?=(\d{3})+$)/g,NB),gr=n=>{const [a,d]=n.split(',');return sp(a)+(d===undefined?'':','+d)};
+function amt(){const e=F.amt||'0',x=ops.test(e);let s=e.split(/([+−])/).map(p=>ops.test(p)?' '+p+' ':gr(p)).join('').trim();if(s.length>22)s='…'+s.slice(-21);
+ $('ex').hidden=!x;$('ex').textContent=x?s:'';$('av').classList.toggle('x',x);$('amt').textContent=(x?cs(calc(e)).replace(/\d+/,sp):gr(e))+NB+(set.cur||'₴');$('amt').style.color=F.type==='in'?'var(--grn)':'';fit($('amt'))}
+$('pad').innerHTML=[...'123<456+789−,0='].map(k=>{const o='<+−='.includes(k),n={'<':'Стерти','+':'Плюс','−':'Мінус','=':'Дорівнює',',':'Кома'}[k];return `<button type="button" data-k="${k==='<'?'del':k}" class="${o?'op':''} ${k==='='?'eq':''}" ${n?`aria-label="${n}"`:''}>${k==='<'?ic('era',26):k}</button>`}).join('');
+function key(k){let e=F.amt||'0';const i=Math.max(e.lastIndexOf('+'),e.lastIndexOf('−'))+1,p=e.slice(0,i);let a=e.slice(i);e1('');
+ if(k==='del')e=e.slice(0,-1);
+ else if(k==='+'||k==='−'){if(!a)e=p.slice(0,-1)+k;else if(e!=='0'&&e.length<80)e=e.replace(/,$/,'')+k}
+ else if(k==='='){if(!i)return;const s=calc(e);if(s<=0)return e1('Сума має бути більшою за нуль.');e=cs(s)}
+ else if(k===',')e=a.includes(',')?e:p+(a||'0')+',';
+ else if(!/,\d\d$/.test(a)&&(a.includes(',')||a.length<9))e=p+(a==='0'?k:a+k);
+ F.amt=e==='0'?'':e;amt()}
 function keys(on){const w=$('pw');w.classList.toggle('on',on);w.inert=!on;$('ab').setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const e=[...document.querySelectorAll('#cg .on')].pop();if(!e||!F)return;const b=$('mid'),d=e.getBoundingClientRect().bottom-b.getBoundingClientRect().bottom+8;if(d>0)b.scrollBy({top:d,behavior:calm.matches?'auto':'smooth'})},260)}
 function openForm(t,pl){keys(false);$('form').className=pl?'pl':'';let last;try{last=localStorage.getItem('mf-acc')}catch{}const A=accs(),a=A.find(x=>x.id===last)?.id||A[0].id;
  F=t?{...t,old:t.date,amt:(t.amt/100).toFixed(t.amt%100?2:0).replace('.',','),to:t.to||A.find(x=>x.id!==t.acc)?.id||t.acc,note:t.note||'',par:t.type==='out'?pid(t.cat):null,touched:true}:{type:'out',amt:'',cat:null,acc:a,to:A.find(x=>x.id!==a)?.id||a,date:today(),note:''};
@@ -37,8 +45,8 @@ async function save(btn,err,fn){if(busy)return false;if(!(db&&base&&okM&&okS)){e
  busy=true;if(btn)btn.disabled=true;err('');const t=setTimeout(()=>err('Звʼязок повільний, ще зберігаю…'),8000);
  try{await fn();err('');return true}catch(e){err(why(e));return false}finally{clearTimeout(t);busy=false;if(btn)btn.disabled=false}}
 const e1=s=>$('e1').textContent=s,e2=s=>$('e2').textContent=s,te=s=>s&&toast(s);
-$('f1').onsubmit=async e=>{e.preventDefault();const f=F,a=parse(f.amt||'0');
- if(!f.cat){keys(false);return e1('Обери категорію.')}if(!a){keys(true);return e1('Введи суму.')}
+$('f1').onsubmit=async e=>{e.preventDefault();const f=F,a=calc(f.amt);
+ if(!f.cat){keys(false);return e1('Обери категорію.')}if(a<=0){keys(true);return e1(a?'Сума має бути більшою за нуль.':'Введи суму.')}
  const date=f.touched?f.date:today();if(!date||date>today())return e1('Дата не може бути в майбутньому.');
  const id=f.id||(f.nid??=uid()),t={type:f.type,amt:a,cat:f.cat,acc:f.acc,to:null,date,note:f.note.trim(),at:f.at||Date.now()};
  if(await save($('s1'),e1,async()=>{await putTx(id,date,t);if(f.old&&f.old.slice(0,7)!==date.slice(0,7))await putTx(id,f.old,null)})){try{localStorage.setItem('mf-acc',f.acc)}catch{}$('form').close();render();toast('Збережено')}};
@@ -52,7 +60,7 @@ $('cm').oninput=e=>{if(F)F.note=e.target.value};$('cm').onfocus=()=>$('pad').hid
 $('date').onchange=e=>{if(F){F.date=e.target.value;F.touched=true;form()}};$('dw').onclick=()=>{try{$('date').showPicker()}catch{}};
 $('mn').oninput=e=>{if(M)M.name=e.target.value};$('mp').onchange=e=>{if(M)M.p=e.target.value};$('ma').oninput=e=>{if(M)M.amt=e.target.value};$('q').oninput=()=>{lim=100;render()};
 $('cur').onchange=async e=>{if(!await save(null,te,()=>putSet({cur:e.target.value})))render()};
-addEventListener('keydown',e=>{if(!F||$('mini').open||e.target.matches('input')||e.metaKey||e.ctrlKey)return;const k=e.key==='Backspace'?'del':e.key==='.'?',':e.key;if(/^(\d|,|del)$/.test(k)){e.preventDefault();key(k)}});
+addEventListener('keydown',e=>{if(!F||$('mini').open||e.target.matches('input')||e.metaKey||e.ctrlKey)return;const k=e.key==='Backspace'?'del':({'.':',','-':'−'})[e.key]||e.key;if(/^(\d|[,+−=]|del)$/.test(k)){e.preventDefault();key(k)}});
 $('rst').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await mfRestore(f);$('accd').close();toast('Записи відновлено')}catch{$('accd').close();toast('Це не схоже на копію з цього застосунку')}};
 const A={async bkp(){try{await mfBackup()}catch{$('accd').close();toast('Копію не збережено')}},prev(){off--;render()},next(){off++;render()},add:()=>openForm(),digits(){keys(!$('pw').classList.contains('on'))},close:()=>$('form').close(),accs(){drawAccs();$('accd').showModal()},rest(){CD='*';drawCat();$('catd').showModal()},rez(){$('rezd').showModal();drawRez()},rin:()=>openRez('in'),rout:()=>openRez('out'),delm(){({rez:A.delrez,cat:A.delcat}[M.kind]||A.delacc)()},cats(){CT=F?.type||'out';CO=F?.par||null;$('cmd').showModal();drawCats();$('cmd').scrollTop=0},cedit(){edCat(CD)},
  async delcat(){const c=cat(M.id);if(!c.p&&tops(c.type).length<2)return e2('Потрібна хоча б одна категорія.');const put1=del=>{const o={name:c.name,type:c.type,p:c.type==='out'?c.p||'-':null,i:c.i,c:c.c,del};return save(del?$('delacc'):null,del?e2:te,async()=>{await putSet({cats:{[c.id]:o}});set={...set,cats:{...set.cats,[c.id]:o}}}).then(k=>{if(k){render();if(F)form()}return k})};
