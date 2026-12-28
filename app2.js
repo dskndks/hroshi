@@ -81,8 +81,9 @@ const A={async bkp(){try{await mfBackup()}catch{$('setd').close();toast('Коп�
  async csv(){const c=s=>'"'+String(s??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',n=k=>(k/100).toFixed(2).replace('.',',');
   const s='\ufeffДата;Тип;Сума;Валюта;Категорія;Рахунок;На рахунок;Нотатка\r\n'+tx.map(t=>[t.date,isR(t)?'Резерв':TYPES.find(x=>x[0]===t.type)?.[1],n(t.amt),set.cur||'₴',t.cat?c(cat(t.cat).name):'',c(aname(t.acc)),t.to?c(aname(t.to)):'',c(t.note)].join(';')).join('\r\n');
   try{await dl.save({filename:'operacii.csv',data:s})}catch{$('setd').close();toast('Файл не збережено')}}};
+$('ring').addEventListener('click',e=>{const p=e.target.closest('[data-seg]');if(p||RS&&!e.target.closest('button')){RS=p&&RS!==p.dataset.seg?p.dataset.seg:null;render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!e.target.closest('#thw'))thm(false);if(!b)return;OB=b;const d=b.dataset;
- if(d.a)A[d.a]();else if(d.k)key(d.k);else if(d.x)$(d.x).close();else if(d.tab){tab=d.tab;off=0;lim=100;render();$('sc').scrollTop=0}else if(d.f){flt=d.f;lim=100;render()}else if('th'in d){th=d.th;try{localStorage.setItem('mf-th',th)}catch{}theme();thm(false);render()}
+ if(d.a)A[d.a]();else if(d.k)key(d.k);else if(d.x)$(d.x).close();else if(d.tab){tab=d.tab;off=0;lim=100;render();$('sc').scrollTop=0}else if(d.f){flt=d.f;lim=100;render()}else if('s'in d){th=d.s;try{localStorage.setItem('mf-th',th)}catch{}theme();render()}
  else if(d.per){per=d.per;off=0;try{localStorage.setItem('mf-per',per)}catch{}render()}
  else if(d.tx){const t=tx.find(x=>x.id===d.tx);if(t?.type==='move')openRez('',t);else if(t){$('catd').close();openForm(t)}}
  else if(d.type){if(F.type!==d.type){F.type=d.type;F.cat=null;F.par=null;$('mid').scrollTop=0}form()}else if(d.par){e1('');keys(false);if(F.par===d.par)F.par=null;else{F.par=d.par;if(!F.cat||pid(F.cat)!==d.par)F.cat=d.par}form();tidy();peek('mid','subs')}else if(d.cop){if(CO===d.cop){CO=null;b.setAttribute('aria-expanded',false);shut($('csub'),drawCats)}else{CO=d.cop;hold('cmd',`[data-cop="${CSS.escape(d.cop)}"]`,()=>drawCats(1));peek('cmd','csub')}}else if(d.mto){if(d.mto===M.acc)M.acc=M.to;M.to=d.mto;mdraw();e2('')}else if(d.macc){if(d.macc===M.to)M.to=M.acc;M.acc=d.macc;mdraw();e2('')}else if(d.ico){M.i=d.ico;mdraw()}else if(d.col){M.c=d.col;mdraw()}else if(d.ct){CT=d.ct;drawCats()}else if(d.ced)edCat(d.ced);else if('cadd'in d){M={kind:'cat',type:CT,p:d.cadd,i:'tag',c:d.cadd&&d.cadd!=='-'?cat(d.cadd).c:PAL[6]};mini()}else if(d.cat){keys(false);F.cat=F.type==='out'&&F.cat===d.cat?pid(d.cat):d.cat;e1('');if(F.type==='out'&&!b.classList.contains('kid'))F.par=null;pick();tidy()}else if(d.from){F.acc=d.from;form()}
@@ -121,7 +122,7 @@ async function drop(id){const t=tx.find(x=>x.id===id);if(!t)return;const raw={..
  sc.addEventListener('touchend',()=>end(true));sc.addEventListener('touchcancel',()=>end(false));
  document.addEventListener('click',e=>{if(Date.now()-eat<350){e.stopPropagation();e.preventDefault()}},true);
  for(const id of['accd','catd','rezd','cmd','setd']){const D=$(id);let y=0,d=0,m=0;
-  D.addEventListener('touchstart',e=>{y=e.touches[0].clientY;d=0;m=D.scrollTop<=0&&!e.target.closest('select')?1:0},{passive:true});
+  D.addEventListener('touchstart',e=>{y=e.touches[0].clientY;d=0;m=D.scrollTop<=0&&!e.target.closest('select,#th')?1:0},{passive:true});
   D.addEventListener('touchmove',e=>{if(!m)return;const k=e.touches[0].clientY-y;if(m===1){if(Math.abs(k)<4)return;m=k>0?2:0;if(!m)return}if(e.cancelable)e.preventDefault();d=Math.max(0,k);D.style.transition='none';D.style.translate=`0 ${d}px`},{passive:false});
   const fin=()=>{if(m!==2)return;m=0;eat=Date.now();D.style.transition='';D.offsetHeight;if(d>90)D.close();D.style.translate=''};D.addEventListener('touchend',fin);D.addEventListener('touchcancel',()=>{d=0;fin()});
   D.addEventListener('click',e=>{if(e.target===D&&e.clientY<D.getBoundingClientRect().top)D.close()})}
