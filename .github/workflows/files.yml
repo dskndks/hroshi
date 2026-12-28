@@ -20,16 +20,30 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          r("$('mid').scrollTop=0;if(F.par)peek('mid','subs')}","$('mid').scrollTop=0;if(F.par)peek('mid','subs');if(!F.id)setTimeout(()=>{if(F&&!F.id&&!F.cat)keys(true)},80)}")
-          r("else if(d.par){e1('');","else if(d.par){e1('');keys(false);")
-          r("else if(d.cat){F.cat=","else if(d.cat){keys(false);F.cat=")
-          r('Версія 8','Версія 9')
-          s=s.replace('?v=8','?v=9')
-          r('mf-8','mf-9')
+          cut("#pad{display:grid;","\n","#pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0 0}#pad button{height:clamp(44px,6.2dvh,52px);font-size:24px;font-weight:600;display:grid;place-items:center;border-radius:16px;background:var(--up)}#pad button:active{background:var(--on)}#pad .op{background:#cdb4f626;color:var(--lil);font-size:25px}#pad .op:active{background:#cdb4f659}#pad .eq{grid-column:span 2}#av{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;text-align:left}#ex{font-size:13px;line-height:1.3;color:var(--sf);white-space:nowrap}#av.x #amt{font-size:25px}")
+          r("#amt{flex:1;min-width:0;text-align:left;","#amt{line-height:1.2;")
+          r('<span id="amt" aria-live="polite"></span>','<span id="av"><span id="ex" hidden></span><span id="amt" aria-live="polite"></span></span>')
+          cut("function amt(){","\nfunction keys(on)","""const NB=String.fromCharCode(160),ops=/[+−]/,calc=e=>(e||'').split(/(?=[+−])/).reduce((s,t)=>{const m=t[0]==='−',n=parse(t.replace(ops,'').replace(/,$/,'')||'0')||0;return s+(m?-n:n)},0),cs=k=>(k/100).toFixed(k%100?2:0).replace('.',',').replace('-','−'),sp=a=>a.replace(/\\B(?=(\\d{3})+$)/g,NB),gr=n=>{const [a,d]=n.split(',');return sp(a)+(d===undefined?'':','+d)};
+          function amt(){const e=F.amt||'0',x=ops.test(e);let s=e.split(/([+−])/).map(p=>ops.test(p)?' '+p+' ':gr(p)).join('').trim();if(s.length>22)s='…'+s.slice(-21);
+           $('ex').hidden=!x;$('ex').textContent=x?s:'';$('av').classList.toggle('x',x);$('amt').textContent=(x?cs(calc(e)).replace(/\\d+/,sp):gr(e))+NB+(set.cur||'₴');$('amt').style.color=F.type==='in'?'var(--grn)':'';fit($('amt'))}
+          $('pad').innerHTML=[...'123<456+789−,0='].map(k=>{const o='<+−='.includes(k),n={'<':'Стерти','+':'Плюс','−':'Мінус','=':'Дорівнює',',':'Кома'}[k];return `<button type="button" data-k="${k==='<'?'del':k}" class="${o?'op':''} ${k==='='?'eq':''}" ${n?`aria-label="${n}"`:''}>${k==='<'?ic('era',26):k}</button>`}).join('');
+          function key(k){let e=F.amt||'0';const i=Math.max(e.lastIndexOf('+'),e.lastIndexOf('−'))+1,p=e.slice(0,i);let a=e.slice(i);e1('');
+           if(k==='del')e=e.slice(0,-1);
+           else if(k==='+'||k==='−'){if(!a)e=p.slice(0,-1)+k;else if(e!=='0'&&e.length<80)e=e.replace(/,$/,'')+k}
+           else if(k==='='){if(!i)return;const s=calc(e);if(s<=0)return e1('Сума має бути більшою за нуль.');e=cs(s)}
+           else if(k===',')e=a.includes(',')?e:p+(a||'0')+',';
+           else if(!/,\\d\\d$/.test(a)&&(a.includes(',')||a.length<9))e=p+(a==='0'?k:a+k);
+           F.amt=e==='0'?'':e;amt()}""")
+          r("const f=F,a=parse(f.amt||'0');","const f=F,a=calc(f.amt);")
+          r("if(!a){keys(true);return e1('Введи суму.')}","if(a<=0){keys(true);return e1(a?'Сума має бути більшою за нуль.':'Введи суму.')}")
+          r("e.key==='.'?',':e.key;if(/^(\\d|,|del)$/.test(k))","({'.':',','-':'−'})[e.key]||e.key;if(/^(\\d|[,+−=]|del)$/.test(k))")
+          r('Версія 9','Версія 10')
+          s=s.replace('?v=9','?v=10')
+          r('mf-9','mf-10')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Keypad opens first' && git push
+          git add -A && git commit -m 'Calculator keypad' && git push
