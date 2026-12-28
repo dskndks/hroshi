@@ -20,20 +20,21 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          r("#mid{flex:1;overflow-y:auto;scrollbar-width:none}","#mid{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:none;touch-action:pan-y;scrollbar-width:none}#mid button,#mid label{touch-action:pan-y}#mid .scr,#mid .scr button{touch-action:pan-x pan-y}#form,#pad button,#types button{touch-action:none}#accd,#catd,#rezd,#cmd,#mini{overflow-x:hidden}")
-          r("if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));","""if('serviceWorker'in navigator){const W=navigator.serviceWorker;let had=!!W.controller;
-          const go=()=>document.querySelector('dialog[open]')?setTimeout(go,2000):location.reload();
-          W.addEventListener('controllerchange',()=>{if(had)go();had=true});
-          addEventListener('load',()=>W.register('sw.js',{updateViaCache:'none'}).then(g=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{}))}""")
-          r('font-size:16px"></div></div></dialog>','font-size:16px"></div><p class="sf" style="text-align:center;margin-top:16px">Версія 6</p></div></dialog>')
-          r("c.addAll(F)","c.addAll(F.map(u=>new Request(u,{cache:'reload'})))")
-          r("const net=fetch(e.request).then(","const net=(nav?fetch(e.request.url,{cache:'no-cache'}):fetch(e.request)).then(")
-          s=s.replace('?v=5','?v=6')
-          r('mf-5','mf-6')
+          cut("#amt{text-align:center;","\n","#amt{flex:1;min-width:0;text-align:left;font-size:30px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}#nb{display:flex;gap:10px;margin-top:2px}#ab{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:62px;border-radius:22px;background:var(--up);padding:0 16px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s}#ab[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--lil)}#ab .chv{color:var(--sf);rotate:180deg}#ab[aria-expanded=true] .chv{rotate:0deg}#s1{width:auto;flex:none;padding:0 24px;border-radius:22px;min-height:62px}#pw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.2,.8,.3,1)}#pw.on{grid-template-rows:1fr}#pw>div{overflow:hidden;min-height:0}#fh{display:flex;align-items:center;gap:10px}#fh .seg{flex:1;margin:0}#fh h1{position:absolute;width:1px;height:1px;overflow:hidden;margin:0}#fh .seg button{font-size:15px}#mid{margin-top:12px}")
+          cut('<div class="bt top"><button type="button" class="rnd" data-a="close"','<div id="mid">','<div id="fh"><button type="button" class="rnd" data-a="close" aria-label="Закрити" data-i="x"></button><h1 id="ft"></h1><div class="seg" id="types"></div><button type="button" class="rnd" id="del" data-a="del" aria-label="Видалити операцію" data-i="bin" style="color:var(--pnk)"></button></div>\n')
+          r('<div id="pad"></div><button class="big" id="s1">Зберегти</button>','<div id="nb"><button type="button" id="ab" data-a="digits" aria-expanded="false" aria-controls="pw"><span id="amt" aria-live="polite"></span><span class="chv" data-i="dn"></span></button><button class="big" id="s1">Зберегти</button></div><div id="pw" inert><div><div id="pad"></div></div></div>')
+          r("#pad{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 0}","#pad{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 0}")
+          r("function openForm(t,pl){","""function keys(on){const w=$('pw');w.classList.toggle('on',on);w.inert=!on;$('ab').setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const e=[...document.querySelectorAll('#cg .on')].pop();if(!e||!F)return;const b=$('mid'),d=e.getBoundingClientRect().bottom-b.getBoundingClientRect().bottom+8;if(d>0)b.scrollBy({top:d,behavior:calm.matches?'auto':'smooth'})},260)}
+          function openForm(t,pl){keys(false);""")
+          r("add:()=>openForm(),","add:()=>openForm(),digits(){keys(!$('pw').classList.contains('on'))},")
+          r("if(!a)return e1('Введи суму.');if(!f.cat)return e1('Обери категорію.');","if(!f.cat){keys(false);return e1('Обери категорію.')}if(!a){keys(true);return e1('Введи суму.')}")
+          r('Версія 6','Версія 7')
+          s=s.replace('?v=6','?v=7')
+          r('mf-6','mf-7')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Auto update, steady list' && git push
+          git add -A && git commit -m 'Full screen category list' && git push
