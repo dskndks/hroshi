@@ -9,11 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - name: update app
         run: |
-          git checkout ad24c78 -- index.html app.css store.js app1.js app2.js sw.js
           python3 - <<'EOF'
           N=['index.html','app.css','store.js','app1.js','app2.js','sw.js'];Z='\n@@@\n'
           s=Z.join(open(f).read() for f in N)
@@ -23,23 +20,35 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          cut("border-radius:44px;overflow:hidden;translate:0 0;opacity:0;scale:.12;","#pw.nt{","border-radius:32px;overflow:hidden;translate:0 0;opacity:0;scale:.88;transform-origin:var(--ox,50%) var(--oy,20%);transition:scale .2s ease-in,border-radius .2s,opacity .14s ease-in,overlay .28s allow-discrete,display .28s allow-discrete}#form::backdrop{background:var(--bg);opacity:0;transition:opacity .18s ease-out .1s}#form[open]::backdrop{opacity:1;transition:opacity .14s ease-out}@starting-style{#form[open]::backdrop{opacity:0}}#form[open]{opacity:1;scale:1;border-radius:0;transition:scale .36s cubic-bezier(.2,.8,.2,1),border-radius .36s,opacity .2s ease-out .08s,overlay .36s allow-discrete,display .36s allow-discrete}@starting-style{#form[open]{opacity:0;scale:.88;border-radius:32px}}#mid{margin-left:-8px;margin-right:-8px;padding:0 8px}.grp{margin:4px -8px;padding:0 8px 6px;border-radius:20px;background:var(--up)}#cg .grp .hd{margin:0 -8px;padding:2px 8px 0;border-radius:20px 20px 0 0;background:var(--up)}#cg .grp .row{background:none}.grp .lil .ico{background:var(--on)!important}.grp.an,#cg .grp.an .hd{animation:gin .3s ease-out}@keyframes gin{from{background:var(--bg)}}#cg .grp.out,#cg .grp.out .hd{background:var(--bg);transition:background .2s}.grp.an .kid{animation:kin .3s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*28ms + 40ms)}@keyframes kin{from{opacity:0;translate:0 -10px}}#cg .row{position:relative;isolation:isolate}.hl{position:absolute;z-index:-1;inset:1px -8px;border-radius:14px;background:var(--on)}.kid .hl{inset:1px 0 1px 18px}#cg .grp .kid{z-index:1;padding-right:12px}#cg .grp .kid.on{z-index:0}")
-          r("I=(c,z)=>`<span class=\"ico\"","HL='<span class=\"hl\"></span>',I=(c,z)=>`<span class=\"ico\"")
-          r("return `<div><div class=\"hd\">","return `<div class=\"${o?'grp':''} ${o&&sw?'an':''}\"><div class=\"hd\">")
-          r("${press(s)}>${I(c,22)}","${press(s)}>${s&&!out?HL:''}${I(c,22)}")
-          r("""${kids(c.id).map(x=>`<button type="button" class="row kid ${x.id===F.cat?'on':''}" data-cat""","""${kids(c.id).map((x,i)=>`<button type="button" style="--i:${i}" class="row kid ${x.id===F.cat?'on':''}" data-cat""")
-          r("${press(x.id===F.cat)}>${I(x,19)}","${press(x.id===F.cat)}>${x.id===F.cat?HL:''}${I(x,19)}")
-          r("class=\"row ${k?'kid':''} lil\" data-a=\"newcat\"","class=\"row ${k?'kid':''} lil\" style=\"--i:7\" data-a=\"newcat\"")
-          r("let PO=null;","let PO=null;\nfunction pick(){const q=()=>document.querySelector('#cg .hl')?.getBoundingClientRect();let a=q();form();const b=q();if(!b||calm.matches)return;if(F.type==='in')a=null;document.querySelector('#cg .hl').animate(a?[{transform:`translateY(${a.top-b.top}px)`},{transform:'none'}]:[{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:a?300:220,easing:'cubic-bezier(.2,.8,.2,1)'})}")
-          r("?pid(d.cat):d.cat;e1('');form()}","?pid(d.cat):d.cat;e1('');pick()}")
-          r("F.par=null;b.setAttribute('aria-expanded',false);shut($('subs')","F.par=null;b.setAttribute('aria-expanded',false);b.closest('.grp')?.classList.add('out');shut($('subs')")
-          r('Версія 13','Версія 15')
-          s=s.replace('?v=13','?v=15')
-          r('mf-13','mf-15')
+          cut("#form{inset:0;height:100%;","#mid{margin-left:-8px","#form{inset:calc(var(--st) + 10px) 0 0;height:auto;max-height:none;border-radius:28px 28px 0 0;overflow:hidden;transition:translate .38s cubic-bezier(.32,.72,0,1),overlay .38s allow-discrete,display .38s allow-discrete}#form[open]{transition-duration:.52s}main,nav{transition:scale .52s cubic-bezier(.32,.72,0,1)}body:has(#form[open]) :is(main,nav){scale:.94}#form::before{content:'';position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--on)}")
+          r("padding:calc(var(--st) + 14px) 20px var(--sb)}\n","padding:22px 20px var(--sb)}\n")
+          r("body::before,#form::before{","body::before{")
+          r("#form::before{position:absolute}","")
+          r("if(!calm.matches)$('pad').animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:400,delay:130,fill:'backwards',easing:'cubic-bezier(.2,.9,.25,1)'})","")
+          r("let OB=null,NW=null;","let NW=null;")
+          cut("function grow(e){","function pop(){","")
+          r("grow(pl||OB);","")
+          r("OB=b;","")
+          cut("grow(document.querySelector(`#in","if(!f.id){NW=","")
+          r("e.animate([{height:0,opacity:0,transform:'scale(.6)'},{height:h,opacity:1,transform:'none'}],{duration:460,delay:190,fill:'backwards',easing:'cubic-bezier(.2,1.25,.35,1)'})","e.animate([{height:0,opacity:0},{height:h,opacity:0,offset:.5},{height:h,opacity:1}],{duration:480,delay:240,fill:'backwards',easing:'ease-out'})")
+          r("if(go){openForm(null,P.firstElementChild);setTimeout(()=>{box.style.transform='';z()},calm.matches?0:300)}else{back(box);z()}","back(box);z();if(go)openForm()")
+          r("for(const id of['accd','catd','rezd','cmd','setd'])","for(const id of['accd','catd','rezd','cmd','setd','form'])")
+          r("m=D.scrollTop<=0&&!e.target.closest('select')?1:0}","m=D.scrollTop<=0&&!e.target.closest('select,input,#pad')&&!(id==='form'&&$('mid').scrollTop>0&&e.target.closest('#mid'))?1:0}")
+          r("const o=out&&c.id===F.par,","const h=out&&kids(c.id).length>0,o=h&&c.id===F.par,")
+          r("data-${out?'par':'cat'}=\"${esc(c.id)}\" ${out?`aria-expanded=\"${o}\"`:''}","data-${h?'par':'cat'}=\"${esc(c.id)}\" ${h?`aria-expanded=\"${o}\"`:''}")
+          r("${s&&!out?HL:''}","${s&&!h?HL:''}")
+          r("${out?`<span class=\"sf chv\">${ic('dn',20)}</span>`:''}</button></div>","${h?`<span class=\"sf chv\">${ic('dn',20)}</span>`:''}</button></div>")
+          r("const q=()=>document.querySelector('#cg .hl')?.getBoundingClientRect();let a=q();","const q=()=>document.querySelector('#cg .kid .hl')?.getBoundingClientRect();let a=q();")
+          r("const b=q();if(!b||calm.matches)return;if(F.type==='in')a=null;document.querySelector('#cg .hl').animate(","const b=q(),e=document.querySelector('#cg .hl');if(!b)a=null;if(!e||calm.matches)return;e.animate(")
+          r("?pid(d.cat):d.cat;e1('');pick()}","?pid(d.cat):d.cat;e1('');if(F.type==='out'&&!b.classList.contains('kid')){F.par=null;hold('mid',`[data-cat=\"${CSS.escape(d.cat)}\"]`,pick)}else pick()}")
+          r("dialog::backdrop{background:var(--bd);transition:opacity .3s;opacity:1}","dialog::backdrop{background:var(--bd);transition:opacity .3s;opacity:1}dialog:not([open])::backdrop{opacity:0}")
+          r('Версія 15','Версія 16')
+          s=s.replace('?v=15','?v=16')
+          r('mf-15','mf-16')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Revert triangles, calm form animation, category panel' && git push
+          git add -A && git commit -m 'Bottom sheet form, no empty subcategories' && git push
