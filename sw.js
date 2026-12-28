@@ -1,4 +1,4 @@
-const C='mf-4',F=['./','app.css?v=4','store.js?v=4','app1.js?v=4','app2.js?v=4','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='mf-5',F=['./','app.css?v=5','store.js?v=5','app1.js?v=5','app2.js?v=5','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Спершу мережа, щоб приходили оновлення; без інтернету відкривається збережене

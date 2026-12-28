@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="app.css?v=4"><script src="store.js?v=4"></script></head><body>
+<link rel="stylesheet" href="app.css?v=5"><script src="store.js?v=5"></script></head><body>
 <div id="pull" aria-hidden="true"><span data-i="plus"></span><b id="pt" style="font-weight:600"></b></div>
 <main id="sc"><div id="in">
 <div id="note" role="status">Завантажую твої записи…</div>
@@ -28,11 +28,10 @@
 <nav aria-label="Розділи"><div><button data-tab="home"><span data-i="home"></span>Огляд</button><button data-tab="stat"><span data-i="stat"></span>Статистика</button></div></nav>
 <dialog id="form" aria-label="Операція"><form id="f1"><div class="bt top"><button type="button" class="rnd" data-a="close" aria-label="Закрити" data-i="x"></button><h1 id="ft" style="font-size:21px"></h1><button type="button" class="rnd" id="del" data-a="del" aria-label="Видалити операцію" data-i="bin" style="color:var(--pnk)"></button></div>
 <div class="seg" id="types"></div>
-<div id="mid"><div id="amt" aria-live="polite"></div>
-<div class="scr" id="ac"></div>
-<div class="scr" id="fq" style="margin-top:12px"></div>
+<div id="amt" aria-live="polite"></div>
+<div id="mid"><div id="aw"><div class="scr" id="ac"></div><label class="chip" id="dw"><span id="dn"></span><input id="date" type="date" aria-label="Дата"></label></div>
 <div id="cg"></div><button type="button" class="lil" data-a="cats" style="width:100%;margin-top:4px">Редагувати категорії</button>
-<div style="display:flex;gap:8px;margin-top:12px"><input id="cm" maxlength="120" autocomplete="off" placeholder="Нотатка" aria-label="Нотатка" style="flex:1;height:46px"><label class="chip" id="dw" style="height:46px;border-radius:16px"><span id="dn"></span><input id="date" type="date" aria-label="Дата"></label></div></div>
+<div style="display:flex;gap:8px;margin-top:12px"><input id="cm" maxlength="120" autocomplete="off" placeholder="Нотатка" aria-label="Нотатка" style="flex:1;height:46px"></div></div>
 <p class="err" id="e1" role="alert"></p><div id="pad"></div><button class="big" id="s1">Зберегти</button></form></dialog>
 <dialog id="accd" aria-labelledby="adt"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="adt" style="font-size:21px">Рахунки</h1><button class="rnd" data-x="accd" aria-label="Закрити" data-i="x"></button></div><div id="al"></div><button class="quiet" data-a="newacc" style="width:100%;margin-top:10px">Додати рахунок</button>
 <button class="quiet" data-a="cats" style="width:100%;margin-top:8px">Категорії</button>
@@ -46,4 +45,4 @@
 <div id="mbox"><p class="sf" id="mat" style="margin:14px 0 6px"></p><div class="scr" id="mac"></div></div><div id="ibox"><div id="pbox"><label for="mp">Головна категорія</label><select id="mp" style="background:#2e2937"></select></div><p class="sf" style="margin:14px 0 6px">Колір</p><div id="sw"></div><p class="sf" style="margin:12px 0 6px">Значок</p><div id="ig"></div></div>
 <p class="err" id="e2" role="alert"></p><button class="big" id="s2">Зберегти</button><button type="button" id="delacc" data-a="delm" style="width:100%;margin-top:6px;color:var(--pnk)">Видалити</button></form></dialog>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Повернути</button></div>
-<script src="app1.js?v=4"></script><script src="app2.js?v=4"></script></body></html>
+<script src="app1.js?v=5"></script><script src="app2.js?v=5"></script></body></html>
