@@ -1,0 +1,68 @@
+name: files
+on:
+  push:
+    paths: ['.github/workflows/files.yml']
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: store.js
+        run: |
+          cat > store.js <<'EOF'
+          {
+          // Сховище на телефоні: ті самі документи, що й у версії Claude, але в localStorage
+          const K='mf-data',L=[];let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}
+          const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),mg=(a,b)=>{const o={...a};for(const k in b)o[k]=obj(b[k])?mg(obj(o[k])?o[k]:{},b[k]):b[k];return o};
+          const fire=()=>L.forEach(f=>f()),keep=N=>{try{localStorage.setItem(K,JSON.stringify(N))}catch{throw{code:'quota_exceeded'}}S=N;fire()};
+          const M={fromCache:false,hasPendingWrites:false},snap=p=>({id:p.split('/').pop(),exists:p in S,data:()=>S[p],metadata:M}),on=(f,g)=>{const h=()=>f(g());L.push(h);setTimeout(h);return()=>L.splice(L.indexOf(h),1)};
+          const db={doc:p=>({get:async()=>snap(p),set:async d=>keep({...S,[p]:d}),update:async d=>keep({...S,[p]:mg(S[p],d)}),onSnapshot:f=>on(f,()=>snap(p))}),
+           collection:c=>({onSnapshot:f=>on(f,()=>({docs:Object.keys(S).filter(k=>k.startsWith(c+'/')).map(snap),metadata:M}))})};
+          const give=async({filename,data})=>{const f=new File([data],filename,{type:filename.endsWith('.csv')?'text/csv':'application/json'});
+           if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')throw e}return}
+           const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
+          window.claude={use:async n=>({db,user:{id:async()=>'me'},downloads:{save:give}})[n]||null};
+          window.mfBackup=()=>give({filename:'hroshi-kopiia.json',data:JSON.stringify({app:'mf',v:1,data:S})});
+          window.mfRestore=async f=>{const j=JSON.parse(await f.text());if(j?.app!=='mf'||!obj(j.data)||!Object.entries(j.data).every(([k,v])=>k.startsWith('data/users/me/')&&obj(v)))throw 0;keep(mg(S,j.data))};
+          addEventListener('storage',e=>{if(e.key===K){try{S=JSON.parse(e.newValue)||{};fire()}catch{}}});
+          navigator.storage?.persist?.().catch(()=>{});
+          if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+          }
+          EOF
+      - name: sw.js and manifest
+        run: |
+          cat > sw.js <<'EOF'
+          const C='mf-1',F=['./','app.css','store.js','app1.js','app2.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+          self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+          self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+          // Спершу мережа, щоб приходили оновлення; без інтернету відкривається збережене
+          self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const nav=e.request.mode==='navigate',key=nav?'./':e.request;
+           e.respondWith((async()=>{const c=await caches.open(C),old=await c.match(key);
+            const net=fetch(e.request).then(r=>{if(r.ok||r.type==='opaque')c.put(key,r.clone());return r});
+            if(!nav&&old){net.catch(()=>{});return old}
+            if(old){const t=new Promise(r=>setTimeout(()=>r(old.clone()),2500));return Promise.race([net.then(r=>r.ok?r:old),t]).catch(()=>old)}
+            return net})())});
+          EOF
+          cat > manifest.webmanifest <<'EOF'
+          {"name":"Грошовий потік","short_name":"Гроші","lang":"uk","start_url":"./","scope":"./","display":"standalone","background_color":"#17141c","theme_color":"#17141c","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+          EOF
+      - name: icons
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pillow
+          /tmp/v/bin/python - <<'EOF'
+          from PIL import Image, ImageDraw
+          k=8
+          i=Image.new('RGB',(180*k,180*k),'#17141c');d=ImageDraw.Draw(i)
+          for x,y,w,h,r,c in [(28,28,68,78,15,'#cdb4f6'),(104,28,48,46,13,'#f2ba8a'),(104,82,48,70,13,'#9fe3b0'),(28,114,68,38,13,'#f0dc8c'),(58,48,8,38,4,'#17141c'),(43,63,38,8,4,'#17141c')]:
+              d.rounded_rectangle([x*k,y*k,(x+w)*k-1,(y+h)*k-1],r*k,fill=c)
+          for n in (180,192,512):
+              i.resize((n,n),Image.LANCZOS).save(f'icon-{n}.png')
+          EOF
+      - name: commit
+        run: |
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -m 'Add icons and service files' && git push
