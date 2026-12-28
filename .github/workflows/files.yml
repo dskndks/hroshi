@@ -20,33 +20,33 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          r("#bc{display:flex;align-items:center;gap:6px;font-weight:600;padding:0 8px 0 0;margin-top:4px}",".drw{display:grid;grid-template-rows:1fr}.drw>div{overflow:hidden;min-height:0}.drw.an{animation:drw .26s cubic-bezier(.2,.8,.3,1)}@keyframes drw{from{grid-template-rows:0fr;opacity:0}}#cg .drw{grid-column:1/-1}.subs{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-radius:18px}#cg .subs button{flex-direction:row;min-height:44px;border-radius:22px;padding:0 10px;gap:6px;font-size:14px}#mid #amt{position:sticky;top:0;margin:0;padding:10px 0 8px;z-index:2;background:var(--bg)}.chv{display:grid;transition:rotate .2s}[aria-expanded=true] .chv{rotate:180deg}.pr{display:flex;align-items:center;gap:4px}.pr .row{flex:1;min-width:0}.pr .rnd{margin-right:-13px}")
-          r('<button type="button" id="bc" data-a="up" hidden></button>','')
-          r("fwd:'<path","dn:'<path d=\"M6 9.500L12 15.500L18 9.500\"/>',fwd:'<path")
-          cut("const P=out&&F.par?cat(F.par)","const Q=","const T=tops(F.type),n={},sw=F.par!==PO;PO=F.par;\n if(out)for(const t of tx.slice(0,200))if(t.type==='out'&&cat(t.cat).p)n[t.cat]=(n[t.cat]||0)+1;\n ")
-          r('data-cat="${esc(c.id)}">${ic(c.i,20,c.c)}','data-cat="${esc(c.id)}" ${press(c.id===F.cat)}>${ic(c.i,20,c.c)}')
-          cut(" $('bc').hidden=!P;"," if($('cm')!==",""" const B=(c,on,at,z=26)=>`<button type="button" ${at}="${esc(c.id)}" ${press(on)} style="background:${c.c}${on?'38':'1c'};border-color:${on?c.c:'transparent'}">${ic(c.i,z,c.c)}${esc(c.name)}</button>`,H=T.map(c=>B(c,!!F.cat&&c.id===(out?pid(F.cat):F.cat),out?`aria-expanded="${c.id===F.par}" data-par`:'data-cat')),x=out&&F.par?T.findIndex(c=>c.id===F.par):-1;
-           if(x>=0){const P=T[x];H.splice(Math.min((x>>2)*4+4,T.length),0,`<div class="drw ${sw?'an':''}" id="subs"><div><div class="subs" style="background:${P.c}14">${kids(P.id).map(c=>B(c,c.id===F.cat,'data-cat',20)).join('')}<button type="button" data-a="newcat" style="background:var(--up)">${ic('plus',20)}Своя</button></div></div></div>`)}
-           $('cg').innerHTML=H.join('')+(out?'':`<button type="button" data-a="newcat" style="background:var(--up)">${ic('plus',26)}Своя</button>`);
+          cut("#cg{display:grid;grid-template-columns:repeat(4","\n","#cg{margin-top:8px}#cg .row,#cg .hd{background:var(--bg)}#cg .row{min-height:52px;padding-right:4px}#cg .kid.row{min-height:46px}#cg .hd{position:sticky;top:0;z-index:1}#cg .on .mid{color:var(--tx);font-weight:700}#cg small{margin-top:1px}#aw{display:flex;align-items:center;gap:8px}#aw .scr{flex:1;min-width:0}")
+          cut("#cg .drw{grid-column:1/-1}",".chv{display:grid","")
+          r('<div id="mid"><div id="amt" aria-live="polite"></div>\n<div class="scr" id="ac"></div>\n<div class="scr" id="fq" style="margin-top:12px"></div>\n','<div id="amt" aria-live="polite"></div>\n<div id="mid"><div id="aw"><div class="scr" id="ac"></div><label class="chip" id="dw"><span id="dn"></span><input id="date" type="date" aria-label="Дата"></label></div>\n')
+          r('style="flex:1;height:46px"><label class="chip" id="dw" style="height:46px;border-radius:16px"><span id="dn"></span><input id="date" type="date" aria-label="Дата"></label></div>','style="flex:1;height:46px"></div>')
+          r("dn:'<path","ok:'<path d=\"M5 12.500L10 17.500L19 7.500\" stroke-width=\"2.200\"/>',dn:'<path")
+          cut("const T=tops(F.type)"," if($('cm')!==","""const sw=F.par!==PO,ck=c=>`<span style="display:grid">${ic('ok',22,c.c)}</span>`,I=(c,z)=>`<span class="ico" style="background:${c.c}24">${ic(c.i,z,c.c)}</span>`;PO=F.par;
+           const N=(k,n)=>`<button type="button" class="row ${k?'kid':''} lil" data-a="newcat"><span class="ico" style="background:var(--up)">${ic('plus',k?18:22)}</span><span class="mid">${n}</span></button>`;
+           $('cg').innerHTML=tops(F.type).map(c=>{const o=out&&c.id===F.par,s=!!F.cat&&(out?pid(F.cat):F.cat)===c.id,k=s&&F.cat!==c.id;
+            return `<div><div class="hd"><button type="button" class="row ${s?'on':''}" data-${out?'par':'cat'}="${esc(c.id)}" ${out?`aria-expanded="${o}"`:''} ${press(s)}>${I(c,22)}<span class="mid">${esc(c.name)}${k&&!o?`<small>${esc(cat(F.cat).name)}</small>`:''}</span>${s&&(!k||!o)?ck(c):''}${out?`<span class="sf chv">${ic('dn',20)}</span>`:''}</button></div>${o?`<div class="drw ${sw?'an':''}" id="subs"><div>${kids(c.id).map(x=>`<button type="button" class="row kid ${x.id===F.cat?'on':''}" data-cat="${esc(x.id)}" ${press(x.id===F.cat)}>${I(x,19)}<span class="mid">${esc(x.name)}</span>${x.id===F.cat?ck(x):''}</button>`).join('')+N(1,'Своя підкатегорія')}</div></div>`:''}</div>`}).join('')+(out?'':N(0,'Своя категорія'));
           """)
-          r("const chips=(k,v)=>","""const calm=matchMedia('(prefers-reduced-motion:reduce)');let PO=null;
-          function shut(e,f){if(!e||calm.matches)return f();e.animate([{gridTemplateRows:'1fr',opacity:1},{gridTemplateRows:'0fr',opacity:0}],{duration:180,easing:'ease-in',fill:'forwards'}).onfinish=f}
-          function peek(box,id){setTimeout(()=>{const e=$(id);if(!e)return;const b=$(box),r=e.getBoundingClientRect(),q=b.getBoundingClientRect(),d=Math.min(r.bottom-q.bottom+14,r.top-q.top-(box==='mid'?$('amt').offsetHeight:0)-88);if(d>0)b.scrollBy({top:d,behavior:calm.matches?'auto':'smooth'})},270)}
-          const chips=(k,v)=>""")
-          r("$('form').showModal();form();$('mid').scrollTop=0}","PO=F.par;$('form').showModal();form();$('mid').scrollTop=0;if(F.par)peek('mid','subs')}")
-          r("up(){F.par=null;form()},","")
-          r("else if(d.par){F.par=F.cat=d.par;e1('');form();$('mid').scrollTop=0}","else if(d.par){e1('');if(F.par===d.par&&F.cat===d.par){F.par=null;shut($('subs'),()=>{if(F)form()})}else{F.par=F.cat=d.par;form();peek('mid','subs')}}else if(d.cop){if(CO===d.cop){CO=null;b.setAttribute('aria-expanded',false);shut($('csub'),drawCats)}else{CO=d.cop;drawCats(1);peek('cmd','csub')}}")
-          r("CT='out'","CT='out',CO=null",1)
-          r("cats(){CT=F?.type||'out';","cats(){CT=F?.type||'out';CO=F?.par||null;")
-          r("function drawCats(){","function drawCats(an){")
-          cut(" $('cml').innerHTML=tops(CT)","\nfunction drawRez(){",""" const G=c=>{const o=c.id===CO;return `<div class="pr"><button class="row" data-cop="${esc(c.id)}" aria-expanded="${o}"><span class="ico" style="background:${c.c}24">${ic(c.i,22,c.c)}</span><span class="mid">${esc(c.name)}</span><span class="sf chv">${ic('dn',20)}</span></button><button class="rnd" style="background:none;color:var(--sf)" data-ced="${esc(c.id)}" aria-label="Змінити: ${esc(c.name)}">${ic('pen',18)}</button></div>${o?`<div class="drw ${an===1?'an':''}" id="csub"><div>${kids(c.id).map(k=>R(k,1)).join('')+P(c.id,'Підкатегорія',1)}</div></div>`:''}`};
-           $('cml').innerHTML=tops(CT).map(c=>CT==='out'?G(c):R(c)).join('')+P(CT==='out'?'-':'',CT==='out'?'Головна категорія':'Категорія доходу')}""")
-          s=s.replace('?v=3','?v=4')
-          r('mf-3','mf-4')
+          cut("function peek(box,id)","const chips=","""function peek(box,id){setTimeout(()=>{const e=$(id)?.parentElement;if(!e)return;const b=$(box),r=e.getBoundingClientRect(),q=b.getBoundingClientRect(),d=Math.min(r.bottom-q.bottom+8,r.top-q.top);if(d>0)b.scrollBy({top:d,behavior:calm.matches?'auto':'smooth'})},270)}
+          function hold(box,s,f){const y=()=>document.querySelector(s)?.getBoundingClientRect().top||0,a=y();f();$(box).scrollTop+=y()-a}
+          """)
+          cut("else if(d.par){e1('')","else if(d.macc)","""else if(d.par){e1('');if(F.par===d.par){F.par=null;b.setAttribute('aria-expanded',false);shut($('subs'),()=>{if(F)form()})}else{F.par=d.par;if(!F.cat||pid(F.cat)!==d.par)F.cat=d.par;hold('mid',`[data-par="${CSS.escape(d.par)}"]`,form);peek('mid','subs')}}else if(d.cop){if(CO===d.cop){CO=null;b.setAttribute('aria-expanded',false);shut($('csub'),drawCats)}else{CO=d.cop;hold('cmd',`[data-cop="${CSS.escape(d.cop)}"]`,()=>drawCats(1));peek('cmd','csub')}}""")
+          r("else if(d.cat){F.cat=d.cat;if(F.type==='out')F.par=pid(d.cat);","else if(d.cat){F.cat=F.type==='out'&&F.cat===d.cat?pid(d.cat):d.cat;")
+          r("""</div></div>`:''}`};
+           $('cml').innerHTML=""","""</div></div>`:''}</div>`};
+           $('cml').innerHTML=""")
+          r("""return `<div class="pr"><button""","""return `<div><div class="pr"><button""")
+          r("F.cat=null;F.par=null}form()}else if(d.par)","F.cat=null;F.par=null;$('mid').scrollTop=0}form()}else if(d.par)")
+          r("#aw .scr{flex:1;min-width:0}","#aw .scr{flex:1;min-width:0}#dw{height:44px}")
+          s=s.replace('?v=4','?v=5')
+          r('mf-4','mf-5')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Expand subcategories in place' && git push
+          git add -A && git commit -m 'Category list' && git push
