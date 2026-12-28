@@ -20,24 +20,16 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          r("d===today()?'Сьогодні':d===plus(today(),-1)?'Вчора':(s=>s[0].toUpperCase()","d===today()?'Сьогодні, '+dm(d):d===plus(today(),-1)?'Вчора, '+dm(d):(s=>s[0].toUpperCase()")
-          r("const long=d=>","const dm=d=>dt(d).toLocaleDateString('uk-UA',{day:'numeric',month:'long'});\nconst long=d=>")
-          r("s=[t.type==='move'?aname(t.acc)+' → '+aname(t.to):aname(t.acc),t.note]","s=[short(t.date),t.type==='move'?aname(t.acc)+' → '+aname(t.to):aname(t.acc),t.note]")
-          cut("$('dn').textContent=",";amt()}","$('dn').textContent=F.date?long(F.date):'Обери дату'")
-          r('<label class="chip" id="dw"><span id="dn"></span><input id="date" type="date" aria-label="Дата"></label></div>','</div><label id="dw"><span data-i="cal" style="display:grid;color:var(--lil)"></span><span id="dn"></span><span class="sf chv" data-i="dn"></span><input id="date" type="date" aria-label="Дата"></label>')
-          r("#dw{height:44px}","#dw{height:44px;margin:8px 0 0;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:22px;background:var(--up);color:var(--tx);font-size:15px;font-weight:600}#dn{flex:1}")
-          r("#cg{margin-top:8px}","#cg{margin-top:4px}")
-          r("#cg .row{min-height:52px;","#cg .row{min-height:48px;")
-          r('data-a="cats" style="width:100%;margin-top:4px">Редагувати','data-a="cats" style="width:100%">Редагувати')
-          r('<div style="display:flex;gap:8px;margin-top:12px"><input id="cm"','<div style="display:flex"><input id="cm"')
-          r("dn:'<path","cal:'<rect x=\"4\" y=\"5.500\" width=\"16\" height=\"15\" rx=\"3\"/><path d=\"M4 10.500H20M8.500 3.500V7M15.500 3.500V7\"/>',dn:'<path")
-          r('Версія 7','Версія 8')
-          s=s.replace('?v=7','?v=8')
-          r('mf-7','mf-8')
+          r("$('mid').scrollTop=0;if(F.par)peek('mid','subs')}","$('mid').scrollTop=0;if(F.par)peek('mid','subs');if(!F.id)setTimeout(()=>{if(F&&!F.id&&!F.cat)keys(true)},80)}")
+          r("else if(d.par){e1('');","else if(d.par){e1('');keys(false);")
+          r("else if(d.cat){F.cat=","else if(d.cat){keys(false);F.cat=")
+          r('Версія 8','Версія 9')
+          s=s.replace('?v=8','?v=9')
+          r('mf-8','mf-9')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Show dates' && git push
+          git add -A && git commit -m 'Keypad opens first' && git push
