@@ -9,8 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: update app
         run: |
+          git checkout ad24c78 -- index.html app.css store.js app1.js app2.js sw.js
           python3 - <<'EOF'
           N=['index.html','app.css','store.js','app1.js','app2.js','sw.js'];Z='\n@@@\n'
           s=Z.join(open(f).read() for f in N)
@@ -20,44 +23,23 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          cut("#thw{position:relative}#thb{","\n",".dd{position:relative}.ddb{display:flex;align-items:center;gap:12px;width:100%;height:50px;border-radius:16px;background:var(--up);padding:0 14px;text-align:left}.dd .mid{flex:1}.dd i{position:relative;flex:none;display:grid;place-items:center;width:38px;height:28px;border-radius:9px;box-shadow:inset 0 0 0 1px #8886}#ddt i::after{content:'';position:absolute;right:6px;bottom:6px;width:14px;height:8px;border-radius:4px;background:var(--b)}.ddm{position:absolute;inset:calc(100% + 6px) 0 auto;z-index:3;padding:6px;border-radius:20px;background:var(--up);box-shadow:0 0 0 1px var(--ln),0 14px 40px #0007;visibility:hidden;opacity:0;scale:.92;translate:0 -8px;transform-origin:50% 0;transition:opacity .16s,scale .24s cubic-bezier(.2,1.2,.35,1),translate .24s cubic-bezier(.2,1.2,.35,1),visibility 0s .16s}.on>.ddm{visibility:visible;opacity:1;scale:1;translate:0 0;transition-delay:0s}.ddm button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 10px;border-radius:14px;text-align:left}.ddm [aria-pressed=true]{background:var(--on);font-weight:600}")
-          cut("border-radius:44px;overflow:hidden;translate:0 0;opacity:0;scale:.12;","#pw.nt{","""border-radius:0;overflow:hidden;translate:0 0;transform-origin:var(--ox,50%) var(--oy,20%);--e:cubic-bezier(.4,0,.6,1);--t:.32s;transition:translate var(--t) var(--e),scale var(--t) var(--e),transform var(--t) var(--e),clip-path var(--t) var(--e),border-radius var(--t),opacity .14s ease-in .16s,overlay var(--t) allow-discrete,display var(--t) allow-discrete}#form[open]{--e:cubic-bezier(.2,.85,.25,1);--t:.5s;transition-delay:0s}
-          #form[data-an=tri]{clip-path:polygon(var(--ox) calc(var(--oy) + var(--k,1)*1900px),calc(var(--ox) + 1650px) calc(var(--oy) - var(--k,1)*950px),calc(var(--ox) - 1650px) calc(var(--oy) - var(--k,1)*950px))}#form[data-an=tri]:not([open]){clip-path:polygon(var(--ox) var(--oy),var(--ox) var(--oy),var(--ox) var(--oy))}@starting-style{#form[data-an=tri][open]{clip-path:polygon(var(--ox) var(--oy),var(--ox) var(--oy),var(--ox) var(--oy))}}
-          #form[data-an=ring]{clip-path:circle(1000px at var(--ox) var(--oy))}#form[data-an=ring]:not([open]){clip-path:circle(0px at var(--ox) var(--oy))}@starting-style{#form[data-an=ring][open]{clip-path:circle(0px at var(--ox) var(--oy))}}#form[data-an=tri][open],#form[data-an=ring][open]{--e:cubic-bezier(.45,.05,.35,1);--t:.56s}#form[data-an=tri]:not([open]),#form[data-an=ring]:not([open]){--e:cubic-bezier(.3,.5,.5,1);--t:.36s}#form[data-an=tri][open]::after,#form[data-an=ring][open]::after{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;background:var(--lil);opacity:0;animation:ink .5s}@keyframes ink{0%,20%{opacity:1}}
-          #form[data-an=sheet]:not([open]){translate:0 100%;border-radius:36px}@starting-style{#form[data-an=sheet][open]{translate:0 100%;border-radius:36px}}main{transition:scale .5s cubic-bezier(.2,.85,.25,1)}body:has(#form[data-an=sheet][open]) main{scale:.92}
-          #form[data-an=flip]:not([open]){transform:perspective(1100px) rotateY(-80deg) scale(.8);opacity:0;border-radius:36px}@starting-style{#form[data-an=flip][open]{transform:perspective(1100px) rotateY(80deg) scale(.8);opacity:0;border-radius:36px}}#form[data-an=flip]{transform-origin:50% 50%}#form[data-an=flip][open]{transform:perspective(1100px)}
-          #form[data-an=zoom]:not([open]){scale:.12;opacity:0;border-radius:44px}@starting-style{#form[data-an=zoom][open]{scale:.12;opacity:0;border-radius:44px}}
-          .tri{display:grid;place-items:center;width:24px;height:24px;color:var(--c);transition:rotate .34s cubic-bezier(.3,1.7,.4,1)}.tri svg{stroke:currentColor}[data-l] #cg .row .tri svg,[data-l] #cg .row .mk svg{stroke:currentColor}[data-l] .tri,[data-l] .mk{color:var(--lil)}[aria-expanded=true]>.tri{rotate:90deg}.tri.go{animation:tgo .4s cubic-bezier(.3,1.7,.4,1)}@keyframes tgo{from{rotate:0deg}}.tri.bk{animation:tbk .3s ease-out}@keyframes tbk{from{rotate:90deg}}
-          #nch{width:24px;height:11px;margin:3px 0 0 7px;background:var(--up);clip-path:polygon(50% 0,100% 100%,0 100%)}.fan{background:var(--up);border-radius:18px;margin-bottom:6px;padding:3px 8px 3px 0}#cg .fan .row{background:none;position:relative}.fan .kid{padding-left:28px}.fan .lil .ico{background:var(--on)!important}.mk{position:absolute;left:8px;top:50%;margin-top:-7px;color:var(--c)}#subs.an{animation-duration:.24s}.an #nch{animation:nch .3s cubic-bezier(.3,1.7,.4,1) backwards}@keyframes nch{from{transform:translateY(11px) scale(.2)}}.an .fan{animation:fan .5s cubic-bezier(.3,.6,.3,1)}@keyframes fan{0%{clip-path:polygon(0 0,38px 0,19px 6px,0 12px)}55%{clip-path:polygon(0 0,100% 0,50% 50%,0 100%)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-          """)
-          r('<div id="thw"><button id="thb" data-a="thm" aria-expanded="false" aria-controls="th"></button><div id="th"></div></div>','<div class="dd" id="ddt"><button class="ddb" data-dd="ddt" aria-expanded="false"></button><div class="ddm"></div></div>\n<p class="sf" style="margin:14px 0 6px">Поява транзакції</p><div class="dd" id="dda"><button class="ddb" data-dd="dda" aria-expanded="false"></button><div class="ddm"></div></div>')
-          cut("const T=([k,n,b,a,c])=>`<i","\nfunction drawAccs(","""const D=(id,at,L,cur,I)=>{const [b,m]=$(id).children,T=x=>I(x)+`<span class="mid">${x[1]}</span>`;b.innerHTML=T(L.find(x=>x[0]===cur)||L[0])+`<span class="sf chv">${ic('dn',20)}</span>`;m.innerHTML=L.map(x=>`<button data-${at}="${x[0]}" ${press(x[0]===cur)}>${T(x)}${x[0]===cur?ic('ok',20):''}</button>`).join('')};
-           D('ddt','th',TH,th,x=>`<i style="background:${x[2]};--b:${x[4]}"></i>`);D('dda','an',AN,an,x=>`<i>${ic(x[2],18)}</i>`)}
-          const AN=[['tri','Трикутник','tri'],['ring','Коло','ring'],['sheet','Знизу вгору','sheet'],['flip','Переворот','flip'],['zoom','Збільшення','zoom']];let an='tri';try{const v=localStorage.getItem('mf-an');if(AN.some(x=>x[0]===v))an=v}catch{}
-          function dd(id){for(const e of document.querySelectorAll('.dd')){const on=e.id===id&&!e.classList.contains('on');e.classList.toggle('on',on);e.firstElementChild.setAttribute('aria-expanded',on)}}
-          function demo(){OB=$('dda');openForm();const f=F;setTimeout(()=>{if(F===f&&!f.amt&&!f.par&&!f.cat&&!f.note)$('form').close()},1100)}""")
-          r("thm(){thm(!$('th').classList.contains('on'))},setts(){thm(false);","setts(){dd();")
-          r("catch{}theme();thm(false);render()}","catch{}theme();dd();render()}else if(d.dd)dd(d.dd);else if(d.an){an=d.an;try{localStorage.setItem('mf-an',an)}catch{}dd();drawSet();demo()}")
-          r("if(!e.target.closest('#thw'))thm(false);","if(!e.target.closest('.dd'))dd();")
-          r("gear:'<path","tri:'<path d=\"M12 5L20 19H4Z\"/>',ring:'<circle cx=\"12\" cy=\"12\" r=\"8\"/>',sheet:'<path d=\"M5 20V12Q5 10 7 10H17Q19 10 19 12V20M9 6L12 3L15 6\"/>',flip:'<path d=\"M4 9L20 5V19L4 15Z\"/>',zoom:'<path d=\"M14 4H20V10M10 20H4V14M20 4L14 10M4 20L10 14\"/>',gear:'<path")
-          r("keys(false);grow(pl||OB);","keys(false);$('form').dataset.an=an;grow(pl||OB);")
-          cut("if(d>800){NW=null;return}","\nfunction openForm(","""if(d>1500){NW=null;return}if(!e||calm.matches)return;const A=(x,k,o)=>x.animate(k,{fill:'backwards',delay:260,...o}).currentTime=d,b=e.lastElementChild,c=getComputedStyle(document.documentElement),v=n=>c.getPropertyValue(n).trim();
-           A(e,[{height:0},{height:e.offsetHeight+'px'}],{duration:260,easing:'ease-out'});A(b,[{transform:'translateX(-104%)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.85,.25,1)'});A(b,[{background:v('--on')},{background:v('--on'),offset:.45},{background:v('--bg')}],{duration:1200})}""")
-          r("I=(c,z)=>`<span class=\"ico\"","was=PO,I=(c,z)=>`<span class=\"ico\"")
-          r("""${out?`<span class="sf chv">${ic('dn',20)}</span>`:''}</button></div>""","""${out?`<span class="tri ${sw?o?'go':c.id===was?'bk':'':''}" style="--c:${c.c}">${TR}</span>`:''}</button></div>""")
-          r("""id="subs"><div>${kids(""","""id="subs"><div><div id="nch"></div><div class="fan" style="--c:${c.c}">${kids(""")
-          r("""${press(x.id===F.cat)}>${I(x,19)}""","""${press(x.id===F.cat)}>${x.id===F.cat?`<span class="mk">${TR}</span>`:''}${I(x,19)}""")
-          r("N(1,'Своя підкатегорія')}</div></div>`","N(1,'Своя підкатегорія')}</div></div></div>`")
-          r("let PO=null;","let PO=null;const TR='<svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M7 4L19 12L7 20Z\"/></svg>';\nfunction pick(){const q=s=>document.querySelector('#cg '+s),o=q('.mk')||q('#nch'),n=o?.id,y=o?.getBoundingClientRect().top;form();if(calm.matches)return;const m=q('.mk');if(m&&o)m.animate([{transform:`translateY(${y-m.getBoundingClientRect().top}px)`+(n?' rotate(-90deg) scale(1.5)':'')},{transform:'none'}],{duration:n?460:320,easing:'cubic-bezier(.3,1.25,.4,1)'});[...document.querySelectorAll('#cg .on .ico')].pop()?.animate([{scale:.7},{scale:1.14},{scale:1}],{duration:360,delay:n?200:80,easing:'ease-out'})}")
+          cut("border-radius:44px;overflow:hidden;translate:0 0;opacity:0;scale:.12;","#pw.nt{","border-radius:32px;overflow:hidden;translate:0 0;opacity:0;scale:.88;transform-origin:var(--ox,50%) var(--oy,20%);transition:scale .2s ease-in,border-radius .2s,opacity .14s ease-in,overlay .28s allow-discrete,display .28s allow-discrete}#form::backdrop{background:var(--bg);opacity:0;transition:opacity .18s ease-out .1s}#form[open]::backdrop{opacity:1;transition:opacity .14s ease-out}@starting-style{#form[open]::backdrop{opacity:0}}#form[open]{opacity:1;scale:1;border-radius:0;transition:scale .36s cubic-bezier(.2,.8,.2,1),border-radius .36s,opacity .2s ease-out .08s,overlay .36s allow-discrete,display .36s allow-discrete}@starting-style{#form[open]{opacity:0;scale:.88;border-radius:32px}}#mid{margin-left:-8px;margin-right:-8px;padding:0 8px}.grp{margin:4px -8px;padding:0 8px 6px;border-radius:20px;background:var(--up)}#cg .grp .hd{margin:0 -8px;padding:2px 8px 0;border-radius:20px 20px 0 0;background:var(--up)}#cg .grp .row{background:none}.grp .lil .ico{background:var(--on)!important}.grp.an,#cg .grp.an .hd{animation:gin .3s ease-out}@keyframes gin{from{background:var(--bg)}}#cg .grp.out,#cg .grp.out .hd{background:var(--bg);transition:background .2s}.grp.an .kid{animation:kin .3s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*28ms + 40ms)}@keyframes kin{from{opacity:0;translate:0 -10px}}#cg .row{position:relative;isolation:isolate}.hl{position:absolute;z-index:-1;inset:1px -8px;border-radius:14px;background:var(--on)}.kid .hl{inset:1px 0 1px 18px}#cg .grp .kid{z-index:1;padding-right:12px}#cg .grp .kid.on{z-index:0}")
+          r("I=(c,z)=>`<span class=\"ico\"","HL='<span class=\"hl\"></span>',I=(c,z)=>`<span class=\"ico\"")
+          r("return `<div><div class=\"hd\">","return `<div class=\"${o?'grp':''} ${o&&sw?'an':''}\"><div class=\"hd\">")
+          r("${press(s)}>${I(c,22)}","${press(s)}>${s&&!out?HL:''}${I(c,22)}")
+          r("""${kids(c.id).map(x=>`<button type="button" class="row kid ${x.id===F.cat?'on':''}" data-cat""","""${kids(c.id).map((x,i)=>`<button type="button" style="--i:${i}" class="row kid ${x.id===F.cat?'on':''}" data-cat""")
+          r("${press(x.id===F.cat)}>${I(x,19)}","${press(x.id===F.cat)}>${x.id===F.cat?HL:''}${I(x,19)}")
+          r("class=\"row ${k?'kid':''} lil\" data-a=\"newcat\"","class=\"row ${k?'kid':''} lil\" style=\"--i:7\" data-a=\"newcat\"")
+          r("let PO=null;","let PO=null;\nfunction pick(){const q=()=>document.querySelector('#cg .hl')?.getBoundingClientRect();let a=q();form();const b=q();if(!b||calm.matches)return;if(F.type==='in')a=null;document.querySelector('#cg .hl').animate(a?[{transform:`translateY(${a.top-b.top}px)`},{transform:'none'}]:[{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:a?300:220,easing:'cubic-bezier(.2,.8,.2,1)'})}")
           r("?pid(d.cat):d.cat;e1('');form()}","?pid(d.cat):d.cat;e1('');pick()}")
-          r("f.setProperty('--oy',r.y+r.height/2+'px')}","f.setProperty('--oy',r.y+r.height/2+'px');f.setProperty('--k',r.y<innerHeight/2?1:-1)}")
-          r('Версія 13','Версія 14')
-          s=s.replace('?v=13','?v=14')
-          r('mf-13','mf-14')
+          r("F.par=null;b.setAttribute('aria-expanded',false);shut($('subs')","F.par=null;b.setAttribute('aria-expanded',false);b.closest('.grp')?.classList.add('out');shut($('subs')")
+          r('Версія 13','Версія 15')
+          s=s.replace('?v=13','?v=15')
+          r('mf-13','mf-15')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Triangle category animation, form animation choice' && git push
+          git add -A && git commit -m 'Revert triangles, calm form animation, category panel' && git push
