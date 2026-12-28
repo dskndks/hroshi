@@ -20,64 +20,29 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          r('<button id="can" data-a="plan" hidden></button>\n','')
-          cut("#can{display:flex;","#fab{position:fixed","")
-          cut("function plan(){","function limit(t,id){","")
-          r("Резерв</button>`;plan();","Резерв</button>`;")
-          r("bud:M.id==='all'?['Скільки витрачати на місяць','Сума на місяць, 0 рахує з балансу']:['Ліміт: '","bud:['Ліміт: '")
-          r("plan(){const v=set.budgets?.all;M={kind:'bud',id:'all',amt:v?num(v):''};mini()},","setts(){$('setd').showModal();drawSet();$('setd').scrollTop=0},")
-          r("<title>Грошовий потік</title>","<script>{let t='';try{t=localStorage.getItem('mf-th')||''}catch{}const R=document.documentElement;if(t==='auto')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'';R.dataset.th=t;R.toggleAttribute('data-l',t==='light'||t==='rose')}</script>\n<title>Грошовий потік</title>".replace("<script>{let","<script> {let"))
-          cut(":root{color-scheme:dark;","\n",""":root{color-scheme:dark;--bg:#17141c;--up:#231f2b;--on:#3d3748;--ln:#38333f;--tx:#f6f1fb;--sf:#aea6ba;--lil:#cdb4f6;--ink:#17141c;--grn:#9fe3b0;--pnk:#f2a0ae;--ch:#4a4159;--md:#1f1b26;--fi:#2e2937;--t1:#cdb4f626;--t2:#cdb4f659;--bar:transparent;--bd:#08060bcc}
-          :root[data-th=black]{--bg:#000;--up:#17171a;--on:#36363c;--ln:#2c2c31;--tx:#fff;--sf:#a6a6ae;--lil:#f4f4f6;--ink:#000;--ch:#424249;--md:#121214;--fi:#242428;--t1:#ffffff1f;--t2:#ffffff47;--bd:#000000cc}
-          :root[data-th=ocean]{--bg:#0d1620;--up:#192533;--on:#2c4058;--ln:#2a3a4c;--tx:#eef5fc;--sf:#9db1c6;--lil:#8cc4f8;--ink:#0d1620;--ch:#33506f;--md:#142030;--fi:#223244;--t1:#8cc4f826;--t2:#8cc4f859;--bd:#04080ccc}
-          :root[data-th=mint]{--bg:#0e1714;--up:#1a2722;--on:#2e463d;--ln:#2b3c35;--tx:#eefaf4;--sf:#9db5aa;--lil:#86e0b6;--ink:#0e1714;--ch:#35564a;--md:#14201c;--fi:#23342e;--t1:#86e0b626;--t2:#86e0b659;--bd:#040907cc}
-          :root[data-th=sunset]{--bg:#1b1210;--up:#2b1e1a;--on:#4b342c;--ln:#42302a;--tx:#fdf2ec;--sf:#c4aca1;--lil:#ffad7a;--ink:#1b1210;--ch:#5c3d32;--md:#241814;--fi:#3a2923;--t1:#ffad7a26;--t2:#ffad7a59;--bd:#0b0605cc}
-          :root[data-th=light]{color-scheme:light;--bg:#f3f1f8;--up:#fff;--on:#d9cdf5;--ln:#ddd8e6;--tx:#1d1826;--sf:#635b71;--lil:#6746c3;--ink:#fff;--grn:#1b7441;--pnk:#b32c4c;--ch:#d9cdf5;--md:#f3f1f8;--fi:#fff;--t1:#6746c31f;--t2:#6746c347;--bar:#4a3494;--bd:#1d182699}
-          :root[data-th=rose]{color-scheme:light;--bg:#fbf0f1;--up:#fff;--on:#f5cfd8;--ln:#ecd9dc;--tx:#2b1a1f;--sf:#735860;--lil:#b0355a;--ink:#fff;--grn:#1b7441;--pnk:#b3261e;--ch:#f5cfd8;--md:#fbf0f1;--fi:#fff;--t1:#b0355a1f;--t2:#b0355a47;--bar:#8e2c4a;--bd:#2b1a1f99}""")
-          r("html,body{height:100%;","[data-l] .ico svg,[data-l] #cg .row svg{stroke:#1d1826}[data-l] #wal svg,[data-l] .chip svg{stroke:var(--lil)}[data-l] .bar{background:#00000017}body::before,#form::before{content:'';position:fixed;inset:0 0 auto;height:var(--st);background:var(--bar);z-index:4;pointer-events:none}#form::before{position:absolute}\n#th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;margin-top:4px}#th button{display:grid;gap:6px;justify-items:center;font-size:13px;color:var(--sf)}#th i{position:relative;display:block;width:100%;height:66px;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px #8884}#th i::before{content:'';position:absolute;inset:12px 10px auto;height:20px;border-radius:7px;background:var(--a)}#th i::after{content:'';position:absolute;inset:auto 10px 11px auto;width:26px;height:14px;border-radius:7px;background:var(--b)}#th [aria-pressed=true]{color:var(--tx);font-weight:600}#th [aria-pressed=true] i{outline:3px solid var(--lil);outline-offset:2px}\nhtml,body{height:100%;")
-          r(".rnd.go{background:var(--lil);color:var(--bg)}",".rnd.go{background:var(--lil);color:var(--ink)}")
-          r(".big{background:var(--lil);color:var(--bg)",".big{background:var(--lil);color:var(--ink)")
-          r("#pull.go span{background:var(--lil);color:var(--bg)}","#pull.go span{background:var(--lil);color:var(--ink)}")
-          r("z-index:2;background:var(--lil);color:var(--bg)","z-index:2;background:var(--lil);color:var(--ink)")
-          r("border-radius:18px;color:var(--bg);text-align:le","border-radius:18px;color:#17141c;text-align:le")
-          r("{background:var(--lil);color:#17141c}","{background:var(--lil);color:var(--ink)}")
-          r("{background:#4a4159;color:var(--tx)}","{background:var(--ch);color:var(--tx)}")
-          r("#bars i{width:100%;background:#4a4159","#bars i{width:100%;background:var(--ch)")
-          r("linear-gradient(#4a4159 0 10px,transparent 10px 14px,#4a4159 14px)","linear-gradient(var(--ch) 0 10px,transparent 10px 14px,var(--ch) 14px)")
-          r("background:#08060bcc","background:var(--bd)")
-          r("background:#1f1b26","background:var(--md)")
-          r("#mini input{background:#2e2937}","#mini input{background:var(--fi)}")
-          r('id="mp" style="background:#2e2937"','id="mp" style="background:var(--fi)"')
-          r("#pad .op{background:#cdb4f626;","#pad .op{background:var(--t1);")
-          r("#pad .op:active{background:#cdb4f659}","#pad .op:active{background:var(--t2)}")
-          r("#accd,#catd,#rezd,#cmd,#mini{overflow-x:hidden}","#accd,#catd,#rezd,#cmd,#setd,#mini{overflow-x:hidden}")
-          r('<h1>Баланс</h1>','<h1>Баланс</h1><button class="rnd" data-a="setts" aria-label="Налаштування" data-i="gear"></button>')
-          r('Додати рахунок</button>\n<button class="quiet" data-a="cats" style="width:100%;margin-top:8px">Категорії</button>\n<label for="cur">Валюта</label>','Додати рахунок</button></div></dialog>\n<dialog id="setd" aria-labelledby="sett"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="sett" style="font-size:21px">Налаштування</h1><button class="rnd" data-x="setd" aria-label="Закрити" data-i="x"></button></div><p class="sf" style="margin:10px 0 6px">Стиль</p><div id="th"></div>\n<p class="sf" style="margin:18px 0 6px">Категорії</p><button class="quiet" data-a="cats" style="width:100%">Змінити категорії</button>\n<label for="cur">Валюта</label>')
-          r("cal:'<rect","gear:'<path d=\"M4 7H12.500M17.500 7H20M4 17H6.500M11.500 17H20\"/><circle cx=\"15\" cy=\"7\" r=\"2.500\"/><circle cx=\"9\" cy=\"17\" r=\"2.500\"/>',cal:'<rect")
-          r("""style="background:${c.c}24">""","""style="background:${c.c+AL}">""",5)
-          r("""style="background:${c}24">""","""style="background:${c+AL}">""")
-          r("""style="background:${cat(id).c}24">""","""style="background:${cat(id).c+AL}">""")
-          r("""style="background:${k.c}24">""","""style="background:${k.c+AL}">""")
-          r("const iso=d=>","""const TH=[['','Бузковий','#17141c','#2d2838','#cdb4f6'],['black','Чорний','#000','#222226','#f4f4f6'],['ocean','Океан','#0d1620','#22334a','#8cc4f8'],['mint','Мʼята','#0e1714','#23362f','#86e0b6'],['sunset','Захід','#1b1210','#3a2822','#ffad7a'],['light','Світлий','#f3f1f8','#fff','#6746c3'],['rose','Пудра','#fbf0f1','#fff','#b0355a'],['auto','Авто','linear-gradient(105deg,#17141c 50%,#f3f1f8 50%)','#8a7fa0','#6746c3']],sun=matchMedia('(prefers-color-scheme:light)');let th='',AL='24';try{th=localStorage.getItem('mf-th')||''}catch{}
-          function theme(){const t=th==='auto'?sun.matches?'light':'':th,l=t==='light'||t==='rose',R=document.documentElement;R.dataset.th=t;R.toggleAttribute('data-l',l);AL=l?'':'24';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(R).getPropertyValue(l?'--bar':'--bg').trim()}
-          theme();
-          const iso=d=>""")
-          r("function drawAccs(){","function drawSet(){$('cur').value=set.cur||'₴';$('th').innerHTML=TH.map(([k,n,b,a,c])=>`<button data-th=\"${k}\" ${press(k===th)}><i style=\"background:${b};--a:${a};--b:${c}\"></i>${n}</button>`).join('')}\nfunction drawAccs(){")
-          r(";$('cur').value=set.cur||'₴'}\nfunction drawCat(","}\nfunction drawCat(")
-          r("if($('accd').open)drawAccs();","if($('accd').open)drawAccs();if($('setd').open)drawSet();")
-          r("else if(d.f){flt=d.f;lim=100;render()}","else if(d.f){flt=d.f;lim=100;render()}else if('th'in d){th=d.th;try{localStorage.setItem('mf-th',th)}catch{}theme();render()}")
-          r("catch{$('accd').close();toast('Файл не збережено')}","catch{$('setd').close();toast('Файл не збережено')}")
-          r("for(const id of['accd','catd','rezd','cmd'])","for(const id of['accd','catd','rezd','cmd','setd'])")
-          r("let lw=innerWidth;","sun.addEventListener('change',()=>{if(th==='auto'){theme();render()}});\nlet lw=innerWidth;")
-          r("$('accd').close();toast('Записи відновлено')}catch{$('accd').close();","$('setd').close();toast('Записи відновлено')}catch{$('setd').close();")
-          r("catch{$('accd').close();toast('Копію не збережено')}","catch{$('setd').close();toast('Копію не збережено')}")
-          r('Версія 11','Версія 12')
-          s=s.replace('?v=11','?v=12')
-          r('mf-11','mf-12')
+          cut("#th{display:grid;","\n","#thw{position:relative}#thb{display:flex;align-items:center;gap:12px;width:100%;height:50px;border-radius:16px;background:var(--up);padding:0 14px;text-align:left}#thb .mid,#th .mid{flex:1}#thw i{position:relative;flex:none;width:38px;height:28px;border-radius:9px;box-shadow:inset 0 0 0 1px #8886}#thw i::after{content:'';position:absolute;right:6px;bottom:6px;width:14px;height:8px;border-radius:4px;background:var(--b)}#th{position:absolute;inset:calc(100% + 6px) 0 auto;z-index:3;padding:6px;border-radius:20px;background:var(--up);box-shadow:0 0 0 1px var(--ln),0 14px 40px #0007;visibility:hidden;opacity:0;scale:.92;translate:0 -8px;transform-origin:50% 0;transition:opacity .16s,scale .24s cubic-bezier(.2,1.2,.35,1),translate .24s cubic-bezier(.2,1.2,.35,1),visibility 0s .16s}#th.on{visibility:visible;opacity:1;scale:1;translate:0 0;transition-delay:0s}#th button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 10px;border-radius:14px;text-align:left}#th [aria-pressed=true]{background:var(--on);font-weight:600}")
+          r("border-radius:0;overflow:hidden}#form.pl{translate:0 -100%}#form.pl[open]{translate:0 0}@starting-style{#form.pl[open]{translate:0 -100%}}","border-radius:44px;overflow:hidden;translate:0 0;opacity:0;scale:.12;transform-origin:var(--ox,50%) var(--oy,20%);box-shadow:0 0 0 1px var(--ln),0 18px 60px #0008;transition:scale .3s cubic-bezier(.4,0,.5,1),border-radius .3s,opacity .16s ease-in .12s,overlay .3s allow-discrete,display .3s allow-discrete}#form[open]{opacity:1;scale:1;border-radius:0;transition:scale .44s cubic-bezier(.2,1.08,.3,1),border-radius .44s ease-in,opacity .14s ease-out,overlay .44s allow-discrete,display .44s allow-discrete}@starting-style{#form[open]{opacity:0;scale:.12;border-radius:44px}}#pw.nt{transition:none}")
+          r('<p class="sf" style="margin:10px 0 6px">Стиль</p><div id="th"></div>','<p class="sf" style="margin:10px 0 6px">Стиль</p><div id="thw"><button id="thb" data-a="thm" aria-expanded="false" aria-controls="th"></button><div id="th"></div></div>')
+          r("""$('th').innerHTML=TH.map(([k,n,b,a,c])=>`<button data-th="${k}" ${press(k===th)}><i style="background:${b};--a:${a};--b:${c}"></i>${n}</button>`).join('')}""","""const T=([k,n,b,a,c])=>`<i style="background:${b};--b:${c}"></i><span class="mid">${n}</span>`;$('thb').innerHTML=T(TH.find(x=>x[0]===th)||TH[0])+`<span class="sf chv">${ic('dn',20)}</span>`;$('th').innerHTML=TH.map(x=>`<button data-th="${x[0]}" ${press(x[0]===th)}>${T(x)}${x[0]===th?ic('ok',20):''}</button>`).join('')}
+          function thm(on){$('th').classList.toggle('on',on);$('thb').setAttribute('aria-expanded',on)}""")
+          r("setts(){$('setd').showModal();","thm(){thm(!$('th').classList.contains('on'))},setts(){thm(false);$('setd').showModal();")
+          r("catch{}theme();render()}","catch{}theme();thm(false);render()}")
+          r("const b=e.target.closest('button');if(!b)return;const d=b.dataset;","const b=e.target.closest('button');if(!e.target.closest('#thw'))thm(false);if(!b)return;OB=b;const d=b.dataset;")
+          r("function openForm(t,pl,dr){keys(false);$('form').className=pl?'pl':'';","""let OB=null,NW=null;
+          function grow(e){const r=e?.getBoundingClientRect();if(!r?.width||r.bottom<0||r.top>innerHeight)return;const f=$('form').style;f.setProperty('--ox',r.x+r.width/2+'px');f.setProperty('--oy',r.y+r.height/2+'px')}
+          function pop(){if(!NW)return;const d=Date.now()-NW.t,e=document.querySelector(`#in [data-tx="${CSS.escape(NW.id)}"]`)?.parentElement;if(d>800){NW=null;return}if(!e||calm.matches)return;const h=e.offsetHeight+'px';e.animate([{height:0,opacity:0,transform:'scale(.6)'},{height:h,opacity:1,transform:'none'}],{duration:460,delay:190,fill:'backwards',easing:'cubic-bezier(.2,1.25,.35,1)'}).currentTime=d}
+          function openForm(t,pl,dr){keys(false);grow(pl||OB);""")
+          r("if(!F.id)setTimeout(()=>{if(F&&!F.id&&!F.cat)keys(true)},80)}","if(!F.id&&!F.cat){const w=$('pw');w.classList.add('nt');keys(true);w.offsetHeight;w.classList.remove('nt');if(!calm.matches)$('pad').animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:400,delay:130,fill:'backwards',easing:'cubic-bezier(.2,.9,.25,1)'})}}")
+          r("$('form').close();render();toast(l||'Збережено'","$('form').close();render();grow(document.querySelector(`#in [data-tx=\"${CSS.escape(id)}\"]`));if(!f.id){NW={id,t:Date.now()};pop()}toast(l||'Збережено'")
+          r("if(s.m==='pull'){back(box);P.style.opacity=0;P.classList.remove('go');if(go)openForm(null,true)}","if(s.m==='pull'){const z=()=>{P.style.opacity=0;P.classList.remove('go')};if(go){openForm(null,P.firstElementChild);setTimeout(()=>{box.style.transform='';z()},calm.matches?0:300)}else{back(box);z()}}")
+          r("if($('cmd').open)drawCats()}","if($('cmd').open)drawCats();pop()}")
+          r('Версія 12','Версія 13')
+          s=s.replace('?v=12','?v=13')
+          r('mf-12','mf-13')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Settings and themes' && git push
+          git add -A && git commit -m 'Style menu and new form animation' && git push
