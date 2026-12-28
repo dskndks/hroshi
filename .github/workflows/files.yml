@@ -9,60 +9,106 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: store.js
+      - name: update app
         run: |
-          cat > store.js <<'EOF'
-          {
-          // Сховище на телефоні: ті самі документи, що й у версії Claude, але в localStorage
-          const K='mf-data',L=[];let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}
-          const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),mg=(a,b)=>{const o={...a};for(const k in b)o[k]=obj(b[k])?mg(obj(o[k])?o[k]:{},b[k]):b[k];return o};
-          const fire=()=>L.forEach(f=>f()),keep=N=>{try{localStorage.setItem(K,JSON.stringify(N))}catch{throw{code:'quota_exceeded'}}S=N;fire()};
-          const M={fromCache:false,hasPendingWrites:false},snap=p=>({id:p.split('/').pop(),exists:p in S,data:()=>S[p],metadata:M}),on=(f,g)=>{const h=()=>f(g());L.push(h);setTimeout(h);return()=>L.splice(L.indexOf(h),1)};
-          const db={doc:p=>({get:async()=>snap(p),set:async d=>keep({...S,[p]:d}),update:async d=>keep({...S,[p]:mg(S[p],d)}),onSnapshot:f=>on(f,()=>snap(p))}),
-           collection:c=>({onSnapshot:f=>on(f,()=>({docs:Object.keys(S).filter(k=>k.startsWith(c+'/')).map(snap),metadata:M}))})};
-          const give=async({filename,data})=>{const f=new File([data],filename,{type:filename.endsWith('.csv')?'text/csv':'application/json'});
-           if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')throw e}return}
-           const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
-          window.claude={use:async n=>({db,user:{id:async()=>'me'},downloads:{save:give}})[n]||null};
-          window.mfBackup=()=>give({filename:'hroshi-kopiia.json',data:JSON.stringify({app:'mf',v:1,data:S})});
-          window.mfRestore=async f=>{const j=JSON.parse(await f.text());if(j?.app!=='mf'||!obj(j.data)||!Object.entries(j.data).every(([k,v])=>k.startsWith('data/users/me/')&&obj(v)))throw 0;keep(mg(S,j.data))};
-          addEventListener('storage',e=>{if(e.key===K){try{S=JSON.parse(e.newValue)||{};fire()}catch{}}});
-          navigator.storage?.persist?.().catch(()=>{});
-          if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-          }
-          EOF
-      - name: sw.js and manifest
-        run: |
-          cat > sw.js <<'EOF'
-          const C='mf-1',F=['./','app.css','store.js','app1.js','app2.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
-          self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-          self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-          // Спершу мережа, щоб приходили оновлення; без інтернету відкривається збережене
-          self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const nav=e.request.mode==='navigate',key=nav?'./':e.request;
-           e.respondWith((async()=>{const c=await caches.open(C),old=await c.match(key);
-            const net=fetch(e.request).then(r=>{if(r.ok||r.type==='opaque')c.put(key,r.clone());return r});
-            if(!nav&&old){net.catch(()=>{});return old}
-            if(old){const t=new Promise(r=>setTimeout(()=>r(old.clone()),2500));return Promise.race([net.then(r=>r.ok?r:old),t]).catch(()=>old)}
-            return net})())});
-          EOF
-          cat > manifest.webmanifest <<'EOF'
-          {"name":"Грошовий потік","short_name":"Гроші","lang":"uk","start_url":"./","scope":"./","display":"standalone","background_color":"#17141c","theme_color":"#17141c","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+          python3 - <<'EOF'
+          N=['index.html','app.css','app1.js','app2.js','sw.js'];Z='\n@@@\n'
+          s=Z.join(open(f).read() for f in N)
+          def r(a,b,n=1):
+              global s
+              assert s.count(a)==n,(a[:90],s.count(a));s=s.replace(a,b)
+          def cut(a,b,new):
+              global s
+              assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
+          r("#dw{position:relative}","#rza{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}#bc{display:flex;align-items:center;gap:6px;font-weight:600;padding:0 8px 0 0;margin-top:4px}#ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#ig button{border-radius:12px;display:grid;place-items:center;color:var(--sf)}#ig [aria-pressed=true]{background:var(--lil);color:#17141c}\n#dw{position:relative}")
+          cut('<p class="sf" id="fl"','<div id="cg">','<div class="scr" id="ac"></div>\n<button type="button" id="bc" data-a="up" hidden></button><div class="scr" id="fq" style="margin-top:12px"></div>\n')
+          r('<dialog id="mini"','<dialog id="rezd" aria-labelledby="rzt"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="rzt" style="font-size:21px">Резерв</h1><button class="rnd" data-x="rezd" aria-label="Закрити" data-i="x"></button></div><p id="rza"></p><p class="sf">Ці гроші не входять у баланс, а на «Огляді» їхня сума прихована.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><button class="big" data-a="rin">Покласти</button><button class="big" data-a="rout" style="background:var(--on);color:var(--tx)">Забрати</button></div><div id="rzl"></div></div></dialog>\n<dialog id="mini"')
+          r('autocomplete="off" placeholder="0"></div>\n<p class="err" id="e2"','autocomplete="off" placeholder="0"></div>\n<div id="mbox"><p class="sf" id="mat" style="margin:14px 0 6px"></p><div class="scr" id="mac"></div></div><div id="ibox"><p class="sf" style="margin:14px 0 6px">Значок</p><div id="ig"></div></div>\n<p class="err" id="e2"')
+          r('data-a="delacc" style="width:100%;margin-top:6px;color:var(--pnk)">Видалити рахунок','data-a="delm" style="width:100%;margin-top:6px;color:var(--pnk)">Видалити')
+          r("move:'<path","""safe:'<rect x="3.5" y="4.5" width="17" height="14.5" rx="2.5"/><circle cx="12" cy="11.7" r="3.2"/><path d="M12 8.5V10.2M7 19V21M17 19V21"/>',
+          burger:'<path d="M4 10.5C4 6.5 8 4.5 12 4.5S20 6.5 20 10.5ZM3.5 14H20.5M4.5 17.5H19.5C19.5 19 18.5 20 17 20H7C5.5 20 4.5 19 4.5 17.5Z"/>',bag:'<path d="M5 8H19L18 20H6ZM9 10.5V6.5A3 3 0 0 1 15 6.5V10.5"/>',ice:'<path d="M7 11H17L12 21ZM7.5 11A4.5 4.5 0 1 1 16.5 11"/>',leaf:'<path d="M12 16C9.5 11 10.5 6 12 3C13.5 6 14.5 11 12 16ZM12 16C8 14.5 5.5 11 4.5 7C8.500 8 11 11.500 12 16ZM12 16C16 14.500 18.500 11 19.500 7C15.500 8 13 11.500 12 16ZM12 16C9 17.500 6 17 3.500 15C6.500 13.500 10 14 12 16ZM12 16C15 17.500 18 17 20.500 15C17.500 13.500 14 14 12 16ZM12 16V21"/>',
+          tool:'<path d="M15 4.5A4.8 4.8 0 0 0 9.5 10.8L4 16.3A2.4 2.4 0 0 0 7.700 20L13.200 14.500A4.800 4.800 0 0 0 19.500 9L16.500 11.500L13 11L12.500 7.500Z"/>',wifi:'<path d="M3.5 9.5A12.500 12.500 0 0 1 20.500 9.500M6.500 13A8 8 0 0 1 17.500 13M9.500 16.300A4 4 0 0 1 14.500 16.300M12 19.500H12.010"/>',sofa:'<rect x="3" y="11" width="18" height="6.500" rx="2.500"/><path d="M6 11V7.500A1.500 1.500 0 0 1 7.500 6H16.500A1.500 1.500 0 0 1 18 7.500V11M6 17.500V19.500M18 17.500V19.500"/>',plane:'<path d="M3 12.500L21 4L15 20.500L11 14ZM11 14L21 4"/>',gym:'<path d="M7 12H17M7 7V17M4 9.500V14.500M17 7V17M20 9.500V14.500"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18H13"/>',star:'<path d="M12 3.500L14.300 9.700L20.500 12L14.300 14.300L12 20.500L9.700 14.300L3.500 12L9.700 9.700Z"/>',paw:'<circle cx="5.500" cy="11.500" r="1.700"/><circle cx="9.500" cy="6.500" r="1.700"/><circle cx="14.500" cy="6.500" r="1.700"/><circle cx="18.500" cy="11.500" r="1.700"/><path d="M12 11.500C9 11.500 7 15 7.500 17.500S10.500 19.500 12 19S16 20 16.500 17.500S15 11.500 12 11.500Z"/>',book:'<path d="M5 18V6.500A2 2 0 0 1 7 4.500H19V16H7A2 2 0 0 0 7 20H19"/>',move:'<path""")
+          cut("const CATS=[","\nconst TYPES","""const CATS=[['p_food','Їжа','out','fork','#f2ba8a'],['p_trans','Транспорт','out','taxi','#a9b8f5'],['p_home','Дім','out','home','#9fe3b0'],['p_joy','Для душі','out','wine','#d9a8f0'],['p_fun','Дозвілля','out','play','#f2a3d3'],['p_health','Здоровʼя','out','heart','#f58f9f'],['p_shop','Покупки','out','bag','#8fdccf'],['other','Інше','out','dots','#c3bccd'],
+          ['food','Продукти','out','basket','#f2ba8a','p_food'],['fast','Фастфуд','out','burger','#f0dc8c','p_food'],['cafe','Кафе','out','fork','#f5a988','p_food'],['coffee','Кава','out','cup','#e0c39c','p_food'],['deliv','Доставка','out','bag','#8fdccf','p_food'],['sweet','Солодке','out','ice','#f2a3d3','p_food'],
+          ['taxi','Таксі','out','taxi','#a9b8f5','p_trans'],['fuel','Пальне','out','fuel','#f0dc8c','p_trans'],['trans','Громадський','out','bus','#9ad4f0','p_trans'],['car','Авто','out','tool','#c3bccd','p_trans'],
+          ['home','Житло','out','home','#9fe3b0','p_home'],['bills','Комуналка','out','bolt','#e6d06f','p_home'],['net','Звʼязок','out','wifi','#9ad4f0','p_home'],['stuff','Побут','out','sofa','#e0c39c','p_home'],
+          ['cig','Цигарки','out','cig','#f2a0ae','p_joy'],['wine','Вино','out','wine','#d9a8f0','p_joy'],['herb','Трава','out','leaf','#9fe3b0','p_joy'],
+          ['fun','Розваги','out','play','#f2a3d3','p_fun'],['subs','Підписки','out','rep','#8fdccf','p_fun'],['trip','Подорожі','out','plane','#a9b8f5','p_fun'],
+          ['health','Аптека й лікар','out','heart','#f58f9f','p_health'],['sport','Спорт','out','gym','#c5e59a','p_health'],
+          ['cloth','Одяг','out','shirt','#b9a8f5','p_shop'],['tech','Техніка','out','phone','#9ad4f0','p_shop'],['care','Краса','out','star','#f2a3d3','p_shop'],['gift','Подарунки','out','gift','#f3b3b0','p_shop'],
+          ['pay','Зарплата','in','work','#9fe3b0'],['adv','Аванс','in','adv','#9fe3b0'],['side','Підробіток','in','bolt','#c5e59a'],['got','Подарунок','in','gift','#f2a3d3'],['back','Повернення','in','ret','#9ad4f0'],['otherin','Інше','in','dots','#c3bccd']].map(([id,name,type,i,c,p])=>({id,name,type,i,c,p}));
+          const PICK='tag basket burger fork cup ice wine cig leaf taxi fuel bus tool home sofa bolt wifi phone play plane book gym heart star shirt bag gift paw work dots'.split(' ');""")
+          r("i:'tag',c:['#b9a8f5'","p:c.type==='out'?c.p||'other':undefined,i:IC[c.i]?c.i:'tag',c:['#b9a8f5'")
+          r("MV={name:'Переказ',i:'move',c:'#cdb4f6'};","MV={name:'Переказ',i:'move',c:'#cdb4f6'},pid=id=>cat(id).p||id,kids=p=>cats('out').filter(c=>c.p===p),tops=t=>cats(t).filter(c=>!c.p);\nconst isR=t=>t.acc==='rez'||t.to==='rez',rez=()=>tx.reduce((s,t)=>s+eff(t,'rez'),0);")
+          r("tx=[],base","tx=[],lst=[],base")
+          r("const aname=id=>accs()","const aname=id=>id==='rez'?'Резерв':accs()")
+          r("${aic(a)}${esc(money(abal(a)))}</button>`).join('');\n  $('hsum')","${aic(a)}${esc(money(abal(a)))}</button>`).join('')+`<button data-a=\"rez\">${ic('safe',21,'#cdb4f6')}Резерв</button>`;\n  $('hsum')")
+          r("group(tx.slice(0,12))","group(lst.slice(0,12))")
+          r("for(const t of L)if(t.type==='out')o[t.cat]=(o[t.cat]||0)+t.amt;\n  $('pname')","for(const t of L)if(t.type==='out')o[pid(t.cat)]=(o[pid(t.cat)]||0)+t.amt;\n  $('pname')")
+          r("m[t.cat]=(m[t.cat]||0)+t.amt;","for(const k of new Set([t.cat,pid(t.cat)]))m[k]=(m[k]||0)+t.amt;")
+          r("cats('out').map((c,i)=>({c,i,s:m[c.id]||0,b:b[c.id]||0}))","cats('out').map((c,i)=>({c,i,s:m[c.id]||0,b:b[c.id]||0})).filter(x=>!x.c.p||x.b)")
+          r("L=tx.filter(t=>(flt","L=lst.filter(t=>(flt");r("cat(t.cat).name,t.note","cat(t.cat).name+' '+cat(pid(t.cat)).name,t.note")
+          r("['in','Доходи'],['move','Перекази']]","['in','Доходи'],...(lst.some(t=>t.type==='move')?[['move','Перекази']]:[])]")
+          r("if($('catd').open)drawCat()}","if($('catd').open)drawCat();if($('rezd').open)drawRez()}\nfunction drawRez(){const L=tx.filter(isR);$('rza').textContent=money(rez());fit($('rza'));\n $('rzl').innerHTML=L.slice(0,200).map(t=>{const i=t.to==='rez',c=i?'#9fe3b0':'#f2ba8a';return `<button class=\"row\" data-tx=\"${esc(t.id)}\"><span class=\"ico\" style=\"background:${c}24\">${ic(i?'adv':'ret',22,c)}</span><span class=\"mid\">${i?'Покладено':'Забрано'}<small>${esc(long(t.date)+', '+aname(i?t.acc:t.to))}</small></span><b>${i?'+ ':'− '}${esc(money(t.amt))}</b></button>`}).join('')||empty('Тут зʼявиться історія резерву.')}")
+          r("t.type==='out'&&t.cat===CD)","t.type==='out'&&(t.cat===CD||pid(t.cat)===CD))")
+          r("+(group(L.slice(0,100),true)||empty('За цей період операцій немає.'))}","""+(()=>{const o={};for(const t of L)o[t.cat]=(o[t.cat]||0)+t.amt;const E=Object.entries(o).sort((a,b)=>b[1]-a[1]);if(c.p||E.length<2&&(!E[0]||E[0][0]===CD))return '';
+            return '<div style="height:8px"></div>'+E.map(([id,v])=>{const k=id===CD?{...c,name:c.name+', загалом'}:cat(id);return `<button class="row" ${id===CD?'disabled style="opacity:1"':`data-cat2="${esc(id)}"`}><span class="ico" style="background:${k.c}24">${ic(k.i,22,k.c)}</span><span class="mid">${esc(k.name)}<span class="bar"><i style="width:${v/E[0][1]*100}%;background:${k.c}"></i></span></span><b>${esc(money(v))}</b></button>`}).join('')})()+(group(L.slice(0,100),true)||empty('За цей період операцій немає.'))}""")
+          cut("function form(){"," if($('cm')!==document","""function form(){const A=accs(),out=F.type==='out';$('ft').textContent=F.id?'Змінити операцію':'Нова операція';$('del').hidden=!F.id;
+           $('types').innerHTML=TYPES.slice(0,2).map(([k,n])=>`<button type="button" data-type="${k}" ${press(k===F.type)}>${n}</button>`).join('');
+           $('ac').innerHTML=chips('from',F.acc);
+           const P=out&&F.par?cat(F.par):null,V=P?[{...P,name:'Загалом'},...kids(P.id)]:tops(F.type),n={};
+           if(out&&!P)for(const t of tx.slice(0,200))if(t.type==='out'&&cat(t.cat).p)n[t.cat]=(n[t.cat]||0)+1;
+           const Q=Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id])=>cat(id));$('fq').hidden=!Q.length;$('fq').innerHTML=Q.map(c=>`<button type="button" class="chip" data-cat="${esc(c.id)}">${ic(c.i,20,c.c)}${esc(c.name)}</button>`).join('');
+           $('bc').hidden=!P;if(P)$('bc').innerHTML=ic('back',20)+esc(P.name);
+           $('cg').innerHTML=V.map(c=>{const on=P||!out?c.id===F.cat:!!F.cat&&c.id===pid(F.cat);return `<button type="button" data-${out&&!P?'par':'cat'}="${esc(c.id)}" ${press(on)} style="background:${c.c}${on?'38':'1c'};border-color:${on?c.c:'transparent'}">${ic(c.i,26,c.c)}${esc(c.name)}</button>`}).join('')+(P||!out?`<button type="button" data-a="newcat" style="background:var(--up)">${ic('plus',26)}Своя</button>`:'');
+          """)
+          r("function amt(){","const chips=(k,v)=>accs().map(a=>`<button type=\"button\" class=\"chip\" data-${k}=\"${esc(a.id)}\" ${press(a.id===v)}>${aic(a)}${esc(a.name)}</button>`).join('');\nfunction amt(){")
+          r("note:t.note||'',touched:true}","note:t.note||'',par:t.type==='out'?pid(t.cat):null,touched:true}")
+          r("if(f.type==='move'&&f.acc===f.to)return e1('Обери два різні рахунки.');","")
+          r("cat:f.type==='move'?null:f.cat,acc:f.acc,to:f.type==='move'?f.to:null","cat:f.cat,acc:f.acc,to:null")
+          r("if(!a)return e1('Введи суму.');if(f.type!=='move'&&!f.cat)","if(!a)return e1('Введи суму.');if(!f.cat)")
+          r("cat:['Своя категорія','']}[M.kind];","cat:[M.p?'Нова в «'+cat(M.p).name+'»':'Своя категорія',''],rez:[M.id?'Змінити запис':M.dir==='in'?'Покласти в резерв':'Забрати з резерву','Сума']}[M.kind];")
+          r("$('nbox').hidden=M.kind==='bud'","$('nbox').hidden=M.kind==='bud'||M.kind==='rez';$('mbox').hidden=M.kind!=='rez';$('ibox').hidden=M.kind!=='cat';$('mat').textContent=M.dir==='out'?'На рахунок':'З рахунку';mdraw()")
+          r("$('delacc').hidden=!(M.kind==='acc'&&M.id)","$('delacc').hidden=!(M.id&&(M.kind==='acc'||M.kind==='rez'));$('delacc').textContent=M.kind==='rez'?'Видалити запис':'Видалити рахунок'")
+          r("M.kind==='bud'?'decimal'","M.kind==='bud'||M.kind==='rez'?'decimal'")
+          r("function toast(s,u)","""const mdraw=()=>{$('mac').innerHTML=chips('macc',M.acc);$('ig').innerHTML=M.kind==='cat'?PICK.map(k=>`<button type="button" data-ico="${k}" aria-label="Значок ${k}" ${press(k===M.i)}>${ic(k,24)}</button>`).join(''):''};
+          function openRez(dir,t){M=t?{kind:'rez',id:t.id,old:t.date,at:t.at,dir:t.acc==='rez'?'out':'in',acc:t.acc==='rez'?t.to:t.acc,to:t.to,amt:num(t.amt)}:{kind:'rez',dir,acc:accs()[0].id,amt:''};mini()}
+          async function saveRez(){const m=M,a=parse($('ma').value||'0');if(!a)return e2('Введи суму більше нуля.');
+           const old=m.id&&tx.find(t=>t.id===m.id),wo=id=>(id==='rez'?rez():abal(accs().find(x=>x.id===id)||{id}))-(old?eff(old,id):0),i=m.dir==='in',other=i&&m.to&&m.to!=='rez'?m.to:'rez';
+           if(i&&a>wo(m.acc))return e2('На рахунку лише '+money(Math.max(0,wo(m.acc)))+'.');if(other==='rez'&&wo('rez')+(i?a:-a)<0)return e2(i?'Частину цих грошей уже забрано з резерву.':'У резерві лише '+money(wo('rez'))+'.');
+           const date=m.old||today(),id=m.id||(m.nid??=uid());
+           if(await save($('s2'),e2,()=>putTx(id,date,{type:'move',amt:a,cat:null,acc:i?m.acc:'rez',to:i?other:m.acc,date,note:'',at:m.at||Date.now()}))){$('mini').close();render();toast(m.id?'Збережено':i?'Покладено в резерв':'Забрано з резерву')}}
+          function toast(s,u)""")
+          r("$('f2').onsubmit=async e=>{e.preventDefault();const k=M.kind,","$('f2').onsubmit=async e=>{e.preventDefault();const k=M.kind;if(k==='rez')return saveRez();const ")
+          r("{cats:{[id]:{name,type:F.type}}}","{cats:{[id]:{name,type:F.type,p:M.p||null,i:M.i||'tag'}}}")
+          r("all(){F.all=true;form()},","up(){F.par=null;form()},rez(){$('rezd').showModal();drawRez()},rin:()=>openRez('in'),rout:()=>openRez('out'),delm(){M.kind==='rez'?A.delrez():A.delacc()},\n async delrez(){const t=tx.find(x=>x.id===M.id);if(!t)return;if(t.to==='rez'&&rez()-t.amt<0)return e2('Частину цих грошей уже забрано з резерву.');const raw={...months[t.date.slice(0,7)][t.id]};if(await save($('delacc'),e2,()=>putTx(t.id,t.date,null))){$('mini').close();render();toast('Запис видалено',()=>save(null,te,()=>putTx(t.id,t.date,raw)))}},")
+          r("newcat(){M={kind:'cat'};mini()}","newcat(){M={kind:'cat',p:F.type==='out'?F.par:null,i:'tag'};mini()}")
+          r("if(t){$('catd').close();openForm(t)}","if(t?.type==='move')openRez('',t);else if(t){$('catd').close();openForm(t)}")
+          r("F.cat=null;F.all=false}form()}","F.cat=null;F.par=null}form()}else if(d.par){F.par=F.cat=d.par;e1('');form();$('mid').scrollTop=0}else if(d.macc){M.acc=d.macc;mdraw();e2('')}else if(d.ico){M.i=d.ico;mdraw()}")
+          r("else if(d.cat){F.cat=d.cat;","else if(d.cat){F.cat=d.cat;if(F.type==='out')F.par=pid(d.cat);")
+          r("else if(d.to){F.to=d.to;form()}","")
+          r("TYPES.find(x=>x[0]===t.type)?.[1]","isR(t)?'Резерв':TYPES.find(x=>x[0]===t.type)?.[1]")
+          r("b.at-a.at);render()}","b.at-a.at);lst=tx.filter(t=>!isR(t));render()}")
+          r("for(const id of['accd','catd'])","for(const id of['accd','catd','rezd'])")
+          for f in ('app.css','store.js','app1.js','app2.js'):
+              s=s.replace("'"+f+"'","'"+f+"?v=2'").replace('"'+f+'"','"'+f+'?v=2"')
+          r('mf-1','mf-2')
+          for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: icons
         run: |
           python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pillow
           /tmp/v/bin/python - <<'EOF'
           from PIL import Image, ImageDraw
-          k=8
-          i=Image.new('RGB',(180*k,180*k),'#17141c');d=ImageDraw.Draw(i)
-          for x,y,w,h,r,c in [(28,28,68,78,15,'#cdb4f6'),(104,28,48,46,13,'#f2ba8a'),(104,82,48,70,13,'#9fe3b0'),(28,114,68,38,13,'#f0dc8c'),(58,48,8,38,4,'#17141c'),(43,63,38,8,4,'#17141c')]:
-              d.rounded_rectangle([x*k,y*k,(x+w)*k-1,(y+h)*k-1],r*k,fill=c)
+          k=4;D='#17141c';V='#cdb4f6'
+          i=Image.new('RGB',(512*k,512*k),V);d=ImageDraw.Draw(i)
+          for x,y,w,h,q,c in [(136,104,240,170,34,'#f2ba8a'),(116,136,280,170,34,'#9fe3b0'),(88,184,336,226,52,D),(300,262,124,72,36,V),(325,283,30,30,15,D)]:
+              d.rounded_rectangle([x*k,y*k,(x+w)*k-1,(y+h)*k-1],q*k,fill=c)
           for n in (180,192,512):
               i.resize((n,n),Image.LANCZOS).save(f'icon-{n}.png')
           EOF
       - name: commit
         run: |
-          touch .nojekyll
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Add icons and service files' && git push
+          git add -A && git commit -m 'Reserve, subcategories, wallet icon' && git push
