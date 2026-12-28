@@ -12,7 +12,7 @@ jobs:
       - name: update app
         run: |
           python3 - <<'EOF'
-          N=['index.html','app.css','app1.js','app2.js','sw.js'];Z='\n@@@\n'
+          N=['index.html','app.css','store.js','app1.js','app2.js','sw.js'];Z='\n@@@\n'
           s=Z.join(open(f).read() for f in N)
           def r(a,b,n=1):
               global s
@@ -20,33 +20,20 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          cut("#cg{display:grid;grid-template-columns:repeat(4","\n","#cg{margin-top:8px}#cg .row,#cg .hd{background:var(--bg)}#cg .row{min-height:52px;padding-right:4px}#cg .kid.row{min-height:46px}#cg .hd{position:sticky;top:0;z-index:1}#cg .on .mid{color:var(--tx);font-weight:700}#cg small{margin-top:1px}#aw{display:flex;align-items:center;gap:8px}#aw .scr{flex:1;min-width:0}")
-          cut("#cg .drw{grid-column:1/-1}",".chv{display:grid","")
-          r('<div id="mid"><div id="amt" aria-live="polite"></div>\n<div class="scr" id="ac"></div>\n<div class="scr" id="fq" style="margin-top:12px"></div>\n','<div id="amt" aria-live="polite"></div>\n<div id="mid"><div id="aw"><div class="scr" id="ac"></div><label class="chip" id="dw"><span id="dn"></span><input id="date" type="date" aria-label="Дата"></label></div>\n')
-          r('style="flex:1;height:46px"><label class="chip" id="dw" style="height:46px;border-radius:16px"><span id="dn"></span><input id="date" type="date" aria-label="Дата"></label></div>','style="flex:1;height:46px"></div>')
-          r("dn:'<path","ok:'<path d=\"M5 12.500L10 17.500L19 7.500\" stroke-width=\"2.200\"/>',dn:'<path")
-          cut("const T=tops(F.type)"," if($('cm')!==","""const sw=F.par!==PO,ck=c=>`<span style="display:grid">${ic('ok',22,c.c)}</span>`,I=(c,z)=>`<span class="ico" style="background:${c.c}24">${ic(c.i,z,c.c)}</span>`;PO=F.par;
-           const N=(k,n)=>`<button type="button" class="row ${k?'kid':''} lil" data-a="newcat"><span class="ico" style="background:var(--up)">${ic('plus',k?18:22)}</span><span class="mid">${n}</span></button>`;
-           $('cg').innerHTML=tops(F.type).map(c=>{const o=out&&c.id===F.par,s=!!F.cat&&(out?pid(F.cat):F.cat)===c.id,k=s&&F.cat!==c.id;
-            return `<div><div class="hd"><button type="button" class="row ${s?'on':''}" data-${out?'par':'cat'}="${esc(c.id)}" ${out?`aria-expanded="${o}"`:''} ${press(s)}>${I(c,22)}<span class="mid">${esc(c.name)}${k&&!o?`<small>${esc(cat(F.cat).name)}</small>`:''}</span>${s&&(!k||!o)?ck(c):''}${out?`<span class="sf chv">${ic('dn',20)}</span>`:''}</button></div>${o?`<div class="drw ${sw?'an':''}" id="subs"><div>${kids(c.id).map(x=>`<button type="button" class="row kid ${x.id===F.cat?'on':''}" data-cat="${esc(x.id)}" ${press(x.id===F.cat)}>${I(x,19)}<span class="mid">${esc(x.name)}</span>${x.id===F.cat?ck(x):''}</button>`).join('')+N(1,'Своя підкатегорія')}</div></div>`:''}</div>`}).join('')+(out?'':N(0,'Своя категорія'));
-          """)
-          cut("function peek(box,id)","const chips=","""function peek(box,id){setTimeout(()=>{const e=$(id)?.parentElement;if(!e)return;const b=$(box),r=e.getBoundingClientRect(),q=b.getBoundingClientRect(),d=Math.min(r.bottom-q.bottom+8,r.top-q.top);if(d>0)b.scrollBy({top:d,behavior:calm.matches?'auto':'smooth'})},270)}
-          function hold(box,s,f){const y=()=>document.querySelector(s)?.getBoundingClientRect().top||0,a=y();f();$(box).scrollTop+=y()-a}
-          """)
-          cut("else if(d.par){e1('')","else if(d.macc)","""else if(d.par){e1('');if(F.par===d.par){F.par=null;b.setAttribute('aria-expanded',false);shut($('subs'),()=>{if(F)form()})}else{F.par=d.par;if(!F.cat||pid(F.cat)!==d.par)F.cat=d.par;hold('mid',`[data-par="${CSS.escape(d.par)}"]`,form);peek('mid','subs')}}else if(d.cop){if(CO===d.cop){CO=null;b.setAttribute('aria-expanded',false);shut($('csub'),drawCats)}else{CO=d.cop;hold('cmd',`[data-cop="${CSS.escape(d.cop)}"]`,()=>drawCats(1));peek('cmd','csub')}}""")
-          r("else if(d.cat){F.cat=d.cat;if(F.type==='out')F.par=pid(d.cat);","else if(d.cat){F.cat=F.type==='out'&&F.cat===d.cat?pid(d.cat):d.cat;")
-          r("""</div></div>`:''}`};
-           $('cml').innerHTML=""","""</div></div>`:''}</div>`};
-           $('cml').innerHTML=""")
-          r("""return `<div class="pr"><button""","""return `<div><div class="pr"><button""")
-          r("F.cat=null;F.par=null}form()}else if(d.par)","F.cat=null;F.par=null;$('mid').scrollTop=0}form()}else if(d.par)")
-          r("#aw .scr{flex:1;min-width:0}","#aw .scr{flex:1;min-width:0}#dw{height:44px}")
-          s=s.replace('?v=4','?v=5')
-          r('mf-4','mf-5')
+          r("#mid{flex:1;overflow-y:auto;scrollbar-width:none}","#mid{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:none;touch-action:pan-y;scrollbar-width:none}#mid button,#mid label{touch-action:pan-y}#mid .scr,#mid .scr button{touch-action:pan-x pan-y}#form,#pad button,#types button{touch-action:none}#accd,#catd,#rezd,#cmd,#mini{overflow-x:hidden}")
+          r("if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));","""if('serviceWorker'in navigator){const W=navigator.serviceWorker;let had=!!W.controller;
+          const go=()=>document.querySelector('dialog[open]')?setTimeout(go,2000):location.reload();
+          W.addEventListener('controllerchange',()=>{if(had)go();had=true});
+          addEventListener('load',()=>W.register('sw.js',{updateViaCache:'none'}).then(g=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{}))}""")
+          r('font-size:16px"></div></div></dialog>','font-size:16px"></div><p class="sf" style="text-align:center;margin-top:16px">Версія 6</p></div></dialog>')
+          r("c.addAll(F)","c.addAll(F.map(u=>new Request(u,{cache:'reload'})))")
+          r("const net=fetch(e.request).then(","const net=(nav?fetch(e.request.url,{cache:'no-cache'}):fetch(e.request)).then(")
+          s=s.replace('?v=5','?v=6')
+          r('mf-5','mf-6')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Category list' && git push
+          git add -A && git commit -m 'Auto update, steady list' && git push
