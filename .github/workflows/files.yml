@@ -20,21 +20,24 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          cut("#amt{text-align:center;","\n","#amt{flex:1;min-width:0;text-align:left;font-size:30px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}#nb{display:flex;gap:10px;margin-top:2px}#ab{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:62px;border-radius:22px;background:var(--up);padding:0 16px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s}#ab[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--lil)}#ab .chv{color:var(--sf);rotate:180deg}#ab[aria-expanded=true] .chv{rotate:0deg}#s1{width:auto;flex:none;padding:0 24px;border-radius:22px;min-height:62px}#pw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.2,.8,.3,1)}#pw.on{grid-template-rows:1fr}#pw>div{overflow:hidden;min-height:0}#fh{display:flex;align-items:center;gap:10px}#fh .seg{flex:1;margin:0}#fh h1{position:absolute;width:1px;height:1px;overflow:hidden;margin:0}#fh .seg button{font-size:15px}#mid{margin-top:12px}")
-          cut('<div class="bt top"><button type="button" class="rnd" data-a="close"','<div id="mid">','<div id="fh"><button type="button" class="rnd" data-a="close" aria-label="Закрити" data-i="x"></button><h1 id="ft"></h1><div class="seg" id="types"></div><button type="button" class="rnd" id="del" data-a="del" aria-label="Видалити операцію" data-i="bin" style="color:var(--pnk)"></button></div>\n')
-          r('<div id="pad"></div><button class="big" id="s1">Зберегти</button>','<div id="nb"><button type="button" id="ab" data-a="digits" aria-expanded="false" aria-controls="pw"><span id="amt" aria-live="polite"></span><span class="chv" data-i="dn"></span></button><button class="big" id="s1">Зберегти</button></div><div id="pw" inert><div><div id="pad"></div></div></div>')
-          r("#pad{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 0}","#pad{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 0}")
-          r("function openForm(t,pl){","""function keys(on){const w=$('pw');w.classList.toggle('on',on);w.inert=!on;$('ab').setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const e=[...document.querySelectorAll('#cg .on')].pop();if(!e||!F)return;const b=$('mid'),d=e.getBoundingClientRect().bottom-b.getBoundingClientRect().bottom+8;if(d>0)b.scrollBy({top:d,behavior:calm.matches?'auto':'smooth'})},260)}
-          function openForm(t,pl){keys(false);""")
-          r("add:()=>openForm(),","add:()=>openForm(),digits(){keys(!$('pw').classList.contains('on'))},")
-          r("if(!a)return e1('Введи суму.');if(!f.cat)return e1('Обери категорію.');","if(!f.cat){keys(false);return e1('Обери категорію.')}if(!a){keys(true);return e1('Введи суму.')}")
-          r('Версія 6','Версія 7')
-          s=s.replace('?v=6','?v=7')
-          r('mf-6','mf-7')
+          r("d===today()?'Сьогодні':d===plus(today(),-1)?'Вчора':(s=>s[0].toUpperCase()","d===today()?'Сьогодні, '+dm(d):d===plus(today(),-1)?'Вчора, '+dm(d):(s=>s[0].toUpperCase()")
+          r("const long=d=>","const dm=d=>dt(d).toLocaleDateString('uk-UA',{day:'numeric',month:'long'});\nconst long=d=>")
+          r("s=[t.type==='move'?aname(t.acc)+' → '+aname(t.to):aname(t.acc),t.note]","s=[short(t.date),t.type==='move'?aname(t.acc)+' → '+aname(t.to):aname(t.acc),t.note]")
+          cut("$('dn').textContent=",";amt()}","$('dn').textContent=F.date?long(F.date):'Обери дату'")
+          r('<label class="chip" id="dw"><span id="dn"></span><input id="date" type="date" aria-label="Дата"></label></div>','</div><label id="dw"><span data-i="cal" style="display:grid;color:var(--lil)"></span><span id="dn"></span><span class="sf chv" data-i="dn"></span><input id="date" type="date" aria-label="Дата"></label>')
+          r("#dw{height:44px}","#dw{height:44px;margin:8px 0 0;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:22px;background:var(--up);color:var(--tx);font-size:15px;font-weight:600}#dn{flex:1}")
+          r("#cg{margin-top:8px}","#cg{margin-top:4px}")
+          r("#cg .row{min-height:52px;","#cg .row{min-height:48px;")
+          r('data-a="cats" style="width:100%;margin-top:4px">Редагувати','data-a="cats" style="width:100%">Редагувати')
+          r('<div style="display:flex;gap:8px;margin-top:12px"><input id="cm"','<div style="display:flex"><input id="cm"')
+          r("dn:'<path","cal:'<rect x=\"4\" y=\"5.500\" width=\"16\" height=\"15\" rx=\"3\"/><path d=\"M4 10.500H20M8.500 3.500V7M15.500 3.500V7\"/>',dn:'<path")
+          r('Версія 7','Версія 8')
+          s=s.replace('?v=7','?v=8')
+          r('mf-7','mf-8')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Full screen category list' && git push
+          git add -A && git commit -m 'Show dates' && git push
