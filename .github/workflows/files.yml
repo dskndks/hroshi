@@ -20,58 +20,42 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          # --- icons: Lucide, pinned
-          import os,re,json,subprocess
-          if not os.path.isdir('/tmp/lc/icons'):
-              for c in ['init -q /tmp/lc','-C /tmp/lc fetch -q --depth 1 https://github.com/lucide-icons/lucide 4af018d9c1fca83157ecc79ecc74da629bce4071','-C /tmp/lc checkout -q FETCH_HEAD']:subprocess.run(['git']+c.split(),check=True)
-          G='''Їжа:*basket продукти кошик|*burger бургер фастфуд|*fork кафе ресторан|*ice морозиво|pizza піца|sandwich сендвіч бутерброд|croissant круасан випічка хліб|soup суп обід|salad салат|egg-fried яйця сніданок|beef мʼясо стейк|drumstick курка|shrimp креветка морепродукти|carrot морква овочі|broccoli броколі овочі|apple яблуко фрукти|banana банан|cherry вишня ягоди|grape виноград|citrus лимон апельсин|avocado авокадо|milk молоко|cheese сир|cake-slice торт десерт|cookie печиво|donut пончик|candy цукерка солодке|chocolate-bar шоколад
-          Для душі:*cup кава чай|*wine вино|*cig цигарки сигарети|*leaf трава листя|cannabis трава канабіс|beer пиво|martini коктейль бар|bottle-wine пляшка алкоголь|cup-soda лимонад напій|can-soda енергетик банка напій|glass-water вода склянка|party-popper свято вечірка|balloon кулька свято|dices кості азарт|playing-cards карти|spade покер піка|clover удача конюшина|chess-knight шахи|rose троянда квіти побачення|flower-2 квіти|heart-handshake стосунки любов|sparkles краса блиск|wand-sparkles магія|popcorn попкорн кіно|lollipop льодяник|cupcake кекс|ghost привид вейп|flame вогонь кальян
-          Дозвілля:*play відео розваги|*star зірка|gamepad-2 ігри приставка|joystick джойстик ігри|eighth-notes музика|headphones навушники|mic-vocal караоке концерт|guitar гітара|piano піаніно|drum барабан|drama театр|clapperboard кіно|film фільм плівка|tv телевізор серіали|ticket квиток|tickets квитки концерт|palette малювання хобі|brush пензель хобі|camera фото камера|puzzle пазл хобі|ferris-wheel парк атракціони|roller-coaster гірки атракціони|tent кемпінг намет|telescope телескоп|fishing-rod рибалка вудка|boom-box магнітофон музика|disc-3 платівка диск|radio радіо
-          Транспорт:*taxi таксі|*fuel пальне бензин заправка|*bus автобус маршрутка|*plane літак подорож|*tool ремонт авто сто|car-front машина авто|moped мопед скутер|motorbike мотоцикл|scooter самокат|train-front поїзд метро|tram-front трамвай|truck вантажівка доставка|ship корабель|sailboat яхта човен|ev-charger зарядка електро|parking-meter парковка|traffic-cone дорога штраф|map-pin місце адреса|map карта|compass компас|luggage валіза багаж|hotel готель|tickets-plane авіаквитки|helicopter гелікоптер|rocket ракета|caravan фургон|steering-wheel кермо|gauge спідометр
-          Дім:*home дім житло оренда|*sofa диван меблі|*bolt світло електрика комуналка|*wifi інтернет звʼязок|bed-double ліжко спальня|bath ванна|shower-head душ|toilet туалет|lamp лампа|lightbulb лампочка|droplets вода|washing-machine пральна машина|refrigerator холодильник|microwave мікрохвильовка|cooking-pot каструля кухня|armchair крісло|door-open двері|key-round ключ оренда|hammer молоток ремонт|drill дриль ремонт|screwdriver викрутка|paint-roller фарба ремонт|trash сміття|plug розетка|heater опалення батарея|fan вентилятор|sprout рослини город|broom прибирання мітла
-          Покупки:*bag пакет доставка|*shirt одяг футболка|*tag цінник|*gift подарунок|*phone телефон|shopping-cart візок супермаркет|store магазин|package посилка пошта|handbag сумка|sport-shoe взуття кросівки|jacket куртка|glasses окуляри|watch годинник|gem прикраси діамант|crown корона|umbrella парасолька|laptop ноутбук|monitor компʼютер монітор|tablet планшет|printer принтер|keyboard клавіатура|earbuds навушники|speaker колонка|perfume-bottle парфуми|barcode штрихкод|ticket-percent знижка купон|wardrobe шафа|paper-bag пакет
-          Здоровʼя:*heart серце здоровʼя|pill ліки таблетка|pill-bottle ліки вітаміни|tablets таблетки|syringe укол щеплення|stethoscope лікар|hospital лікарня|ambulance швидка|heart-pulse пульс кардіо|activity аналізи|thermometer температура|bandage пластир|brain мозок психолог|eye око зір|ear вухо|bone кістка|toothbrush зуби стоматолог|test-tube аналізи пробірка|microscope лабораторія|iv-bag крапельниця|tube-lotion крем косметика|soap-dispenser-droplet мило гігієна|spray-can спрей лак|scissors стрижка перукар|mirror-round дзеркало краса|hand-heart турбота допомога|person-wheelchair інвалідність|shield-plus страховка захист
-          Спорт:*gym зал тренування штанга|football регбі мʼяч|volleyball волейбол мʼяч|basketball баскетбол|tennis-ball теніс|golf-ball гольф|bowling боулінг|boxing-glove бокс|shuttlecock бадмінтон|hockey-stick хокей|ice-skate ковзани|goal футбол ворота|target ціль дартс тир|medal медаль|trophy кубок|award нагорода|timer таймер|biceps-flexed мʼязи протеїн|person-running біг|person-cycling велосипед велоспорт|person-swimming плавання|waves-ladder басейн|mountain гори|hiking-stick похід|swords мечі фехтування|weight вага гиря|footprints кроки прогулянка|whistle свисток тренер
-          Сімʼя:*paw тварини лапка|dog собака пес|cat кіт кішка|bird птах|fish риба акваріум|rabbit кролик|turtle черепаха|squirrel білка|rat щур хомʼяк|duck качка|snail равлик|panda панда|bug жук|doghouse будка собака|birdhouse шпаківня|baby дитина немовля|toy-brick іграшки конструктор|blocks кубики іграшки|user людина я|users люди друзі|persons-holding-hands пара сімʼя|person-walking-cane батьки бабуся дідусь|house-heart родина дім|cake день народження торт|candy-cane різдво новий рік|church церква|hand-helping допомога донат|rocking-chair бабуся відпочинок
-          Гроші:*work робота портфель|*card картка банк|*cash готівка зарплата|*adv аванс|*rep підписка повтор|*ret повернення кешбек|wallet гаманець|piggy-bank заощадження скарбничка|coins монети|hand-coins борг позика|bitcoin криптовалюта біткоїн|dollar-sign долар|euro євро|landmark банк держава|receipt чек рахунок|percent відсотки кредит|trending-up інвестиції ріст|trending-down падіння втрати|chart-pie графік частка|calculator калькулятор податки|handshake угода бізнес|scale юрист ваги|gavel суд штраф|factory завод|hard-hat будівництво каска|file-text документи|shield страховка захист|lock безпека замок
-          Навчання:*book книга|graduation-cap навчання курси|school школа садок|university університет|backpack рюкзак|library бібліотека книги|languages мови переклад|pencil олівець|pencil-ruler канцелярія|ruler лінійка|notebook зошит|newspaper газета новини|presentation презентація|atom наука|flask-conical хімія колба|globe сайт світ|mail пошта лист|message-circle повідомлення чат|send телеграм надіслати|cloud хмара сховище|bot штучний інтелект бот|code програмування код|cpu процесор техніка|megaphone реклама|router роутер інтернет|satellite-dish антена старлінк|sticky-note нотатка|paperclip скріпка
-          Інше:*dots інше решта|sun сонце літо|moon місяць ніч|cloud-rain дощ|snowflake сніг зима|rainbow веселка|wind вітер|waves-horizontal море|trees ліс парк|tree-pine ялинка|tree-palm пальма відпустка|leafy-green зелень|volcano вулкан|flame-kindling багаття шашлик|tractor трактор ферма|shovel лопата город|fence паркан дача|anchor якір|lighthouse маяк|castle замок екскурсія|flag прапор|bell дзвінок нагадування|bookmark закладка|alarm-clock будильник час|infinity нескінченність|question-mark невідомо питання|thumbs-up добре лайк|ban заборона'''
-          PG=[];NI={}
-          for l in G.split('\n'):
-              n,x=l.split(':',1);L=[]
-              for e in x.split('|'):
-                  k,w=e.split(' ',1)
-                  if k[0]=='*':k=k[1:]
-                  else:
-                      v=open('/tmp/lc/icons/'+k+'.svg').read();v=re.sub(r'\s+',' ',v[v.index('>')+1:v.rindex('</svg>')]).replace(' />','/>').replace('> <','><').strip()
-                      v=v.replace('fill="currentColor"','');k='l-'+k;NI[k]=v
-                  L.append([k,w])
-              assert len(L)==28,(n,len(L));PG.append([n,L])
-          J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
-          r("const ic=(n,s=22","/* Частина значків: Lucide, https://lucide.dev\n"+open('/tmp/lc/LICENSE').read().replace('*/','')+"*/\nObject.assign(IC,"+J(NI)+");\nconst ic=(n,s=22")
-          cut("const PICK='","\n","const PG="+J(PG)+";")
-          # --- picker
-          r('Значок</p><div id="ig"></div>','Значок</p><input id="iq" type="search" placeholder="Пошук: кава, собака, ремонт" aria-label="Пошук значка" autocomplete="off" enterkeyhint="done"><div class="scr" id="igr" role="group" aria-label="Теми значків"></div><div id="ig"></div>')
-          r("#ig button{border-radius:12px;","#igr{margin:10px -20px;padding:0 20px}#igr .chip{background:var(--fi)}#igr .chip[aria-pressed=true]{background:var(--lil);color:var(--ink)}#ig{min-height:180px;align-content:start}#ig p{grid-column:1/-1;margin:14px 2px}#ig button{border-radius:12px;")
-          cut("$('ig').innerHTML=M.kind==='cat'?PICK.map(","};","if(M.kind==='cat')idraw()")
-          r("const mdraw=()=>{","""const low1=s=>s.toLowerCase().replace(/['’`ʼ]/g,'');
-          function idraw(an){const q=low1($('iq').value.trim()),g=M.g??=Math.max(0,PG.findIndex(x=>x[1].some(y=>y[0]===M.i))),L=q?PG.flatMap(x=>x[1]).filter(x=>low1(x[1]).split(' ').some(w=>w.startsWith(q))||q.length>2&&low1(x[1]).includes(q)):PG[g][1];
-           $('igr').innerHTML=PG.map((x,i)=>`<button type="button" class="chip" data-ig="${i}" ${press(!q&&i===g)}>${x[0]}</button>`).join('');
-           $('ig').innerHTML=L.map(([k,n])=>`<button type="button" data-ico="${k}" aria-label="${n}" ${press(k===M.i)} ${k===M.i?`style="background:${M.c};color:#17141c"`:''}>${ic(k,24)}</button>`).join('')||'<p class="sf">Такого значка немає. Спробуй інше слово.</p>';
-           if(an&&!calm.matches)$('ig').animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:320,easing:EZ})}
-          const igs=()=>{const b=$('igr').querySelector('[aria-pressed=true]');if(b)$('igr').scrollLeft=b.offsetLeft-$('igr').offsetLeft-60};
-          const mdraw=()=>{""")
-          r("mdraw();$('abox').hidden","$('iq').value='';mdraw();$('abox').hidden")
-          r("e2('');$('mini').showModal()}","e2('');$('mini').showModal();if(M.kind==='cat')igs()}")
-          r("else if(d.ico){","else if(d.ig){const x=$('igr').scrollLeft;$('iq').value='';M.g=+d.ig;idraw(1);$('igr').scrollLeft=x}else if(d.ico){")
-          r("$('ring').addEventListener('click',","$('iq').addEventListener('input',()=>idraw());$('iq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('iq').blur()}});\n$('ring').addEventListener('click',")
-          r('Версія 21','Версія 22')
-          s=s.replace('?v=21','?v=22')
-          r('mf-21','mf-22')
+          # --- html
+          cut('<button class="quiet bt" data-a="reps"','\n','')
+          cut('<label for="cur">','<button class="quiet" id="csv"','')
+          cut('<dialog id="repd"','<dialog id="cmd"','')
+          cut('<button type="button" class="rnd" id="rb"','</div>','')
+          cut('<div id="rw" hidden>','<div class="scr" id="fq"','')
+          # --- css
+          r("#setd,#repd,#mini{","#setd,#mini{")
+          r("#rb{color:var(--sf)}#rb[aria-pressed=true]{background:var(--lil);color:var(--ink)}#rw{margin-top:8px}#rw p{margin:6px 2px 0;font-size:14px}","")
+          # --- js
+          cut("const RP=[[","function tidy(){","")
+          r("fq();rw();","fq();")
+          r("$('rpc').textContent=reps().length||'';$('cur').value=set.cur||'₴';","")
+          cut("$('cur').onchange=","\n","")
+          r("'setd','repd']","'setd']")
+          r("if($('repd').open)drawReps();","")
+          r("if(F.rep)$('date').removeAttribute('max');else $('date').max=today();","$('date').max=today();")
+          r("F.ed||F.rl?'Регулярний платіж':","")
+          r("$('del').hidden=!F.id&&!F.ed;","$('del').hidden=!F.id;")
+          r("F.type!=='out'||F.ed||v<=0","F.type!=='out'||v<=0")
+          r("L=F.id||F.ed||F.type","L=F.id||F.type")
+          r("if(f.rep)return saveRep(f,a);","")
+          r("&&!f.id&&!f.ed&&","&&!f.id&&")
+          r(",t.r&&'регулярно'","")
+          cut("rpt(){F.rep=","undo(){","")
+          cut("if(F.ed){const id=F.ed","const f=F,t=","")
+          cut("else if(d.rep){F.rep","else if(d.fq)","\n ")
+          r("note('');due()}}","note('')}}")
+          r("{render();due()}","render()")
+          r('Версія 22','Версія 23')
+          s=s.replace('?v=22','?v=23')
+          r('mf-22','mf-23')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Many more category icons with themes and search' && git push
+          git add -A && git commit -m 'Remove currency picker and recurring payments' && git push
