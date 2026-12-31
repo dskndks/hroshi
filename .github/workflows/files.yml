@@ -20,42 +20,61 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          # --- html
-          cut('<button class="quiet bt" data-a="reps"','\n','')
-          cut('<label for="cur">','<button class="quiet" id="csv"','')
-          cut('<dialog id="repd"','<dialog id="cmd"','')
-          cut('<button type="button" class="rnd" id="rb"','</div>','')
-          cut('<div id="rw" hidden>','<div class="scr" id="fq"','')
-          # --- css
-          r("#setd,#repd,#mini{","#setd,#mini{")
-          r("#rb{color:var(--sf)}#rb[aria-pressed=true]{background:var(--lil);color:var(--ink)}#rw{margin-top:8px}#rw p{margin:6px 2px 0;font-size:14px}","")
-          # --- js
-          cut("const RP=[[","function tidy(){","")
-          r("fq();rw();","fq();")
-          r("$('rpc').textContent=reps().length||'';$('cur').value=set.cur||'₴';","")
-          cut("$('cur').onchange=","\n","")
-          r("'setd','repd']","'setd']")
-          r("if($('repd').open)drawReps();","")
-          r("if(F.rep)$('date').removeAttribute('max');else $('date').max=today();","$('date').max=today();")
-          r("F.ed||F.rl?'Регулярний платіж':","")
-          r("$('del').hidden=!F.id&&!F.ed;","$('del').hidden=!F.id;")
-          r("F.type!=='out'||F.ed||v<=0","F.type!=='out'||v<=0")
-          r("L=F.id||F.ed||F.type","L=F.id||F.type")
-          r("if(f.rep)return saveRep(f,a);","")
-          r("&&!f.id&&!f.ed&&","&&!f.id&&")
-          r(",t.r&&'регулярно'","")
-          cut("rpt(){F.rep=","undo(){","")
-          cut("if(F.ed){const id=F.ed","const f=F,t=","")
-          cut("else if(d.rep){F.rep","else if(d.fq)","\n ")
-          r("note('');due()}}","note('')}}")
-          r("{render();due()}","render()")
-          r('Версія 22','Версія 23')
-          s=s.replace('?v=22','?v=23')
-          r('mf-22','mf-23')
+          # --- строгі стилі
+          r("family=Inter:wght@400;600;700&display=swap","family=Commissioner:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap")
+          r("{let t='';try{t=localStorage.getItem('mf-th')||''}","{let t='x-g-steel';try{const S=localStorage;if(!S.getItem('mf-s')){S.setItem('mf-th',t);S.setItem('mf-s','1')}t=S.getItem('mf-th')||''}")
+          r("R.toggleAttribute('data-l',/^(l-|light|rose)/.test(t))}","R.toggleAttribute('data-l',/^(l-|light|rose|y-)/.test(t));R.toggleAttribute('data-s',/^[xy]-/.test(t))}")
+          r("l=/^(l-|light|rose)/.test(t)","l=/^(l-|light|rose|y-)/.test(t)")
+          r("R.toggleAttribute('data-l',l);","R.toggleAttribute('data-l',l);R.toggleAttribute('data-s',/^[xy]-/.test(t));")
+          r("let th='',AL","let th='x-g-steel',AL")
+          r('["Темні",[["",','["Строгі темні",'+'[["x-g-steel","Сталь"],["x-g-titan","Титан"],["x-b-iron","Чавун"],["x-o-coal","Вугілля"],["x-l-anthr","Антрацит"],["x-l-slate","Сланець"],["x-g-cobalt","Кобальт"],["x-b-night","Синя ніч"],["x-g-indigo","Індиго"],["x-b-amet","Аметист"],["x-g-petrol","Нафта"],["x-o-emer","Смарагд"],["x-l-patina","Патина"],["x-g-brass","Латунь"],["x-g-copper","Мідь"],["x-b-bronze","Бронза"],["x-g-bord","Бордо"]]'+'],["Строгі світлі",'+'[["y-g-alu","Алюміній"],["y-b-porc","Порцеляна"],["y-l-linen","Льон"],["y-o-ice","Лід"]]'+'],["Темні",[["",')
+          r("[data-th=d-graph]{",'''[data-th^="x-"]{--up:color-mix(in oklab,var(--bg),var(--m) 13%);--on:color-mix(in oklab,var(--bg),var(--m) 32%);--ln:color-mix(in oklab,var(--bg),var(--m) 27%);--tx:color-mix(in oklab,#f6f7f8,var(--lil) 10%);--sf:color-mix(in oklab,var(--tx) 67%,var(--bg));--ink:var(--bg);--grn:#93c9a5;--pnk:#dd949d;--ch:color-mix(in oklab,var(--bg),var(--m) 50%);--md:color-mix(in oklab,var(--bg),var(--m) 9%);--fi:color-mix(in oklab,var(--bg),var(--m) 21%);--t1:color-mix(in srgb,var(--lil) 11%,transparent);--t2:color-mix(in srgb,var(--lil) 28%,transparent);--bd:#000000c4;--bar:transparent;--m1:color-mix(in oklab,var(--lil) 82%,var(--m));--m2:color-mix(in oklab,var(--tx) 55%,var(--lil));--gy:#85858c}
+          [data-th^="y-"]{color-scheme:light;--up:#fff;--on:color-mix(in oklab,#fff,var(--lil) 17%);--ln:color-mix(in oklab,var(--bg),var(--lil) 17%);--tx:color-mix(in oklab,#121417,var(--lil) 14%);--sf:color-mix(in oklab,var(--tx) 72%,var(--bg));--ink:#fff;--grn:#1f6b41;--pnk:#a5304a;--ch:color-mix(in oklab,#fff,var(--lil) 34%);--md:var(--bg);--fi:#fff;--t1:color-mix(in srgb,var(--lil) 10%,transparent);--t2:color-mix(in srgb,var(--lil) 24%,transparent);--bd:#10121599;--m1:var(--lil);--m2:var(--lil);--gy:#26262c}
+          [data-th=x-g-steel]{--bg:#10151b;--lil:#9db8d3;--m:#6283a3;--one:var(--m1);--icn:var(--m2)}[data-th=x-g-titan]{--bg:#141413;--lil:#c9c4b9;--m:#85807a;--one:var(--m1);--icn:var(--m2)}[data-th=x-b-iron]{--bg:#0f0f10;--lil:#d8d8dc;--m:#77777d}[data-th=x-o-coal]{--bg:#000000;--lil:#ffffff;--m:#c4c4cc}[data-th=x-l-anthr]{--bg:#15171a;--lil:#b7c0ca;--m:#737d88}[data-th=x-l-slate]{--bg:#10151f;--lil:#93a9cc;--m:#5b7196;--one:var(--m1);--icn:var(--m2)}[data-th=x-g-cobalt]{--bg:#0b1223;--lil:#8faee8;--m:#4c6fb8;--one:var(--m1);--icn:var(--m2)}[data-th=x-b-night]{--bg:#090e1d;--lil:#b9c5ea;--m:#55649a}[data-th=x-g-indigo]{--bg:#12111f;--lil:#aca8e4;--m:#6a66ac;--one:var(--m1);--icn:var(--m2)}[data-th=x-b-amet]{--bg:#15111b;--lil:#bba5da;--m:#7b6599}[data-th=x-g-petrol]{--bg:#0a1718;--lil:#84c0c1;--m:#458586;--one:var(--m1);--icn:var(--m2)}[data-th=x-o-emer]{--bg:#091611;--lil:#86c6a4;--m:#468c68;--one:var(--m1);--icn:var(--m2)}[data-th=x-l-patina]{--bg:#101713;--lil:#abc2b1;--m:#688371}[data-th=x-g-brass]{--bg:#16140d;--lil:#cfb26e;--m:#8c7846;--one:var(--m1);--icn:var(--m2)}[data-th=x-g-copper]{--bg:#18110d;--lil:#d79d79;--m:#98664b;--one:var(--m1);--icn:var(--m2)}[data-th=x-b-bronze]{--bg:#17120c;--lil:#c5a57f;--m:#886b4b;--one:var(--m1);--icn:var(--m2)}[data-th=x-g-bord]{--bg:#190e12;--lil:#d496a4;--m:#935361;--one:var(--m1);--icn:var(--m2)}[data-th=y-g-alu]{--bg:#eceff2;--lil:#33475c;--bar:#25364a;--one:var(--m1);--icn:var(--m2)}[data-th=y-b-porc]{--bg:#f3f3f0;--lil:#35363a;--bar:#2a2b2e}[data-th=y-l-linen]{--bg:#f3efe5;--lil:#6a5230;--bar:#4f3c22;--one:var(--m1);--icn:var(--m2)}[data-th=y-o-ice]{--bg:#e9f0f6;--lil:#1f5278;--bar:#173f5e}
+          [data-th=d-graph]{''')
+          r("#toast button{font-weight:700;padding:0 10px}","#toast button{font-weight:700;padding:0 10px}\n"+'''#hb,.wn{display:none}#thw i[data-th^="x-"],#thw i[data-th^="y-"]{border-radius:4px}#thw i[data-th^="x-"]::before,#thw i[data-th^="x-"]::after,#thw i[data-th^="y-"]::before,#thw i[data-th^="y-"]::after{border-radius:1px}
+          [data-s]{--r:4px}[data-s] body{font-family:Commissioner,Inter,system-ui,sans-serif;font-size:15px;font-variant-numeric:tabular-nums}
+          [data-s] :is(.rnd,.seg,.seg button,.seg s,.cd,.big,.quiet,.chip,input,select,.grp,.hl,.bar,.bar i,.ico,.sw,#zz,#note,#ab,#s1,#pad button,#dw,#bkb,#bkb button,#thb,#th,#th button,#fab,#toast,#pull span,#cg .grp .hd,#sw i,#ig button,#bars i){border-radius:var(--r)}[data-s] :is(.bar,.bar i,#bars i){border-radius:1px}
+          [data-s] dialog{border-radius:10px 10px 0 0}[data-s] #mini{border-radius:8px}[data-s] #form{border-radius:0}
+          [data-s] h1{font-weight:600}[data-s] h2{font-size:15px;font-weight:600}[data-s] .sf,[data-s] .lil{font-size:14px}
+          [data-s] .rnd:not(.go){background:none;box-shadow:inset 0 0 0 1px var(--ln)}[data-s] .pr .rnd{box-shadow:none}
+          [data-s] .seg{background:none;box-shadow:inset 0 0 0 1px var(--ln)}[data-s] .seg button{font-size:14px}[data-s] .seg s{background:var(--on)}
+          [data-s] .chip{background:none;box-shadow:inset 0 0 0 1px var(--ln);font-size:14px;font-weight:500}[data-s] .chip[aria-pressed=true]{background:var(--on);box-shadow:none}[data-s] .chip svg{stroke:currentColor}
+          [data-s] .big{font-size:15px;font-weight:600;min-height:50px}[data-s] .cd{padding:14px}[data-s] #c1{padding:10px 12px 18px}[data-s] #c2{padding:6px 14px}[data-s] .cd h2{font-size:15px}[data-s] .cd .rnd{background:none}[data-s] .bar{height:4px}[data-s] #ring>svg,[data-s] .bar i{filter:saturate(.55)}
+          [data-s] .row{gap:12px;min-height:46px;font-size:14px}[data-s] .row .mid{font-weight:500}[data-s] .row small{font-size:12.5px}[data-s] :is(#rl,#lims) .row{min-height:52px}
+          [data-s] .ico{width:22px;height:22px}[data-s] :is(.ico,#zz){background:none!important}[data-s] .ico svg{width:19px;height:19px}[data-s] :is([style*="--c:"],#zz){--cc:color-mix(in oklab,var(--c) 64%,var(--gy))}[data-s] :is(.ico[style*="--c:"],#zz) svg{stroke:var(--icn,var(--cc))}[data-s] :is(#rl,#lims) .ico[style*="--c:"] svg{stroke:var(--cc)}
+          [data-s] #v-home .top h1{font-size:14px;font-weight:500;color:var(--sf)}:root[data-s] #total{font-size:36px;font-weight:600;letter-spacing:-.025em;margin-top:-6px;color:var(--tx)}
+          [data-s] #wal{font-size:13.5px;gap:18px}[data-s] #wal svg{display:none}[data-s] .wn{display:inline;color:var(--sf)}
+          [data-s] .sum{border-top:1px solid var(--ln);margin-top:4px;padding-top:12px;font-size:14px;font-weight:500;color:var(--sf)}[data-s] #bkb:not([hidden])+.sum{margin-top:16px}[data-s] .sum b{font-size:18px;font-weight:600;color:var(--tx)}
+          [data-s] #hb:not([hidden]){display:flex;align-items:flex-end;gap:8px;width:100%;height:106px;margin-top:8px;scale:none}#hb>span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;line-height:1.3;color:var(--sf)}#hb i{width:100%;min-height:2px;margin:4px 0 5px;border-radius:2px 2px 0 0;background:var(--ch)}#hb .z i{background:var(--ln)}#hb .now{color:var(--tx)}#hb .now i{background:var(--lil)}#hb em{font-style:normal;height:16px}#hb.m{gap:2px;height:84px}#hb.m i{border-radius:1px 1px 0 0}#hb.m em{width:0;display:flex;justify-content:center;white-space:nowrap}#hb i.cut{background:linear-gradient(var(--ch) 0 8px,transparent 8px 11px,var(--ch) 11px)}#hb .now i.cut{background:linear-gradient(var(--lil) 0 8px,transparent 8px 11px,var(--lil) 11px)}
+          [data-s] .day{font-size:12.5px;margin-top:14px}[data-s] .day b{font-weight:500}[data-s] .sw{margin-top:5px}[data-s] .day+.sw{margin-top:6px}
+          [data-s] .sw .row{min-height:42px;padding:0 12px 0 15px;background:var(--up);box-shadow:inset 3px 0 0 var(--one,var(--cc))}[data-s] .sw .mid{display:flex;align-items:baseline;gap:8px;white-space:nowrap;overflow:hidden}.nm{overflow:hidden;text-overflow:ellipsis}[data-s] .sw small{flex:1 1 0;overflow:hidden;text-overflow:ellipsis}
+          [data-s][data-th*="-l-"] .sw{border-radius:0;margin-top:0;border-top:1px solid var(--ln)}[data-s][data-th*="-l-"] .sw .row{padding:0 0 0 14px;box-shadow:none;background:linear-gradient(var(--one,var(--cc)) 0 0) 0 50%/3px 20px no-repeat var(--bg)}
+          [data-s][data-th*="-b-"] .sw{border-radius:0;margin-top:0;border-top:1px solid var(--bg)}[data-s][data-th*="-b-"] .day+.sw{margin-top:6px;border-top:0;border-radius:var(--r) var(--r) 0 0}[data-s][data-th*="-b-"] .sw:is(:last-child,:has(+.day)){border-bottom-left-radius:var(--r);border-bottom-right-radius:var(--r)}
+          [data-s][data-th*="-o-"] .sw{border:1px solid var(--ln);border-left:0}[data-s][data-th*="-o-"] .sw .row{background:var(--bg)}
+          [data-s] nav div{gap:8px;padding:8px 18px 6px}[data-s] nav button{flex-direction:row;gap:8px;height:46px;font-size:14px;border-radius:var(--r)}[data-s] nav svg{width:19px;height:19px}[data-s] nav [aria-current]{color:var(--tx);background:var(--up)}[data-s] nav [aria-current] svg{stroke:var(--lil)}[data-s]:is([data-th*="-l-"],[data-th*="-o-"]) nav [aria-current]{background:none;box-shadow:inset 0 -2px 0 var(--lil);border-radius:0}
+          [data-s] #ab,[data-s] #s1{min-height:54px}[data-s] #amt{font-size:26px;font-weight:600}[data-s] #pad button{font-size:21px;font-weight:500}[data-s] #dw{font-size:14px;font-weight:500}[data-s] #rza{font-size:36px;font-weight:600}''')
+          # --- розмітка
+          r('<span>Витрати</span><b id="hsum"></b></div>','<span>Витрати<span class="wn" id="hpn"></span></span><b id="hsum"></b></div><button id="hb" data-tab="stat"></button>')
+          s=s.replace('style="background:${c.c+AL}"','style="--c:${c.c};background:${c.c+AL}"').replace('style="background:${x.c+AL}"','style="--c:${x.c};background:${x.c+AL}"').replace('style="background:${k.c+AL}"','style="--c:${k.c};background:${k.c+AL}"').replace('style="background:${c+AL}"','style="--c:${c};background:${c+AL}"').replace('style="background:${cat(id).c+AL}"','style="--c:${cat(id).c};background:${cat(id).c+AL}"')
+          assert s.count('+AL}')==s.count('style="--c:')
+          r('<button class="row" data-tx="${esc(t.id)}"><span class="ico" style="--c:${c.c};background:${c.c+AL}">${ic(c.i,22,c.c)}</span><span class="mid">${esc(c.name)}<small>','<button class="row" style="--c:${c.c}" data-tx="${esc(t.id)}"><span class="ico" style="--c:${c.c};background:${c.c+AL}">${ic(c.i,22,c.c)}</span><span class="mid"><span class="nm">${esc(c.name)}</span><small>')
+          r("${aic(a)}${esc(money(abal(a)))}</button>`).join('')+","${aic(a)}<span class=\"wn\">${esc(a.name)}</span>${esc(money(abal(a)))}</button>`).join('')+")
+          r("$('last').innerHTML=group(","hbars();$('last').innerHTML=group(")
+          r("const en0=k=>","""// Стовпчики на «Огляді»: останні 7 днів або місяць
+          function hbars(){const h=$('hb'),R=range(0),B=[],m=per==='m';h.hidden=per==='d';$('hpn').textContent={d:' за день',w:' за тиждень',m:' за місяць'}[per];if(per==='d')return;
+           const L=within(R),o={};for(const t of L)if(t.type==='out')o[t.date]=(o[t.date]||0)+t.amt;for(let d=R[0];d<=R[1];d=plus(d,1))B.push([d,o[d]||0]);
+           const V=B.map(b=>b[1]).sort((a,b)=>b-a);let mx=Math.max(1,V[0]);for(let k=0;k<3;k++)if(V[k+1]&&V[k]>2.5*V[k+1])mx=V[k+1]*1.15;
+           h.className=m?'m':'';h.setAttribute('aria-label','Витрати за днями, відкрити статистику');
+           h.innerHTML=B.map(([d,v],i)=>{const n=dt(d).getDate();return `<span class="${d===today()?'now':''} ${v?'':'z'}">${m?'':`<em>${v?Math.round(v/100).toLocaleString('uk-UA'):''}</em>`}<i class="${v>mx?'cut':''}" style="height:${Math.round(Math.min(1,v/mx)*62)}px"></i><em>${m?[1,10,20].includes(n)||i===B.length-1?n:'':dt(d).toLocaleDateString('uk-UA',{weekday:'short'})}</em></span>`}).join('')}
+          const en0=k=>""")
+          r('Версія 23','Версія 24')
+          s=s.replace('?v=23','?v=24')
+          r('mf-23','mf-24')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Remove currency picker and recurring payments' && git push
+          git add -A && git commit -m 'Add strict styles and week bars' && git push
