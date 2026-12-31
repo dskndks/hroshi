@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
-<script> {let t='';try{t=localStorage.getItem('mf-th')||''}catch{}const R=document.documentElement;if(t==='auto')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'';R.dataset.th=t;R.toggleAttribute('data-l',/^(l-|light|rose)/.test(t))}</script>
+<script> {let t='x-g-steel';try{const S=localStorage;if(!S.getItem('mf-s')){S.setItem('mf-th',t);S.setItem('mf-s','1')}t=S.getItem('mf-th')||''}catch{}const R=document.documentElement;if(t==='auto')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'';R.dataset.th=t;R.toggleAttribute('data-l',/^(l-|light|rose|y-)/.test(t));R.toggleAttribute('data-s',/^[xy]-/.test(t))}</script>
 <title>Грошовий потік</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Гроші"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#17141c"><meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="app.css?v=23"><script src="store.js?v=23"></script></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app.css?v=24"><script src="store.js?v=24"></script></head><body>
 <div id="pull" aria-hidden="true"><span data-i="plus"></span><b id="pt" style="font-weight:600"></b></div>
 <main id="sc"><div id="in">
 <div id="note" role="status">Завантажую твої записи…</div>
 <section id="v-home"><div class="bt top"><h1>Баланс</h1><button class="rnd" data-a="setts" aria-label="Налаштування" data-i="gear"></button><button class="rnd go" data-a="add" aria-label="Додати операцію" data-i="plus"></button></div>
 <button id="total" data-a="accs">0 ₴</button><div class="scr" id="wal"></div><div id="bkb" hidden><p><b>Збережи копію</b><span id="bkn"></span></p><div><button data-a="bkp" class="yes">Зберегти</button><button data-a="bkl">Пізніше</button></div></div>
-<div class="bt sum"><span>Витрати</span><b id="hsum"></b></div><div class="seg pers"></div>
+<div class="bt sum"><span>Витрати<span class="wn" id="hpn"></span></span><b id="hsum"></b></div><button id="hb" data-tab="stat"></button><div class="seg pers"></div>
 <div class="bt" style="margin-top:10px"><h2>Операції</h2><button class="lil" data-tab="list">Усі ›</button></div><div id="last"></div></section>
 <section id="v-stat" hidden><div class="bt top"><h1>Статистика</h1><button class="rnd go" data-a="add" aria-label="Додати операцію" data-i="plus"></button></div>
 <div class="seg pers"></div>
@@ -38,7 +38,7 @@
 <dialog id="setd" aria-labelledby="sett"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="sett" style="font-size:21px">Налаштування</h1><button class="rnd" data-x="setd" aria-label="Закрити" data-i="x"></button></div><p class="sf" style="margin:10px 0 6px">Стиль</p><div id="thw"><button id="thb" data-a="thm" aria-expanded="false" aria-controls="th"></button><div id="th"></div></div>
 <p class="sf" style="margin:18px 0 6px">Категорії</p><button class="quiet" data-a="cats" style="width:100%">Змінити категорії</button>
 <button class="quiet" id="csv" data-a="csv" hidden style="width:100%;margin-top:12px">Зберегти всі операції у CSV</button>
-<label>Резервна копія</label><p class="sf" id="bkt"></p><button class="quiet" data-a="bkp" style="width:100%;margin-top:8px">Зберегти копію</button><div style="position:relative;margin-top:8px"><button class="quiet" tabindex="-1" style="width:100%">Відновити з копії</button><input id="rst" type="file" accept=".json,application/json" aria-label="Відновити з копії" style="position:absolute;inset:0;height:100%;opacity:0;font-size:16px"></div><p class="sf" style="text-align:center;margin-top:16px">Версія 23</p></div></dialog>
+<label>Резервна копія</label><p class="sf" id="bkt"></p><button class="quiet" data-a="bkp" style="width:100%;margin-top:8px">Зберегти копію</button><div style="position:relative;margin-top:8px"><button class="quiet" tabindex="-1" style="width:100%">Відновити з копії</button><input id="rst" type="file" accept=".json,application/json" aria-label="Відновити з копії" style="position:absolute;inset:0;height:100%;opacity:0;font-size:16px"></div><p class="sf" style="text-align:center;margin-top:16px">Версія 24</p></div></dialog>
 <dialog id="catd" aria-labelledby="cdt"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="cdt" style="font-size:21px"></h1><button class="rnd" id="cde" data-a="cedit" aria-label="Змінити категорію" data-i="pen"></button><button class="rnd" data-x="catd" aria-label="Закрити" data-i="x"></button></div><div id="cb"></div></div></dialog>
 <dialog id="rezd" aria-labelledby="rzt"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="rzt" style="font-size:21px">Резерв</h1><button class="rnd" data-x="rezd" aria-label="Закрити" data-i="x"></button></div><p id="rza"></p><p class="sf">Ці гроші не входять у баланс, а на «Огляді» їхня сума прихована.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px"><button class="big" data-a="rin">Покласти</button><button class="big" data-a="rout" style="background:var(--on);color:var(--tx)">Забрати</button></div><div id="rzl"></div></div></dialog>
 <dialog id="cmd" aria-labelledby="cmt"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="cmt" style="font-size:21px">Категорії</h1><button class="rnd" data-x="cmd" aria-label="Закрити" data-i="x"></button></div><div class="seg" id="cms"></div><div id="cml" style="margin-top:8px"></div></div></dialog>
@@ -47,4 +47,4 @@
 <div id="mbox"><p class="sf" id="mat" style="margin:14px 0 6px"></p><div class="scr" id="mac"></div><div id="tbox"><p class="sf" style="margin:14px 0 6px">Куди</p><div class="scr" id="mto"></div></div></div><div id="ibox"><div id="pbox"><label for="mp">Головна категорія</label><select id="mp" style="background:var(--fi)"></select></div><p class="sf" style="margin:14px 0 6px">Колір</p><div id="sw"></div><p class="sf" style="margin:12px 0 6px">Значок</p><input id="iq" type="search" placeholder="Пошук: кава, собака, ремонт" aria-label="Пошук значка" autocomplete="off" enterkeyhint="done"><div class="scr" id="igr" role="group" aria-label="Теми значків"></div><div id="ig"></div></div>
 <p class="err" id="e2" role="alert"></p><button class="big" id="s2">Зберегти</button><button type="button" id="delacc" data-a="delm" style="width:100%;margin-top:6px;color:var(--pnk)">Видалити</button></form></dialog>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Повернути</button></div>
-<script src="app1.js?v=23"></script><script src="app2.js?v=23"></script></body></html>
+<script src="app1.js?v=24"></script><script src="app2.js?v=24"></script></body></html>
