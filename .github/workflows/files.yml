@@ -20,22 +20,23 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          # --- бонг, посилка, поштомат
-          r("""move:'<path d="M4 8H19L15 4M20 16H5L9 20"/>'};""","""move:'<path d="M4 8H19L15 4M20 16H5L9 20"/>',
-          bong:'<path d="M7.800 3H14.200M8.500 3V10.400C5.700 11.500 4 13.700 4 16.300C4 18.200 4.900 19.900 6.400 21H15.600C17.100 19.900 18 18.200 18 16.300C18 13.700 16.300 11.500 13.500 10.400V3M4 16H18M16.200 12L19 8.800M17.200 7.200L21 10.400"/><path d="M9 18.600H9.010M13 18.600H13.010" stroke-width="2"/>',parcel:'<path d="M8 5.500H21.500V18.500H8ZM8 10H21.500M13 5.500V10M16.600 5.500V10M2.500 8.500H5M3.500 12H5M2.500 15.500H5"/>',locker:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9H20M4 15H20M12 3V9M12 15V21M9 6V6.010M15 6V6.010M16.500 12V12.010M9 18V18.010M15 18V18.010"/>'};""")
-          r('["l-cannabis","трава канабіс"]','["l-cannabis","трава канабіс"],["bong","бонг трава кальян"]')
-          r('["l-package","посилка пошта"]','["parcel","нова пошта посилка доставка"],["locker","поштомат нова пошта відділення посилка"],["l-package","посилка пошта"]')
-          r("leaf l-cannabis l-sprout l-clover|","leaf l-cannabis bong l-sprout|")
-          r("const fam=c=>c.id==='side'?['bolt','l-laptop','l-coins','l-hammer']:","const OWN={side:['bolt','l-laptop','l-coins','l-hammer'],deliv:['bag','parcel','locker','l-package']},fam=c=>OWN[c.id]||(")
-          r("BI[c.id]?VR.find(v=>v[0]===BI[c.id]):vars(c);","BI[c.id]?VR.find(v=>v[0]===BI[c.id]):vars(c));")
-          r("L=c.id==='side'?fam(c):VR","L=OWN[c.id]||VR")
-          r('Версія 26','Версія 27')
-          s=s.replace('?v=26','?v=27')
-          r('mf-26','mf-27')
+          # --- без швидких категорій
+          cut('<div class="scr" id="fq"','<div id="cg">','')
+          cut("function often(){","function tidy(){","")
+          cut(" fq();\n"," if($('cm')!==","")
+          cut(" else if(d.fq){"," else if(d.cat2)","")
+          r("$('fq').classList.toggle('has',!!F.amt&&!F.sug);","")
+          r("&&(!f.sug||f.note.trim())","")
+          cut("#fq{margin-top:8px}","#e1.w{","")
+          r("[data-s] #fq .chip svg{stroke:var(--kc)}","")
+          cut("if(F.sug){","\n if(k==='del')e=","")
+          r('Версія 27','Версія 28')
+          s=s.replace('?v=27','?v=28')
+          r('mf-27','mf-28')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Add bong and parcel icons' && git push
+          git add -A && git commit -m 'Remove quick categories' && git push
