@@ -20,50 +20,22 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          # --- піксельні й неонові значки
-          r("const ic=(n,s=22,c='currentColor')=>`<svg aria-hidden","const ic=(n,s=22,c,k=c?ik:'')=>n!=='ok'&&k==='pix'?pix(n,s,c):n!=='ok'&&k==='neo'?neo(n,s,c):`<svg aria-hidden")
-          r('fill="none" stroke="${c}" stroke-width="1.7"','fill="none" stroke="${c||\'currentColor\'}" stroke-width="1.7"')
-          r("document.querySelectorAll('[data-i]').forEach(","""// Неон: біла серцевина й кольорове сяйво з кількох ліній
-          const neo=(n,s,c)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:${c};overflow:visible">${[[6.6,.12],[4.6,.24],[2.8,.92]].map(([w,o])=>`<g stroke="currentColor" stroke-width="${w}" opacity="${o}">${bare(n)}</g>`).join('')}<g stroke="var(--nc,#fff)" stroke-width="1">${bare(n)}</g></svg>`,bare=n=>IC[n].replace(/ stroke-width="[^"]*"/g,'');
-          // Піксельні: значок малюється в сітку 20 на 20, далі контур, заливка й блік
-          const PX={},pix=(n,s,c)=>{const z=s>20?80/3:20;return `<svg aria-hidden="true" width="${z}" height="${z}" viewBox="0 0 20 20" style="width:${z.toFixed(3)}px;height:${z.toFixed(3)}px;color:var(--kc,${c})" shape-rendering="crispEdges">${PX[n]??=sprite(IC[n])}</svg>`};
-          function sprite(b){const N=20,S=8,W=N*S,v=document.createElement('canvas');v.width=v.height=W;const x=v.getContext('2d',{willReadFrequently:true}),D=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+b+'</svg>','image/svg+xml');x.scale(W/24,W/24);x.lineCap=x.lineJoin='round';
-           for(const e of D.documentElement.children){const t=e.tagName,q=a=>+(e.getAttribute(a)||0);let p=new Path2D(t==='path'?e.getAttribute('d'):'');if(t==='rect'){const a=[q('x'),q('y'),q('width'),q('height')];p.roundRect?p.roundRect(...a,q('rx')||q('ry')):p.rect(...a)}else if(t==='circle')p.arc(q('cx'),q('cy'),q('r'),0,7);else if(t==='ellipse')p.ellipse(q('cx'),q('cy'),q('rx'),q('ry'),0,0,7);else if(t==='line'){p.moveTo(q('x1'),q('y1'));p.lineTo(q('x2'),q('y2'))}else if(t[0]==='p'&&t!=='path')p=new Path2D('M'+e.getAttribute('points')+(t==='polygon'?'Z':''));x.lineWidth=Math.max(1.25,q('stroke-width')*.8);x.stroke(p);if(e.getAttribute('fill')==='currentColor')x.fill(p)}
-           const d=x.getImageData(0,0,W,W).data,G=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){let s=0;for(let a=0;a<S*S;a++)s+=d[((j*S+(a>>3))*W+i*S+(a&7))*4+3];G.push(s>6850)}
-           const O=[],Q=[],go=(i,j)=>{const k=j*N+i;if(i>=0&&j>=0&&i<N&&j<N&&!G[k]&&!O[k]){O[k]=1;Q.push([i,j])}};for(let i=0;i<N;i++){go(i,0);go(i,N-1);go(0,i);go(N-1,i)}while(Q.length){const [i,j]=Q.pop();go(i+1,j);go(i-1,j);go(i,j+1);go(i,j-1)}
-           const P=['','',''];G.forEach((g,k)=>{if(g||!O[k])P[g?1:G[k-1]&&G[k-N]?2:0]+=`M${k%N} ${k/N|0}h1v1h-1z`});return `<g stroke="none"><path d="${P[0]}" fill="currentColor" opacity=".42"/><path d="${P[1]}" fill="currentColor"/><path d="${P[2]}" fill="#fff" opacity=".85"/></g>`}
-          document.querySelectorAll('[data-i]').forEach(""")
-          r("let ik='';try{ik=localStorage.getItem('mf-ik')||''}","let ik='pix';try{const S=localStorage;if(!S.getItem('mf-k2')){S.setItem('mf-ik',ik);S.setItem('mf-k2','1')}ik=S.getItem('mf-ik')||''}")
-          r('const KS=[["Без фону"','const KS=[["Малюнки",[["pix","Піксельні"],["neo","Неон"]]],["Без фону"')
-          r('["neon","Неон"]','["neon","Сяйво"]')
-          r("sub,th,set.cur,","sub,th,ik,set.cur,")
-          r("${ic(c.i,16)}</span>`}).join('')+'</span>',ikd","${ic(c.i,22,c.c,k)}</span>`}).join('')+'</span>',ikd")
-          r("aria-label=\"${n}\" ${press(k===M.i)} ${k===M.i?`style=\"background:${M.c};color:#17141c\"`:''}>${ic(k,24)}","aria-label=\"${n}\" ${press(k===M.i)} ${k===M.i?`style=\"background:${M.c};color:#17141c;--nc:#17141c\"`:''}>${ic(k,24,'currentColor')}")
-          r("#ma.old{color:var(--sf)}","#ma.old{color:var(--sf)}:is(html[data-ik=pix] .ico:not(.pv),html[data-ik=neo] .ico:not(.pv),#zz #zz){--kz:30px;--ks:27px}.k-pix.ico,.k-neo.ico{--ks:23px}[data-l]{--nc:#1d1826}[data-l] .k-neo.ico,[data-l][data-ik=neo] .ico:not(.pv){--nc:#fff}:is(html[data-l] .k-neo,html[data-l][data-ik=neo] .ico:not(.pv),#zz #zz)[style*=\"--c:\"][style]{background:#12171e!important}#pcl .row{min-height:52px;gap:4px;font-weight:600}#pcl .row.kid{padding-left:14px}#pcl .mid{font-size:14px}#pcl button{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;flex:none}[data-s] #pcl button{border-radius:var(--r)}#pcl [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--lil);background:var(--up)}")
-          # --- картинки категорій
-          r('<p class="sf" style="margin:18px 0 6px">Категорії</p><button class="quiet" data-a="cats"','<button class="quiet" data-a="pics" style="width:100%;margin-top:8px">Обрати картинки</button><p class="sf" style="margin:18px 0 6px">Категорії</p><button class="quiet" data-a="cats"')
-          r('<dialog id="mini"','<dialog id="picd" aria-labelledby="pct"><div class="grab"></div><div class="in2"><div class="bt top"><h1 id="pct" style="font-size:21px">Картинки</h1><button class="rnd" data-x="picd" aria-label="Закрити" data-i="x"></button></div><p class="sf" style="margin:8px 0 0">Обери картинку для кожної категорії або одразу цілий набір.</p><div class="seg" id="pcs"></div><div id="pcl" style="margin-top:8px"></div></div></dialog>\n<dialog id="mini"')
-          r("function thm(on){","""// Чотири картинки на вибір для кожної категорії
-          const VR="basket l-shopping-cart l-apple l-milk|fork l-cooking-pot l-pizza l-soup|burger l-pizza l-drumstick l-can-soda|cup l-croissant l-cookie l-cup-soda|bag l-handbag l-store l-package|ice l-donut l-cupcake l-lollipop|taxi l-car-front l-steering-wheel l-map-pin|fuel l-ev-charger l-gauge l-droplets|bus l-tram-front l-train-front l-ticket|tool l-hammer l-screwdriver l-traffic-cone|home l-key-round l-door-open l-house-heart|bolt l-lightbulb l-plug l-droplets|wifi l-router l-globe l-satellite-dish|sofa l-armchair l-lamp l-broom|cig l-flame l-flame-kindling l-cloud|wine l-martini l-bottle-wine l-beer|leaf l-cannabis l-sprout l-clover|play l-gamepad-2 l-popcorn l-dices|rep l-tv l-headphones l-clapperboard|plane l-luggage l-tree-palm l-compass|heart l-pill l-stethoscope l-heart-pulse|gym l-football l-trophy l-biceps-flexed|shirt l-jacket l-sport-shoe l-glasses|phone l-laptop l-headphones l-watch|star l-scissors l-perfume-bottle l-brush|gift l-balloon l-cake l-party-popper|work l-coins l-landmark l-piggy-bank|adv l-wallet l-hand-coins l-dollar-sign|ret l-receipt l-paper-bag l-thumbs-up|dots l-puzzle l-package l-sticky-note".split('|').map(s=>s.split(' ')),BI=Object.fromEntries(CATS.map(c=>[c.id,c.i]));
-          const fam=c=>c.id==='side'?['bolt','l-laptop','l-coins','l-hammer']:BI[c.id]?VR.find(v=>v[0]===BI[c.id]):vars(c);
-          function vars(c){const b=BI[c.id]||c.i,L=c.id==='side'?fam(c):VR.find(v=>v[0]===b)||VR.find(v=>v.includes(b))||[b,...(PG.find(g=>g[1].some(y=>y[0]===b))?.[1]||[]).map(y=>y[0]).filter(k=>k!==b)].slice(0,4);return L.includes(c.i)?L:[c.i,...L.slice(0,3)]}
-          const pcats=()=>[...tops('out').flatMap(c=>[c,...kids(c.id)]),...tops('in')];
-          function drawPics(){const C=pcats(),n=[0,1,2,3].find(i=>C.every(c=>c.i===fam(c)[i]));
-           seg($('pcs'),[0,1,2,3].map(i=>`<button data-pcs="${i}" ${press(i===n)}>Набір ${i+1}</button>`).join(''));
-           $('pcl').innerHTML=C.map(c=>`<div class="row ${c.p?'kid':''}" role="group" aria-label="${esc(c.name)}"><span class="mid">${esc(c.name)}</span>${vars(c).map((k,i)=>`<button data-pc="${esc(c.id)}" data-pi="${k}" aria-label="Картинка ${i+1}" ${press(k===c.i)}><span class="ico" style="--c:${c.c};background:${c.c+AL}">${ic(k,22,c.c)}</span></button>`).join('')}</div>`).join('')}
-          async function setPics(L){const o=Object.fromEntries(L.map(([c,i])=>[c.id,{name:c.name,type:c.type,p:c.type==='out'?c.p||'-':null,i,c:c.c,del:false}]));if(await save(null,te,()=>putSet({cats:o}))){set={...set,cats:{...set.cats,...o}};render();if(F)form();return true}}
-          function thm(on){""")
-          r("else if('gs'in d)","else if(d.pc)setPics([[cat(d.pc),d.pi]]);else if(d.pcs){const L=pcats(),was=L.map(c=>[c,c.i]);setPics(L.map(c=>[c,fam(c)[+d.pcs]||c.i])).then(k=>k&&toast('Набір '+(+d.pcs+1),()=>setPics(was)))}else if('gs'in d)")
-          r("if($('cmd').open)drawCats();","if($('cmd').open)drawCats();if($('picd').open)drawPics();")
-          r("ikm(){ikm(!$('ik')","pics(){ikm(false);$('picd').showModal();drawPics();$('picd').scrollTop=0},ikm(){ikm(!$('ik')")
-          r("['accd','catd','rezd','cmd','setd']","['accd','catd','rezd','cmd','setd','picd']")
-          r('Версія 25','Версія 26')
-          s=s.replace('?v=25','?v=26')
-          r('mf-25','mf-26')
+          # --- бонг, посилка, поштомат
+          r("""move:'<path d="M4 8H19L15 4M20 16H5L9 20"/>'};""","""move:'<path d="M4 8H19L15 4M20 16H5L9 20"/>',
+          bong:'<path d="M7.800 3H14.200M8.500 3V10.400C5.700 11.500 4 13.700 4 16.300C4 18.200 4.900 19.900 6.400 21H15.600C17.100 19.900 18 18.200 18 16.300C18 13.700 16.300 11.500 13.500 10.400V3M4 16H18M16.200 12L19 8.800M17.200 7.200L21 10.400"/><path d="M9 18.600H9.010M13 18.600H13.010" stroke-width="2"/>',parcel:'<path d="M8 5.500H21.500V18.500H8ZM8 10H21.500M13 5.500V10M16.600 5.500V10M2.500 8.500H5M3.500 12H5M2.500 15.500H5"/>',locker:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9H20M4 15H20M12 3V9M12 15V21M9 6V6.010M15 6V6.010M16.500 12V12.010M9 18V18.010M15 18V18.010"/>'};""")
+          r('["l-cannabis","трава канабіс"]','["l-cannabis","трава канабіс"],["bong","бонг трава кальян"]')
+          r('["l-package","посилка пошта"]','["parcel","нова пошта посилка доставка"],["locker","поштомат нова пошта відділення посилка"],["l-package","посилка пошта"]')
+          r("leaf l-cannabis l-sprout l-clover|","leaf l-cannabis bong l-sprout|")
+          r("const fam=c=>c.id==='side'?['bolt','l-laptop','l-coins','l-hammer']:","const OWN={side:['bolt','l-laptop','l-coins','l-hammer'],deliv:['bag','parcel','locker','l-package']},fam=c=>OWN[c.id]||(")
+          r("BI[c.id]?VR.find(v=>v[0]===BI[c.id]):vars(c);","BI[c.id]?VR.find(v=>v[0]===BI[c.id]):vars(c));")
+          r("L=c.id==='side'?fam(c):VR","L=OWN[c.id]||VR")
+          r('Версія 26','Версія 27')
+          s=s.replace('?v=26','?v=27')
+          r('mf-26','mf-27')
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Add pixel and neon icons' && git push
+          git add -A && git commit -m 'Add bong and parcel icons' && git push
