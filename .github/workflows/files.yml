@@ -20,19 +20,29 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          # --- картка, резерв і борг в один ряд, готівка лише в рахунках
-          r("$('wal').innerHTML=accs().map(a=>","const W=accs().filter(a=>a.id!=='cash'),wb=a=>")
-          r("${esc(money(abal(a)))}</button>`).join('')+`<span class=\"wg\">","${esc(money(abal(a)))}</button>`;$('wal').innerHTML=W.slice(0,1).map(wb).join('')+`<span class=\"wg\">")
-          r("+lwal()+'</span>';","+lwal()+'</span>'+W.slice(1).map(wb).join('');if(W.length<2)fit($('wal'));")
-          r("#wal.lw{flex-wrap:wrap;row-gap:0!important}#wal.lw button{min-height:36px}","#wal.lw .wg svg{display:none}")
-          r('Версія 30','Версія 31')
-          s=s.replace('?v=30','?v=31')
-          r('mf-30','mf-31')
-          import hashlib;assert hashlib.sha256(s.encode()).hexdigest()[:16]=='b3d2916e06f004f8'
+          # --- значки: наліпки та виріз
+          r('["neo","Неон"]]]','["neo","Неон"],["stick","Наліпки"],["hole","Виріз"]]]')
+          r("neo(n,s,c):`<svg","neo(n,s,c):n!=='ok'&&k==='stick'?stick(n,s,c):n!=='ok'&&k==='hole'?hole(n,s,c):`<svg")
+          cut("function sprite(b){"," const P=['','',''];",r'''const flood=(N,g)=>{const O=[],Q=[],go=(i,j)=>{const k=j*N+i;if(i>=0&&j>=0&&i<N&&j<N&&!g(k)&&!O[k]){O[k]=1;Q.push([i,j])}};for(let i=0;i<N;i++){go(i,0);go(i,N-1);go(0,i);go(N-1,i)}while(Q.length){const [i,j]=Q.pop();go(i+1,j);go(i-1,j);go(i,j+1);go(i,j-1)}return O};
+          function inked(b,W,lw){const v=document.createElement('canvas');v.width=v.height=W;const x=v.getContext('2d',{willReadFrequently:true}),D=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+b+'</svg>','image/svg+xml');x.scale(W/24,W/24);x.lineCap=x.lineJoin='round';
+           for(const e of D.documentElement.children){const t=e.tagName,q=a=>+(e.getAttribute(a)||0);let p=new Path2D(t==='path'?e.getAttribute('d'):'');if(t==='rect'){const a=[q('x'),q('y'),q('width'),q('height')];p.roundRect?p.roundRect(...a,q('rx')||q('ry')):p.rect(...a)}else if(t==='circle')p.arc(q('cx'),q('cy'),q('r'),0,7);else if(t==='ellipse')p.ellipse(q('cx'),q('cy'),q('rx'),q('ry'),0,0,7);else if(t==='line'){p.moveTo(q('x1'),q('y1'));p.lineTo(q('x2'),q('y2'))}else if(t[0]==='p'&&t!=='path')p=new Path2D('M'+e.getAttribute('points')+(t==='polygon'?'Z':''));x.lineWidth=lw(q('stroke-width'));x.stroke(p);if(e.getAttribute('fill')==='currentColor')x.fill(p)}return x.getImageData(0,0,W,W).data}
+          // Наліпки й виріз: суцільна фігура, тобто лінії разом з усім, що всередині
+          const SL={},solid=n=>{if(SL[n])return SL[n];const N=48,d=inked(IC[n],N,()=>1.7),O=flood(N,k=>d[k*4+3]>127);let p='';for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(!O[j*N+i]){const a=i;while(i<N&&!O[j*N+i])i++;p+=`M${a/2} ${j/2}h${(i-a)/2}v.5h-${(i-a)/2}z`}return SL[n]=p};
+          const svgo=(s,c,h)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:${c};overflow:visible">${h}</svg>`,lns=(n,c,w,x='')=>`<g stroke="${c}" stroke-width="${w}" ${x}>${bare(n)}</g>`;
+          const stick=(n,s,c)=>svgo(s,c,lns(n,'#000',6.4,'opacity=".3" transform="translate(0 .9)"')+lns(n,'#fff',5.8)+lns(n,'currentColor',2.6)+`<path d="${solid(n)}" fill="currentColor" stroke="none"/>`+lns(n,'#1b2027',1.5));
+          let HN=0;const hole=(n,s,c)=>{const i='hl'+ ++HN;return svgo(s,`var(--kc,${AL||c[0]!=='#'?c:`color-mix(in oklab,${c} 52%,#1d1826)`})`,`<mask id="${i}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><g style="color:#fff">${lns(n,'#fff',4.6)}<path d="${solid(n)}" fill="#fff" stroke="none"/></g><g style="color:#000">${lns(n,'#000',1.2)}</g></mask><rect x="-2" y="-2" width="28" height="28" fill="currentColor" stroke="none" mask="url(#${i})"/>`)};
+          function sprite(b){const N=20,S=8,W=N*S,d=inked(b,W,q=>Math.max(1.25,q*.8)),G=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){let s=0;for(let a=0;a<S*S;a++)s+=d[((j*S+(a>>3))*W+i*S+(a&7))*4+3];G.push(s>6850)}const O=flood(N,k=>G[k]);
+          ''')
+          r(":is(html[data-ik=pix] .ico:not(.pv),html[data-ik=neo] .ico:not(.pv),#zz #zz){--kz:30px;--ks:27px}.k-pix.ico,.k-neo.ico{",":is(html:is([data-ik=pix],[data-ik=neo],[data-ik=stick],[data-ik=hole]) .ico:not(.pv),#zz #zz){--kz:30px;--ks:27px}:is(.k-pix,.k-neo,.k-stick,.k-hole).ico{")
+          r("${ic(k,24,'currentColor')}","${ic(k,24,k===M.i&&ik==='stick'?M.c:'currentColor')}")
+          r('Версія 31','Версія 32')
+          s=s.replace('?v=31','?v=32')
+          r('mf-31','mf-32')
+          import hashlib;assert hashlib.sha256(s.encode()).hexdigest()[:16]=='3af277d3de70df08'
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'One line of accounts' && git push
+          git add -A && git commit -m 'Add sticker and cutout icons' && git push
