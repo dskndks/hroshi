@@ -20,24 +20,19 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          # --- загальний борг біля резерву, платежі згортаються
-          r('`<button data-a="rez">','`<span class="wg"><button data-a="rez">')
-          r("'#cdb4f6')}Резерв</button>`;","'#cdb4f6')}Резерв</button>`+lwal()+'</span>';")
-          cut("function lhome(){","function drawLoans(){",r'''const lwal=()=>{const D=lsum(lst2(),'D');$('wal').classList.toggle('lw',D>0);return `<button data-a="lons">${ic('l-landmark',21,'#b9a8f5')}${D?`<span class="wd">Борг</span>${esc(money(D))}`:'Кредити'}</button>`};
-          function lhome(an){const L=lst2(),Q=L.filter(x=>x.s.need).sort((a,b)=>a.s.due.localeCompare(b.s.due)),o=!ls('mf-lc'),q=Q[0];
-           $('lhm').innerHTML=q?`<button class="bt sum" data-a="ltog" aria-expanded="${o}"><span>Платежі по кредитах${o?'':`<small class="${q.s.k}">${esc(q.l.name)}, ${lnear(q.s)}</small>`}</span><b>${esc(money(lsum(L,'need')))}</b><span class="sf chv">${ic('dn',20)}</span></button>`+(o?`<div class="drw ${an?'an':''}" id="ldr"><div>`+Q.map(({l,s})=>`<div class="sw nd ${s.k==='due'&&ddd(today(),s.due)<4?'near':s.k}"><button class="row" style="--c:${l.c}" data-ln="${esc(l.id)}">${lico(l)}<span class="mid"><span class="nm">${esc(l.name)}</span><small>${lnear(s)}</small></span><b>${esc(money(s.need))}</b></button></div>`).join('')+'</div></div>':''):L.some(x=>x.s.k==='paid')?'<button class="bt sum" data-a="lons"><span>Платежі по кредитах</span><span class="in">сплачено ›</span></button>':'';$('lhm').hidden=!$('lhm').innerHTML}
-          function ltog(){const c=!ls('mf-lc');ls('mf-lc',c?1:0);if(c)shut($('ldr'),()=>lhome());else lhome(1)}
-          ''')
-          r("nloan:()=>edLoan(),","nloan:()=>edLoan(),ltog,")
-          r("#lhm .sum+.sw{margin-top:0}","#ldr .sw:first-child{margin-top:0}#lhm .sum{gap:10px;align-items:center}#lhm .sum>span:first-child{flex:1}#lhm .sum small{display:block;font-size:12.5px;font-weight:400;color:var(--sf)}#lhm .sum small.late{color:var(--pnk)}#wal.lw{flex-wrap:wrap;row-gap:0!important}#wal.lw button{min-height:36px}.wg{display:flex;gap:20px;flex:none}[data-s] .wg{gap:18px}[data-s] .wd{color:var(--sf)}")
-          r('Версія 29','Версія 30')
-          s=s.replace('?v=29','?v=30')
-          r('mf-29','mf-30')
-          import hashlib;assert hashlib.sha256(s.encode()).hexdigest()[:16]=='8a4f99e8b6b3cd72'
+          # --- картка, резерв і борг в один ряд, готівка лише в рахунках
+          r("$('wal').innerHTML=accs().map(a=>","const W=accs().filter(a=>a.id!=='cash'),wb=a=>")
+          r("${esc(money(abal(a)))}</button>`).join('')+`<span class=\"wg\">","${esc(money(abal(a)))}</button>`;$('wal').innerHTML=W.slice(0,1).map(wb).join('')+`<span class=\"wg\">")
+          r("+lwal()+'</span>';","+lwal()+'</span>'+W.slice(1).map(wb).join('');if(W.length<2)fit($('wal'));")
+          r("#wal.lw{flex-wrap:wrap;row-gap:0!important}#wal.lw button{min-height:36px}","#wal.lw .wg svg{display:none}")
+          r('Версія 30','Версія 31')
+          s=s.replace('?v=30','?v=31')
+          r('mf-30','mf-31')
+          import hashlib;assert hashlib.sha256(s.encode()).hexdigest()[:16]=='b3d2916e06f004f8'
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Collapsible loan payments' && git push
+          git add -A && git commit -m 'One line of accounts' && git push
