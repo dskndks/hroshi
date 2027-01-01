@@ -20,17 +20,78 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          # --- стовпчики днів не відкривають статистику
-          r('<button id="hb" data-tab="stat"></button>','<div id="hb" role="img"></div>')
-          r("'Витрати за днями, відкрити статистику'","'Витрати за днями'")
-          r('Версія 32','Версія 33')
-          s=s.replace('?v=32','?v=33')
-          r('mf-32','mf-33')
-          import hashlib;assert hashlib.sha256(s.encode()).hexdigest()[:16]=='964e1ef5315c2a4f'
+          # --- статистика: категорія розкривається на все кільце
+          r("o[e.dataset.cat2]=","o[e.dataset.r]=")
+          r("o[e.dataset.cat2]","o[e.dataset.r]")
+          cut("function ring(L,T,sub){","function limit(t,id){",r'''let ZM=null,ZW=null,ZR=new Set();const inZ=t=>!ZM||(ZM==='*'?ZR.has(pid(t.cat)):pid(t.cat)===ZM),clp=x=>Math.max(0,Math.min(1,x)),glid=t=>soft(1-(1-t)**1.8);
+          function zoom(id){ZM=id;RS=SEL=null;render();if($('sc').scrollTop>90)$('sc').scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})}
+          function ring(L,T,sub,who){const box=$('ring'),k=per+off,en=!RK,zm=!en&&ZW!==ZM&&RK===k,z0=ZW;if(RK!==k||zm)RS=null;RK=k;ZW=ZM;
+           const P=L.map(x=>x.v/T*100),F0=P.map(Math.floor);let left=T?100-F0.reduce((a,b)=>a+b,0):0;P.map((p,i)=>[p-F0[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left-->0)F0[i]++});L.forEach((x,i)=>x.p=F0[i]||'<1');
+           let n=L.length>8?7:L.length;RD=L.slice(0,n);if(n<L.length){const q=L.slice(n);RD.push({id:'*',name:'Решта',i:'dots',c:'#c3bccd',v:q.reduce((s,x)=>s+x.v,0),p:q.reduce((s,x)=>s+(+x.p||0),0)||'<1'})}
+           if(!RD.some(x=>x.id===RS))RS=null;$('c2').hidden=!L.length&&!ZM;box.classList.toggle('nil',!L.length);$('rh').hidden=!ZM;$('rho').hidden=ZM==='*';$('rho').dataset.cat2=ZM||'';
+           const mw=Math.max(7,...L.map(x=>money(x.v).length));flip($('rl'),L.map(x=>`<button class="row" data-r="${esc((ZM||'')+'/'+x.id)}" data-${ZM&&ZM!=='*'?'cat2':'z'}="${esc(x.id)}"><span class="ico" style="--c:${x.c};background:${x.c+AL}">${ic(x.i,22,x.c)}</span><span class="mid">${esc(x.name)}<span class="bar"><i style="width:${(x.v/T*100).toFixed(1)}%;background:${x.c}"></i></span></span><b class="rt" style="min-width:${mw*.6}em">${esc(money(x.v))}<small>${x.p}%</small></b></button>`).join(''),en);
+           const sig=JSON.stringify([k,RS,ZM,T,sub,who,th,ik,set.cur,RD.map(x=>[x.id,x.v,x.c,x.name])]);if(sig===RG&&!en)return;RG=sig;
+           const z=RD.find(x=>x.id===RS),was=box._z;box._z=RS;$('rc').outerHTML=z?`<button id="rc" ${z.id==='*'?'':`data-cat2="${esc(z.id)}"`}>${ic(z.i,24,z.c)}<b>${z.p}%</b><span>${esc(z.name)}</span><span>${esc(money(z.v))}${z.id==='*'?'':' ›'}</span></button>`:`<${who?'button data-a="zout"':'div'} id="rc">${who?ic(who.i,24,who.c):'<span>Витрачено</span>'}<b id="ssum">${esc(money(Math.max(T,en?0:RN)))}</b><span>${esc(sub)}</span>${who?'<span class="lil">‹ Усі</span>':''}</${who?'button':'div'}>`;
+           fit($('rc').querySelector('b'));if(!en&&((was||null)!==RS||zm)&&!calm.matches)$('rc').animate([{opacity:0,scale:zm&&!ZM?1.25:.78},{opacity:1,scale:1}],{duration:zm?560:380,delay:zm?90:0,easing:EZ,fill:'backwards'});
+           const G=box.querySelector('g');if(en){RC={};G.innerHTML='';RN=0}
+           const K=x=>(ZM||'')+'/'+x.id;let a=0;const to={};for(const x of RD){to[K(x)]=[a,a+x.v/T,x.id===RS?1:0];a+=x.v/T}
+           // Розкриття: [A,B] — місце обраної категорії на загальному кільці
+           let up=null,A=0,B=1;const old=Object.keys(RC);if(zm){const id=ZM||z0,q=ZM?RC['/'+id]||RC['/*']:null;if(ZM){if(q){up=q;A=q.s;B=q.e}}else{const t=to['/'+id]||to['/*'];if(t){up=to['/'+id]?'/'+id:'/*';A=t[0];B=t[1]}}}
+           const NS='http://www.w3.org/2000/svg';const ord=old.slice().sort((p,q)=>RC[p].s-RC[q].s);let pe=0;for(const x of RD){const id=K(x),q=to[id],m=pe;let s=m,e=m;if(zm&&up){if(ZM){s=A+(B-A)*q[0];e=A+(B-A)*q[1]}else if(id===up){s=0;e=1}else s=e=q[0]<A?0:1}
+            const c=RC[id]??={s:en?0:s,e:en?0:e,k:0,p:document.createElementNS(NS,'path'),t:document.createElementNS(NS,'text')};if(!c.p.parentNode)zm&&id===up?G.prepend(c.p):G.appendChild(c.p);c.p.dataset.seg=x.id;c.p.style.fill=c.p.style.stroke=x.c;const f=RS&&RS!==x.id?'off':'';c.p.setAttribute('class',f);c.b=x.v/T>=.065;c.f=f;c.t.textContent=x.p+'%';pe=c.e}
+           let ge=0;for(const id of ord)if(to[id])ge=to[id][1];else if(zm&&up){const c=RC[id];to[id]=ZM?(c===up?[0,1,0,1]:c.s<A?[0,0,0,1]:[1,1,0,1]):[A+(B-A)*c.s,A+(B-A)*c.e,0,1]}else to[id]=[ge,ge,0,1];
+           for(const c of Object.values(RC))G.append(c.t);
+           const S=Object.entries(RC).map(([id,c])=>[id,c,c.s,c.e,c.k,to[id]]),n0=RN,mv=S.some(([,,s,e,,q])=>Math.abs(s-q[0])+Math.abs(e-q[1])>1e-4),one=RD.length<2;
+           if(mv)for(const c of Object.values(RC))c.t.setAttribute('class','no');
+           const zo=zm&&up,ms=en?950:zo?760:mv?700:360,ez=zo?glid:en||mv?soft:out4,t0=performance.now();cancelAnimationFrame(RF);
+           const step=now=>{const t=calm.matches||document.hidden?1:clp((now-t0)/ms),v=ez(t),y=(p,q)=>p+(q-p)*v;
+            for(const [id,c,s,e,g,q] of S){c.s=en?q[0]*v:y(s,q[0]);c.e=en?q[1]*v:y(e,q[1]);c.k=y(g,q[2]);const me=ZM?c===up:id===up,[d,w]=arc(c.s,c.e,c.k+(zo?Math.sin(Math.PI*v)*1.1:0),one||zo&&me&&t>.9);c.p.setAttribute('d',d);c.p.style.strokeWidth=w;
+             if(zo&&t<1){const kid=ZM?!q[3]:q[3];c.p.style.transition='none';c.p.style.opacity=me?(ZM?1-clp((t-.5)/.35):clp(t/.2)):kid?(ZM?clp((t-.08)/.45):1-clp((t-.15)/.5)):1}else c.p.style.opacity=c.p.style.transition='';
+             const m=(c.s+c.e)*Math.PI-Math.PI/2;c.t.setAttribute('x',160+139*Math.cos(m));c.t.setAttribute('y',160+139*Math.sin(m));if(t>=(en?.8:zo?.85:.7)||!mv)c.t.setAttribute('class',c.b&&!q[3]?c.f:'no');if(t===1&&q[3]){c.p.remove();c.t.remove();if(RC[id]===c)delete RC[id]}}
+            RN=t===1?T:y(n0,T);const b=$('ssum');if(b){b.textContent=money(t===1?T:Math.round(RN/100)*100);if(t===1)fit(b)}if(t<1)RF=requestAnimationFrame(step)};step(t0)}
+          // Порівняння з попереднім періодом; неповний місяць — лише з тими самими числами
+          const MIN=['січні','лютому','березні','квітні','травні','червні','липні','серпні','вересні','жовтні','листопаді','грудні'],first=()=>tx.reduce((m,t)=>t.date<m?t.date:m,'9');
+          function versus(R,T){const P=range(off-1),n=today(),m=per==='m';let b=P[1],w=m?'у '+MIN[dt(P[0]).getMonth()]:per==='w'?'за попередні 7 днів':off?'напередодні':'учора';
+           if(m&&R[1]>n){b=plus(P[0],ddd(R[0],n));if(b>=P[1])b=P[1];else w=b===P[0]?dm(b):'за 1–'+dm(b)}if(!T||first()>(m?plus(P[0],3):P[0]))return '';
+           const q=sum(within([P[0],b]).filter(inZ),'out'),D=T-q;if(!q)return '';if(Math.abs(D)<q*.01)return 'Майже стільки ж, як '+w;return `<b style="color:var(--${D<0?'grn':'pnk'})">${D<0?'↓':'↑'} ${esc(money(Math.abs(D)))}</b> ${D<0?'менше':'більше'}, ніж ${w}`}
+          function dops(an){const L=SEL?tx.filter(t=>t.date===SEL&&t.type==='out'&&inZ(t)):[],h=L.map(row).join('')||(SEL?'<p class="sf" style="margin:10px 0 0">Витрат не було.</p>':''),e=$('dops');if(e._h===h)return;e.innerHTML=e._h=h;if(h&&an&&!calm.matches)[...e.children].forEach((x,i)=>x.animate([{opacity:0,translate:'0 -8px'},{opacity:1,translate:'0 0'}],{duration:380,delay:Math.min(i,6)*35,easing:EZ,fill:'backwards'}))}
+          ''')
+          cut(" if(tab==='stat'){const nk","  const m={},b=set.budgets",r''' if(tab==='stat'){const nk=RK!==per+off,R=range(off),all=within(R),I=sum(all,'in'),by=f=>{const o={};for(const t of all)if(t.type==='out'&&inZ(t))o[f(t.cat)]=(o[f(t.cat)]||0)+t.amt;return Object.entries(o).map(([id,v])=>({...cat(id),id,v})).sort((a,b)=>b.v-a.v)};
+            if(nk&&ZM==='*')ZM=null;const zz=ZM;ZM=null;const TL=by(pid),TT=sum(all,'out');ZR=new Set(TL.length>8?TL.slice(7).map(x=>x.id):[]);ZM=zz==='*'&&!ZR.size?null:zz;
+            const L=all.filter(t=>t.type==='out'&&inZ(t)),T=sum(L,'out'),who=ZM&&(ZM==='*'?{name:'Решта',i:'dots',c:'#c3bccd'}:cat(ZM)),Z=ZM&&ZM!=='*'?by(x=>x):ZM?by(pid):TL;if(Z.length>1)for(const x of Z)if(x.id===ZM)x.name='Без підкатегорії';
+            if(nk)SEL=null;const pn=$('pname');if(RK&&nk&&!calm.matches)pn.animate([{opacity:0,translate:DIR*26+'px 0'},{opacity:1,translate:'0 0'}],{duration:460,easing:EZ});DIR=0;pn.textContent=R[2];$('next').disabled=off>=0;
+            const end=R[1]>today()?today():R[1],days=ddd(R[0],end)+1;ring(Z,T,who?who.name+(T?', '+(Math.round(T/TT*100)||'<1')+'%':''):!T?'витрат не було':days<2?'':money(Math.round(T/days/100)*100)+' на день',who);
+            const vs=versus(R,T);$('vs').innerHTML=vs;$('vs').hidden=!vs;
+            const X=Math.max(I,T),D=I-T,ln=(n,v,c)=>`<p><span class="bt"><span>${n}</span><b>${esc(money(v))}</b></span><span class="bar"><i style="width:${v/X*100}%;background:${c}"></i></span></p>`;$('flow').hidden=!I||!!ZM;$('flow').innerHTML=I?ln('Надійшло',I,'var(--grn)')+ln('Витрачено',T,'var(--lil)')+`<p class="bt tot"><span>${D<0?'Витрачено більше на':'Залишилось за період'}</span><b class="${D<0?'':'in'}" ${D<0?'style="color:var(--pnk)"':''}>${esc(money(Math.abs(D)))}</b></p>`:'';if(nk)seen($('flow'),()=>fillB($('flow')));
+            $('barbox').hidden=per==='d'||!T;$('bh').textContent=who?who.name+' за днями':'За днями';for(const id of['barbox','mbx']){$(id).style.setProperty('--ch',who?who.c+(AL?'70':'b0'):'');$(id).style.setProperty('--lil',who?who.c:'');if(!who){$(id).style.removeProperty('--ch');$(id).style.removeProperty('--lil')}}
+            const B=[];for(let d=R[0];d<=R[1];d=plus(d,1))B.push([d,sum(L.filter(t=>t.date===d),'out')]);const V=B.map(b=>b[1]).sort((a,b)=>b-a);let mx=Math.max(1,V[0]);for(let k=0;k<3;k++)if(V[k+1]&&V[k]>2.5*V[k+1])mx=V[k+1]*1.15;
+            const hs=Object.fromEntries([...$('bars').children].map(e=>[e.dataset.d,e.querySelector('i').style.height])),bz=$('bars')._z;$('bars')._z=ZM;
+            $('bars').className=per==='m'?'m':'';$('bars').innerHTML=B.map(([d,v],i)=>{const n=dt(d).getDate();return `<div data-d="${d}" data-v="${v}" class="${d===today()?'now':''} ${v?'':'z'}">${per==='w'?`<span>${v?Math.round(v/100).toLocaleString('uk-UA'):''}</span>`:''}${per==='m'&&v>mx?`<em class="${i<4?'l':i>B.length-5?'r':''}">${Math.round(v/100).toLocaleString('uk-UA')}</em>`:''}<i ${v>mx?'class="cut"':''} style="height:${Math.min(1,v/mx)*(per==='w'?100:104)}px"></i><span>${per==='w'?dt(d).toLocaleDateString('uk-UA',{weekday:'short'}):[1,10,20].includes(n)||i===B.length-1?n:''}</span></div>`}).join('');pickD(SEL);dops();
+            if(nk)seen($('barbox'),()=>$('bars').querySelectorAll('i').forEach((b,i)=>b.animate([{height:'4px'},{height:b.style.height}],{duration:700,delay:i*(per==='m'?14:45),easing:EZ,fill:'backwards'})));else if(bz!==ZM&&!calm.matches)for(const e of $('bars').children){const b=e.querySelector('i');b.animate([{height:hs[e.dataset.d]||'4px'},{height:b.style.height}],{duration:620,easing:EZ})}
+            // Останні місяці: натиск переходить до місяця
+            const MO=[],f0=first().slice(0,7);if(per==='m')for(let k=Math.min(0,off+2),j=0;j<6;j++,k--){const r=range(k);if(r[1].slice(0,7)<f0)break;MO.unshift([k,sum(within(r).filter(inZ),'out'),r[0]])}
+            const mm=Math.max(1,...MO.map(x=>x[1]));$('mbx').hidden=MO.length<2;$('mh').textContent=who?who.name+' за місяцями':'За місяцями';$('mons').innerHTML=MO.map(([k,v,d])=>`<button data-mo="${k}" ${press(k===off)} aria-label="${esc(MON[dt(d).getMonth()]+', '+money(v))}"><em>${v?Math.round(v/100).toLocaleString('uk-UA'):''}</em><i style="height:${Math.max(3,v/mm*84)}px"></i><span>${MON[dt(d).getMonth()].slice(0,3).toLowerCase()}</span></button>`).join('');$('lic').hidden=!!ZM;
+          ''')
+          r("RK='';$('v-stat')._o=0;","RK='';ZM=ZW=null;$('v-stat')._o=0;")
+          r("else if(d.tab){tab=d.tab;","else if(d.tab){if(d.tab==='stat')ZM=null;tab=d.tab;")
+          r(" else if(d.cat2){"," else if(d.z)zoom(d.z);else if(d.mo){DIR=Math.sign(d.mo-off);off=+d.mo;render();$('sc').scrollTo({top:0,behavior:calm.matches?'auto':'smooth'})}else if(d.cat2){")
+          r("rest(){CD='*';drawCat();$('catd').showModal()},","zout:()=>zoom(null),")
+          r("if(on&&was&&was===at(e))pickD(null);on=false})","if(on&&was&&was===at(e))pickD(null);if(on)dops(1);on=false})")
+          r("if(p||RS&&!e.target.closest('button')){","if(p&&!ZM)return zoom(p.dataset.seg);if(p||RS&&!e.target.closest('button')){")
+          r("$('iq').addEventListener('input',()=>idraw());","{let X=0,Y=0,C=$('c1');C.addEventListener('touchstart',e=>{X=e.touches.length>1?NaN:e.touches[0].clientX;Y=e.touches[0].clientY},{passive:true});C.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-X,y=e.changedTouches[0].clientY-Y;if(Math.abs(x)>52&&Math.abs(x)>2*Math.abs(y)){if(x>0)A.prev();else if(off<0)A.next()}})}\n$('iq').addEventListener('input',()=>idraw());")
+          r('<div id="rc"></div></div></div>','<div id="rc"></div></div><p class="sf" id="vs" hidden></p></div>')
+          r('<div class="cd" id="c2"><div id="rl">','<div class="cd" id="c2"><div class="bt" id="rh" hidden><button class="lil" data-a="zout">‹ Усі категорії</button><button class="lil" id="rho">Операції ›</button></div><div id="rl">')
+          r('<h2>За днями</h2>','<h2 id="bh">За днями</h2>')
+          r('aria-label="Витрати за днями"></div></div>','aria-label="Витрати за днями"></div><div id="dops"></div></div>\n<div class="cd" id="mbx"><h2 id="mh"></h2><div id="mons"></div></div>')
+          r("#bt.on{color:var(--tx)}","#bt.on{color:var(--tx)}#c1{touch-action:pan-y}#rc .lil{color:var(--lil)}#rh:has(+#rl:empty){border:0;margin:0}#vs{text-align:center;margin:14px 0 0;font-size:14px}#rh{min-height:44px;border-bottom:1px solid var(--ln);margin-bottom:4px}#rh button{min-height:44px}#dops{margin-top:10px}#dops:empty{display:none}[data-s] #dops .sw .row{background:var(--on)}#mons{display:flex;align-items:flex-end;gap:8px;margin-top:12px}#mons button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:128px;font-size:12.5px;color:var(--sf);overflow:visible}#mons em{font-style:normal;white-space:nowrap}#mons i{width:100%;max-width:56px;background:var(--ch);border-radius:8px;transition:height .5s}#mons [aria-pressed=true]{color:var(--tx);font-weight:600}#mons [aria-pressed=true] i{background:var(--lil)}[data-s] #mons i{border-radius:1px}#mbx{animation-delay:.23s!important}")
+          r('Версія 33','Версія 34')
+          s=s.replace('?v=33','?v=34')
+          r('mf-33','mf-34')
+          import hashlib;assert hashlib.sha256(s.encode()).hexdigest()[:16]=='0a874067ce2ab43f'
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Day bars no longer open statistics' && git push
+          git add -A && git commit -m 'Statistics drill-down' && git push
