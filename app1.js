@@ -152,7 +152,7 @@ function limit(t,id){if(t.type!=='out'||t.date.slice(0,7)!==today().slice(0,7))r
 function hbars(){const h=$('hb'),R=range(0),B=[],m=per==='m';h.hidden=per==='d';$('hpn').textContent={d:' за день',w:' за тиждень',m:' за місяць'}[per];if(per==='d')return;
  const L=within(R),o={};for(const t of L)if(t.type==='out')o[t.date]=(o[t.date]||0)+t.amt;for(let d=R[0];d<=R[1];d=plus(d,1))B.push([d,o[d]||0]);
  const V=B.map(b=>b[1]).sort((a,b)=>b-a);let mx=Math.max(1,V[0]);for(let k=0;k<3;k++)if(V[k+1]&&V[k]>2.5*V[k+1])mx=V[k+1]*1.15;
- h.className=m?'m':'';h.setAttribute('aria-label','Витрати за днями, відкрити статистику');
+ h.className=m?'m':'';h.setAttribute('aria-label','Витрати за днями');
  h.innerHTML=B.map(([d,v],i)=>{const n=dt(d).getDate();return `<span class="${d===today()?'now':''} ${v?'':'z'}">${m?'':`<em>${v?Math.round(v/100).toLocaleString('uk-UA'):''}</em>`}<i class="${v>mx?'cut':''}" style="height:${Math.round(Math.min(1,v/mx)*62)}px"></i><em>${m?[1,10,20].includes(n)||i===B.length-1?n:'':dt(d).toLocaleDateString('uk-UA',{weekday:'short'})}</em></span>`}).join('')}
 const en0=k=>{const e=!$('v-stat')._o;$('v-stat')._o=1;return e&&k};
 function pickD(d){const e=d&&$('bars').querySelector(`[data-d="${d}"]`),W=$('bars');W.querySelector('.sel')?.classList.remove('sel');SEL=e?d:null;W.classList.toggle('pk',!!e);let x=e;if(e)e.classList.add('sel');else for(const q of W.children)if(!x||+q.dataset.v>+x.dataset.v)x=q;if(x){$('bt').textContent=(e?'':'Найбільше ')+dm(x.dataset.d)+': '+money(+x.dataset.v);$('bt').classList.toggle('on',!!e)}}
