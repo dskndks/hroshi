@@ -20,19 +20,23 @@ jobs:
           def cut(a,b,new):
               global s
               assert s.count(a)==1,(a[:80],s.count(a));i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-          # --- відкриття: завжди «Огляд» і «День»
-          r("per='w',off=0","per='d',off=0")
-          r("try{per=localStorage.getItem('mf-per')||'w'}catch{}if(!PER.some(p=>p[0]===per))per='w';","")
-          r("off=0;try{localStorage.setItem('mf-per',per)}catch{}render()","off=0;render()")
-          r("document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});","let HT=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)return void(HT=Date.now());if(HT&&Date.now()-HT>6e4&&!F&&!document.querySelector('dialog[open]')){tab='home';per='d';off=0;$('sc').scrollTop=0}render()});")
-          r('Версія 35','Версія 36')
-          s=s.replace('?v=35','?v=36')
-          r('mf-35','mf-36')
-          import hashlib;assert hashlib.sha256(s.encode()).hexdigest()[:16]=='3f13265ead0f86ab'
+          # --- борг і платежі можна прибрати з «Огляду»
+          r("$('wal').classList.toggle('lw',D>0);return","h=ls('mf-hd');$('wal').classList.toggle('lw',D>0&&!h);return")
+          r("${D?`<span class=\"wd\">Борг","${D&&!h?`<span class=\"wd\">Борг")
+          r("o=!ls('mf-lc'),q=Q[0];\n","o=!ls('mf-lc'),q=Q[0];if(ls('mf-hp')){$('lhm').innerHTML='';$('lhm').hidden=true;return}\n")
+          r("function ltog(){","function tgl(k){ls(k,ls(k)?0:1);render()}\nfunction ltog(){")
+          r(" $('lol').innerHTML=L.map(({l,s})"," $('lhs').hidden=!L.length;for(const e of $('lhs').querySelectorAll('button'))e.setAttribute('aria-checked',!ls(e.dataset.tgl));\n $('lol').innerHTML=L.map(({l,s})")
+          r("if(d.a)A[d.a]();else if(d.k)","if(d.a)A[d.a]();else if(d.tgl)tgl(d.tgl);else if(d.k)")
+          r('style="width:100%;margin-top:12px">Додати кредит</button></div>','style="width:100%;margin-top:12px">Додати кредит</button><div id="lhs"><p class="sf">Показувати на «Огляді»</p><button role="switch" data-tgl="mf-hd"><span>Суму боргу</span><i></i></button><button role="switch" data-tgl="mf-hp"><span>Платежі по кредитах</span><i></i></button></div></div>')
+          r("#bt.on{color:var(--tx)}","#bt.on{color:var(--tx)}#lhs{margin-top:18px;border-top:1px solid var(--ln);padding-top:12px}#lhs p{margin:0;font-size:14px}#lhs button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;text-align:left}#lhs i{flex:none;width:46px;height:28px;border-radius:14px;background:var(--on);position:relative;transition:background .25s}#lhs i:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--sf);transition:translate .28s cubic-bezier(.22,1,.36,1),background .25s}#lhs [aria-checked=true] i{background:var(--lil)}#lhs [aria-checked=true] i:after{translate:18px 0;background:var(--bg)}[data-s] #lhs i{border-radius:3px}[data-s] #lhs i:after{border-radius:2px}")
+          r('Версія 36','Версія 37')
+          s=s.replace('?v=36','?v=37')
+          r('mf-36','mf-37')
+          import hashlib;assert hashlib.sha256(s.encode()).hexdigest()[:16]=='08a76c78c92567ce'
           for f,t in zip(N,s.split(Z)):open(f,'w').write(t)
           EOF
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A && git commit -m 'Open on overview with day' && git push
+          git add -A && git commit -m 'Hide debt and payments' && git push
